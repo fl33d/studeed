@@ -98,6 +98,42 @@ footer{max-width:1080px}
   .stats{grid-template-columns:repeat(3,1fr)}
   .quicklinks{grid-template-columns:1fr}
 }
+
+/* Final layout rules: keep the full workspace rail and centre the content column. */
+.app{
+  width:100%;
+  max-width:1480px;
+  margin-inline:auto;
+  grid-template-columns:224px minmax(0,1fr);
+}
+.rail{width:224px;min-width:224px}
+.main{min-width:0;width:100%;padding-inline:clamp(20px,3.2vw,46px)}
+.topbar,.view,footer{width:100%;max-width:1080px;margin-inline:auto}
+.view{padding:40px 0 64px}
+footer{padding:19px 0 25px}
+@media (min-width:651px) and (max-width:900px){
+  .app{grid-template-columns:224px minmax(0,1fr)}
+  .rail{width:224px;min-width:224px;padding:22px 15px}
+  .brand{display:block;font-size:22px;padding:0 12px 30px}
+  .rail-label{font-size:9px;padding:0 12px;height:auto}
+  .nav button{justify-content:flex-start;padding:9px 11px;font-size:12px}
+  .nav .ico{font-size:15px}
+  .rail-bottom{font-size:11px;padding:15px 10px 0}
+  .rail-bottom strong{font-size:12px}
+  .main{padding-inline:24px}
+  .home-grid{grid-template-columns:1fr}
+  .flash-layout{grid-template-columns:minmax(0,1fr)}
+  .flash-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+  .flash-side h3,.flash-side p{grid-column:1/-1}
+  .topbar,.view,footer{max-width:720px}
+}
+@media (max-width:650px){
+  .app{display:block;max-width:none}
+  .rail{width:100%;min-width:0}
+  .topbar,.view,footer{max-width:none}
+  .view{padding:32px 0 52px}
+}
+
 </style>
 </head>
 <body>
