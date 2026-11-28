@@ -6,7 +6,7 @@ An adaptive learning platform for GCSE students. Learn at your own pace, practis
 
 The first version is a lightweight, static revision app:
 
-- A responsive dashboard with a lowercase Studeed identity
+- A responsive dashboard with a clear Studeed identity
 - A starter GCSE maths question bank covering index laws, standard form, expanding, factorising, linear equations, percentages and quadratics
 - Hints and worked explanations after each answer
 - Randomised practice sessions
