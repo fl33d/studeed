@@ -1,4 +1,4 @@
-# studeed
+# Studeed
 
 An adaptive learning platform for GCSE students. Learn at your own pace, practise with personalised questions, and track your progress.
 
