@@ -26,3 +26,142 @@
 .topbar,.view,footer{max-width:720px}
 }@media(max-width:650px){.app{display:block}.rail{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:12px 17px;display:flex;flex-direction:row;align-items:center;justify-content:space-between}.brand{font-size:21px;padding:0}.brand:after{content:none}.rail-label,.rail-bottom{display:none}.nav{display:flex;gap:3px}.nav button{font-size:0;width:38px;height:38px;padding:8px}.main{padding:0 18px}.topbar{height:54px}.view{padding:36px 0 55px}.hero{display:block}.hero-date{text-align:left;margin-top:18px}.home-grid{grid-template-columns:1fr}.sidecard{order:-1}.subjects{grid-template-columns:1fr 1fr}.subject{min-height:128px;padding:14px}.subject h3{font-size:21px}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:23px}.stat label{font-size:10px}.flash-layout{grid-template-columns:1fr}.flash-side{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}.flash-side h3,.flash-side p{grid-column:1/-1}.mini-stat{display:block}.mini-stat strong{display:block;margin-top:3px}.flashcard{min-height:275px;padding:22px}.flash-head{display:block}.deck-info{margin-top:15px}}
 @media(max-width:390px){.subjects{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.quicklinks{grid-template-columns:1fr}}
+
+/* Consistent workspace alignment and responsive sizing. */
+.app{width:100%;max-width:1440px;margin-inline:auto;grid-template-columns:230px minmax(0,1fr)}
+.rail{width:auto;min-width:0}
+.main{width:100%;min-width:0;padding:0 clamp(22px,3.3vw,48px)}
+.topbar,.view,footer{width:100%;max-width:1080px;margin-inline:auto}
+.view{padding:46px 0 68px}
+.topbar{height:70px}
+footer{padding:19px 0 25px}
+.hero{align-items:flex-end}
+.stat,.subject,.sidecard,.quick,.flash-side,.question-card,.flashcard,.empty-state{box-shadow:none}
+@media(max-width:900px){
+  .app{grid-template-columns:224px minmax(0,1fr)}
+  .view{padding:38px 0 58px}
+  .hero h1{font-size:clamp(38px,5vw,54px)}
+}
+@media(max-width:650px){
+  .app{display:block;max-width:none}
+  .rail{width:100%;min-width:0}
+  .main{padding:0 18px}
+  .topbar,.view,footer{max-width:none}
+  .view{padding:32px 0 52px}
+  .topbar{height:54px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+  <div class="brand">studeed</div>
+  <div>
+    <p class="rail-label">workspace</p>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+      <button data-view="practice"><span class="ico">↗</span>Practice</button>
+      <button data-view="flashcards"><span class="ico">▤</span>Flashcards</button>
+    </nav>
+  </div>
+  <div class="rail-bottom"><strong>GCSE revision</strong>Progress is saved in this browser.</div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="crumb">workspace <span style="color:var(--soft)">/</span> <b id="crumb">overview</b></div><div class="top-right">GCSE REVISION</div></header>
+<main>
+<section class="view active" id="home">
+  <div class="hero"><div><div class="eyebrow">overview</div><h1>GCSE revision</h1><p>Select a subject, practise questions or review flashcards.</p></div><div class="hero-date" id="today"></div></div>
+  <div class="stats" aria-label="Your progress">
+    <div class="stat"><label>Questions answered</label><strong id="answered">0</strong><small>all time</small></div>
+    <div class="stat"><label>Correct answers</label><strong id="correct">0</strong><small>all time</small></div>
+    <div class="stat"><label>Accuracy</label><strong id="accuracy">—</strong><small>overall</small></div>
+  </div>
+  <div class="home-grid">
+    <section><div class="section-title"><h2>subjects</h2><span>select a subject</span></div>
+      <div class="subjects">
+        <button class="subject active" data-subject="maths"><div class="meta"><span>01 · available now</span><span class="arrow">↗</span></div><h3>mathematics</h3><p>Number, algebra and more</p></button>
+        <button class="subject" data-subject="english"><div class="meta"><span>02 · coming soon</span><span class="arrow">↗</span></div><h3>english</h3><p>Language and literature</p></button>
+        <button class="subject" data-subject="biology"><div class="meta"><span>03 · coming soon</span><span class="arrow">↗</span></div><h3>biology</h3><p>Understand the living world</p></button>
+        <button class="subject" data-subject="chemistry"><div class="meta"><span>04 · coming soon</span><span class="arrow">↗</span></div><h3>chemistry</h3><p>Atoms, reactions and materials</p></button>
+      </div><p class="subject-note" id="subjectnote">Maths practice and flashcards are available now. More subjects are being built.</p>
+    </section>
+    <aside class="sidecard"><div class="eyebrow">progress</div><h2>maths progress</h2><p>Your progress is saved in this browser, so you can pick up where you left off.</p><div class="rowline"><span>Maths questions</span><span id="topiccount">0 / 12</span></div><div class="track"><div class="fill" id="progressfill"></div></div><div class="tiny" id="progressnote">Start a session to build your progress.</div><button class="primary block" id="start">start practice</button></aside>
+  </div>
+  <div class="quicklinks">
+    <button class="quick" data-goto="flashcards"><em>01 / RECALL</em><strong>Flashcards</strong><span>Learn key ideas and test what you remember.</span></button>
+    <button class="quick" data-goto="practice"><em>02 / PRACTISE</em><strong>Question practice</strong><span>Work through GCSE-style maths questions.</span></button>
+  </div>
+</section>
+<section class="view" id="practice">
+  <div class="practice-wrap"><button class="back" data-goto="home">← back to overview</button><div class="eyebrow">practice</div><div class="section-title" style="margin-top:9px"><h2>mathematics practice</h2><span>12 starter questions</span></div><div class="practice-top"><span id="sessionlabel">gcse maths · mixed practice</span><span id="qnumber">question 1</span></div><div class="track"><div class="fill" id="sessionfill"></div></div>
+  <article class="question-card"><div class="q-topic" id="qtopic">index laws</div><h2 id="prompt">Simplify: x⁴ × x³</h2><form id="answerform"><input class="answer" id="answer" autocomplete="off" placeholder="type your answer…" aria-label="Your answer"><div class="actions"><button type="button" class="secondary" id="hintbtn">show a hint</button><button class="primary" type="submit">check answer</button></div></form><div class="hint" id="hint"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="nextrow"><button class="secondary" id="next" style="display:none">next question →</button></div></article><p class="tiny" style="margin-top:13px">Submit an answer to see the explanation.</p></div>
+</section>
+<section class="view" id="flashcards">
+  <div class="flash-head"><div><div class="eyebrow">flashcards</div><h1>flashcards</h1><p>Review key ideas from GCSE maths.</p></div><div class="deck-info"><span>deck</span><b>maths foundations</b><span>·</span><span id="deckcount">12 cards</span></div></div>
+  <div class="flash-layout"><div class="flash-main">
+    <div class="flash-progress"><span id="cardtopic">index laws</span><span id="cardposition">1 / 12</span></div><div class="track"><div class="fill" id="cardfill"></div></div>
+    <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark">✳</span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
+    <div class="flash-actions"><button class="secondary again" id="again">↺ review again</button><button class="secondary" id="flip">reveal answer</button><button class="secondary known" id="known">✓ got it</button></div>
+  </div><aside class="flash-side"><h3>your recall</h3><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div><p>Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p></aside></div>
+</section>
+</main>
+<footer><span>studeed</span><span>GCSE maths revision</span></footer>
+</div>
+</div>
+<script>
+const bank=[
+{topic:"index laws",q:"Simplify: x⁴ × x³",a:["x^7","x7"],hint:"When multiplying powers with the same base, add the indices.",why:"Keep the base x and add the powers: 4 + 3 = 7. So the answer is x⁷."},
+{topic:"index laws",q:"Simplify: x⁹ ÷ x⁴",a:["x^5","x5"],hint:"When dividing powers with the same base, subtract the indices.",why:"9 − 4 = 5, so the answer is x⁵."},
+{topic:"index laws",q:"Simplify: (x³)⁴",a:["x^12","x12"],hint:"A power raised to another power means multiply the indices.",why:"3 × 4 = 12, so the answer is x¹²."},
+{topic:"index laws",q:"Write x⁻³ using a positive index.",a:["1/x^3","1/x3"],hint:"A negative index means take the reciprocal.",why:"x⁻³ = 1 ÷ x³ = 1/x³."},
+{topic:"standard form",q:"Write 4,500,000 in standard form.",a:["4.5x10^6","4.5*10^6","4.5 × 10^6","4.5e6"],hint:"Move the decimal point until the first number is between 1 and 10. Count the places.",why:"4,500,000 = 4.5 × 10⁶. The decimal point moved 6 places to the left."},
+{topic:"standard form",q:"Write 0.000072 in standard form.",a:["7.2x10^-5","7.2*10^-5","7.2 × 10^-5","7.2e-5"],hint:"The first number must be between 1 and 10. A small decimal gives a negative power.",why:"0.000072 = 7.2 × 10⁻⁵. The decimal moved 5 places to the right, so the power is negative."},
+{topic:"expanding brackets",q:"Expand: 3(2x − 5)",a:["6x-15","6x − 15"],hint:"Multiply every term inside the bracket by 3.",why:"3 × 2x = 6x and 3 × −5 = −15. The result is 6x − 15."},
+{topic:"expanding brackets",q:"Expand and simplify: 2(x + 4) + 3x",a:["5x+8","5x + 8"],hint:"Expand the bracket first, then collect the x terms.",why:"2(x + 4) = 2x + 8. Then 2x + 3x + 8 = 5x + 8."},
+{topic:"factorising",q:"Factorise: x² + 7x + 12",a:["(x+3)(x+4)","(x+4)(x+3)"],hint:"Find two numbers that multiply to 12 and add to 7.",why:"3 × 4 = 12 and 3 + 4 = 7, so (x + 3)(x + 4)."},
+{topic:"linear equations",q:"Solve: 3x + 7 = 22. Give the value of x.",a:["5","x=5"],hint:"Undo the +7 first, then undo the multiplication by 3.",why:"Subtract 7 from both sides: 3x = 15. Divide by 3: x = 5."},
+{topic:"percentages",q:"A £80 item is reduced by 15%. What is the new price in pounds?",a:["68","£68","68.00"],hint:"Find 15% of £80, then subtract that amount from £80.",why:"15% of 80 = 12. Then 80 − 12 = £68."},
+{topic:"quadratics",q:"Solve: x² − 5x + 6 = 0. Give both solutions separated by a comma.",a:["2,3","3,2","x=2,x=3","x=3,x=2"],hint:"Find two numbers that multiply to +6 and add to −5.",why:"(x − 2)(x − 3) = 0, so x = 2 or x = 3."}
+];
+const cards=[
+{topic:"index laws",front:"What happens to indices when you multiply powers with the same base?",back:"Add the indices. Example: x³ × x⁴ = x⁷."},
+{topic:"index laws",front:"What happens to indices when you divide powers with the same base?",back:"Subtract the indices. Example: x⁸ ÷ x³ = x⁵."},
+{topic:"index laws",front:"How do you simplify a power raised to another power?",back:"Multiply the indices. Example: (x²)³ = x⁶."},
+{topic:"index laws",front:"What does a negative index mean?",back:"Take the reciprocal. Example: x⁻² = 1/x²."},
+{topic:"standard form",front:"What is standard form?",back:"A × 10ⁿ, where 1 ≤ A < 10 and n is an integer."},
+{topic:"standard form",front:"When is the power of 10 negative in standard form?",back:"When the original number is between 0 and 1."},
+{topic:"expanding brackets",front:"How do you expand a single bracket?",back:"Multiply every term inside the bracket by the term outside."},
+{topic:"expanding brackets",front:"Expand: 4(x − 3)",back:"4x − 12. Multiply both terms by 4."},
+{topic:"factorising",front:"What is factorising?",back:"Writing an expression as a product of brackets or factors."},
+{topic:"linear equations",front:"What must you do to keep an equation balanced?",back:"Do the same operation to both sides."},
+{topic:"percentages",front:"How do you find 10% of an amount?",back:"Divide the amount by 10."},
+{topic:"quadratics",front:"What does the zero product rule tell you?",back:"If ab = 0, then a = 0 or b = 0."}
+];
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let state=read("studeed-progress",{answered:0,correct:0,done:[]});
+let recall=read("studeed-flashcards",{known:[],reviewed:[]});
+let queue=[],index=0,locked=false,cardIndex=0,revealed=false;
+function save(){localStorage.setItem("studeed-progress",JSON.stringify(state));renderStats()}
+function renderStats(){$("answered").textContent=state.answered;$("correct").textContent=state.correct;$("accuracy").textContent=state.answered?Math.round(state.correct/state.answered*100)+"%":"—";$("topiccount").textContent=Math.min(state.done.length,bank.length)+" / "+bank.length;$("progressfill").style.width=Math.min(state.done.length/bank.length*100,100)+"%";$("progressnote").textContent=state.done.length>=bank.length?"All starter questions completed. Revisit a topic to keep practising.":state.done.length?state.done.length+" of "+bank.length+" starter questions answered.":"Start a session to build your progress."}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":"flashcards";if(name==="flashcards")renderCard()}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
+document.querySelectorAll(".subject").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("subjectnote").textContent=b.dataset.subject==="maths"?"Maths practice and flashcards are available now. More subjects are being built.":"This subject is coming soon. Maths is available to practise now."}));
+function normal(s){return s.toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c))).replace(/[\s£,]/g,"").replace(/[×·]/g,"x").replace(/\*+/g,"x").replace(/−/g,"-").replace(/\^/g,"")}
+function start(){queue=[...bank.keys()].sort(()=>Math.random()-.5);index=0;showView("practice");showQuestion()}
+function showQuestion(){locked=false;const item=bank[queue[index]];$("qtopic").textContent=item.topic;$("prompt").textContent=item.q;$("qnumber").textContent="question "+(index+1)+" of "+queue.length;$("sessionfill").style.width=(index/queue.length*100)+"%";$("answer").value="";$("answer").disabled=false;$("hint").classList.remove("show");$("hint").textContent=item.hint;$("feedback").className="feedback";$("feedback").textContent="";$("next").style.display="none";$("hintbtn").style.display="";$("answer").focus()}
+$("start").addEventListener("click",start);
+$("answerform").addEventListener("submit",e=>{e.preventDefault();if(locked)return;const item=bank[queue[index]],v=normal($("answer").value);if(!v){$("answer").focus();return}const ok=item.a.some(a=>normal(a)===v);locked=true;state.answered++;if(ok)state.correct++;if(!state.done.includes(queue[index]))state.done.push(queue[index]);save();$("answer").disabled=true;$("hintbtn").style.display="none";$("feedback").className="feedback show "+(ok?"good":"bad");$("feedback").innerHTML="<strong>"+(ok?"correct.":"incorrect.")+"</strong><p>"+item.why+"</p>";$("next").style.display="inline-block";$("next").textContent=index===queue.length-1?"finish session ✓":"next question →"});
+$("hintbtn").addEventListener("click",()=>$("hint").classList.toggle("show"));
+$("next").addEventListener("click",()=>{if(index<queue.length-1){index++;showQuestion()}else{showView("home");$("progressnote").textContent="Session complete.";renderStats()}});
+function renderCard(){const c=cards[cardIndex];$("cardtopic").textContent=c.topic;$("cardposition").textContent=(cardIndex+1)+" / "+cards.length;$("cardfill").style.width=((cardIndex+1)/cards.length*100)+"%";$("cardlabel").textContent=revealed?"answer · take a moment to understand":"prompt · tap to reveal";$("cardtext").textContent=revealed?c.back:c.front;$("cardhint").textContent=revealed?"tap again or choose how well you remembered":"think of the rule before flipping";$("flip").textContent=revealed?"hide answer":"reveal answer";$("stilllearning").textContent=cards.length-recall.known.length;$("remembered").textContent=recall.known.length;$("reviewed").textContent=recall.reviewed.length;$("deckcount").textContent=cards.length+" cards"}
+function flipCard(){revealed=!revealed;renderCard()}
+$("flashcard").addEventListener("click",flipCard);$("flip").addEventListener("click",flipCard);
+function rateCard(known){if(!recall.reviewed.includes(cardIndex))recall.reviewed.push(cardIndex);if(known){if(!recall.known.includes(cardIndex))recall.known.push(cardIndex)}else{recall.known=recall.known.filter(x=>x!==cardIndex)}localStorage.setItem("studeed-flashcards",JSON.stringify(recall));cardIndex=(cardIndex+1)%cards.length;revealed=false;renderCard()}
+$("known").addEventListener("click",()=>rateCard(true));$("again").addEventListener("click",()=>rateCard(false));
+$("today").textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+renderStats();renderCard();
+</script>
+</body>
+</html>
