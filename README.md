@@ -1,16 +1,24 @@
-# Studeed
+# studeed
 
-An adaptive learning platform for GCSE students. Learn at your own pace, practise with personalised questions, and track your progress.
+**A lightweight, browser-based learning platform for students.** Practise topics at your own pace, get hints and worked explanations, and keep track of progress locally.
 
-## Current build
+studeed is currently a static, single-page application. It is designed to run directly in a browser without a build step, account or external AI service.
 
-The first version is a lightweight, static revision app:
+## Features
 
-- A responsive dashboard with a clear Studeed identity
-- A starter GCSE maths question bank covering index laws, standard form, expanding, factorising, linear equations, percentages and quadratics
-- Hints and worked explanations after each answer
+- Responsive dashboard and simple subject navigation
+- Starter maths question bank covering index laws, standard form, expanding, factorising, linear equations, percentages and quadratics
 - Randomised practice sessions
-- Local progress tracking in the browser
+- Hints and worked explanations after answers
+- Progress saved in the current browser using local storage
+
+## Languages and technologies
+
+- **HTML** — page structure and application shell
+- **CSS** — layout, responsive styling and visual presentation
+- **JavaScript** — question flow, interactions, randomisation and local progress
+
+The current implementation keeps the HTML, CSS and JavaScript together in `index.html`; they are listed separately here to make the stack clear.
 
 ## Run locally
 
@@ -19,32 +27,29 @@ No build tools or package installation required.
 1. Clone this repository.
 2. Open `index.html` in a browser.
 
-Progress is stored in that browser using local storage. It does not sync between devices yet.
+Progress stays in that browser and does not sync between devices.
 
-## Deploy with Cloudflare Pages
+## Deployment
 
-This repository is ready for a static Pages deployment:
+The project can be hosted as a static site on Cloudflare Pages:
 
-1. In Cloudflare, open **Workers & Pages** and create a Pages project.
-2. Connect the `fl33d/studeed` GitHub repository.
-3. Use the `main` branch.
-4. Leave the build command empty.
-5. Set the build output directory to `/`.
-6. Deploy, then add `study.fleed.online` under the Pages project's **Custom domains** once the `fleed.online` zone is active in the same Cloudflare account.
+1. Connect the `fl33d/studeed` repository.
+2. Select the `main` branch.
+3. Leave the build command empty.
+4. Set the build output directory to `/`.
 
-No deployment or DNS changes have been made by this repository setup.
+No deployment or DNS changes are made by this repository.
 
 ## Roadmap
 
-- [ ] Expand the question bank and verify topic coverage against the relevant GCSE specifications
-- [ ] Add English, biology, chemistry and other subjects
-- [ ] Add topic-level mastery and spaced review
-- [ ] Add accounts and secure cross-device progress storage
-- [ ] Add an optional AI tutor through a server-side API integration
-- [ ] Add scheduled question sets and teacher/parent-friendly progress summaries
+- [ ] Expand the question bank and verify topic coverage
+- [ ] Add more subjects
+- [ ] Add topic-level progress and spaced review
+- [ ] Explore secure accounts and cross-device progress
+- [ ] Consider an optional AI tutor through a server-side integration
 
-## AI and privacy
+## Privacy
 
-The current version does not call an AI service and does not need an API key. The AI tutor will require a separately configured model provider and a server-side endpoint; secret keys must never be exposed in browser code. Model usage may incur costs, so any integration should have explicit limits and a free-first approach.
+The current version does not call an AI service and does not need an API key. Progress is stored locally in the browser. Any future server-side or AI features should be opt-in, clearly explained and designed to keep secret keys out of browser code.
 
-Studeed is an independent learning project and is not affiliated with an exam board.
+studeed is an independent learning project and is not affiliated with an exam board.
