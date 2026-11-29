@@ -45,9 +45,19 @@ function rateLimited(request: Request): boolean {
 }
 function extractReply(value: unknown): string {
   if (typeof value === "string") return value.trim();
-  if (value && typeof value === "object" && "response" in value) {
-    const response = (value as {response?:unknown}).response;
-    if (typeof response === "string") return response.trim();
+  if (!value || typeof value !== "object") return "";
+  const object = value as Record<string, unknown>;
+  if (typeof object.response === "string") return object.response.trim();
+  if (typeof object.output_text === "string") return object.output_text.trim();
+  if (typeof object.text === "string") return object.text.trim();
+  if (typeof object.content === "string") return object.content.trim();
+  if (Array.isArray(object.choices) && object.choices.length) {
+    const first = object.choices[0] as Record<string, unknown>;
+    const message = first?.message as Record<string, unknown> | undefined;
+    const delta = first?.delta as Record<string, unknown> | undefined;
+    if (typeof message?.content === "string") return message.content.trim();
+    if (typeof delta?.content === "string") return delta.content.trim();
+    if (typeof first?.text === "string") return first.text.trim();
   }
   return "";
 }
