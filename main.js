@@ -34,7 +34,7 @@ function start(unit="mixed"){
  showView("practice");showQuestion();
 }
 $("startfiltered").addEventListener("click",()=>start($("unitfilter").value));
-document.querySelectorAll("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.startUnit)));
+document.querySelectorAll("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>{const unit=button.dataset.startUnit;if(unit==="U01H"||unit==="U02H"||unit==="U03H"||unit==="U04H")start(unit)}));
 function showQuestion(){
  locked=false;selectedChoice=null;const item=bank[queue[index]];
  $("qtopic").textContent=item.unit+" · "+item.topic;setMathText($("prompt"),item.q);
@@ -192,9 +192,10 @@ function setLiveConfidence(status: string): void {
  const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
  if (!question) return;
  const record = liveRecord(question);
- if (status !== "secure" && status !== "review" && status !== "help") return;
- if (record.checked && !record.correct && status === "secure") status = "help";
- record.confidence = status;
+ if (status === "secure") record.confidence = record.checked && !record.correct ? "help" : "secure";
+ else if (status === "review") record.confidence = "review";
+ else if (status === "help") record.confidence = "help";
+ else return;
  saveLiveState();
  renderLiveQuestion();
 }
