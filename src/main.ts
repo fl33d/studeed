@@ -88,7 +88,7 @@ function showQuestion(): void {
 }
 $("answer").addEventListener("input",()=>{selectedChoice=null;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"))});
 $("numpad").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(!b||$("answer").disabled)return;const input=$("answer"),key=b.dataset.key,start=input.selectionStart??input.value.length,end=input.selectionEnd??input.value.length;let next=start;if(key==="clear"){input.value="";next=0}else if(key==="backspace"){if(start===end&&start>0)input.value=input.value.slice(0,start-1)+input.value.slice(end);else input.value=input.value.slice(0,start)+input.value.slice(end);next=Math.max(0,start-1)}else{const insert=key==="()"?"()":key;input.value=input.value.slice(0,start)+insert+input.value.slice(end);next=start+(key==="()"?1:insert.length)}input.focus();input.setSelectionRange(next,next);selectedChoice=null;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"))});
-$("start").addEventListener("click",start);
+$("start").addEventListener("click",()=>start());
 $("answerform").addEventListener("submit",e=>{e.preventDefault();if(locked)return;const item=bank[queue[index]],v=normal($("answer").value);if(!v){$("answer").focus();return}const ok=selectedChoice!==null?selectedChoice===item.correctOption:item.a.some(a=>normal(a)===v);
 locked=true;state.answered++;if(ok)state.correct++;if(!state.done.includes(item.id))state.done.push(item.id);
 save();$("answer").disabled=true;$("hintbtn").style.display="none";$("feedback").className="feedback show "+(ok?"good":"bad");
