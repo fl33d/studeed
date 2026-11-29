@@ -1,0 +1,14 @@
+README.md
+package.json
+package-lock.json
+tsconfig.json
+wrangler.jsonc
+.gitignore
+.assetsignore
+.github/
+node_modules/
+src/
+scripts/
+dist/
+.wrangler/
+.dev.vars*
