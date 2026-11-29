@@ -1,0 +1,60 @@
+name: Studeed browser and visual review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studeed-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm install
+      - name: Build application and generated bundle
+        run: npm run build
+      - name: Install browser test
+        run: python -m pip install --quiet playwright==1.58.0
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Start local Worker preview
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/studeed-wrangler.log 2>&1 &
+          echo $! > /tmp/studeed-wrangler.pid
+          for i in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:8787/ > /dev/null; then
+              echo "Studeed preview is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/studeed-wrangler.log
+          exit 1
+      - name: Test real layouts and learning interactions
+        run: python scripts/browser-review.py
+      - name: Upload screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studeed-browser-review
+          path: visual-review/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Show Worker logs if failed
+        if: failure()
+        run: cat /tmp/studeed-wrangler.log

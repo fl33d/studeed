@@ -1,0 +1,103 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+import os
+
+BASE = os.environ.get("STUDEED_URL", "http://127.0.0.1:8787")
+OUT = Path("visual-review")
+OUT.mkdir(exist_ok=True)
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+    response = page.goto(BASE, wait_until="networkidle")
+    assert response and response.status == 200, "Studeed did not return HTTP 200"
+    expect(page.locator("#home")).to_have_class("view active")
+
+    # Review the actual home screen at desktop, tablet and phone widths.
+    for width in (320, 375, 390, 768, 1024, 1440):
+        page.set_viewport_size({"width": width, "height": 1000})
+        page.goto(BASE, wait_until="networkidle")
+        page.screenshot(path=str(OUT / f"home-{width}.png"), full_page=True)
+        metrics = page.evaluate("""() => ({
+          viewport: document.documentElement.clientWidth,
+          body: document.body.scrollWidth,
+          doc: document.documentElement.scrollWidth
+        })""")
+        assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
+
+    # Subject cards must navigate to real available learning resources.
+    page.locator('button[data-subject="english"]').click()
+    expect(page.locator("#exam-prep")).to_have_class("view active")
+    english_section = page.locator("#exam-prep .exam-section").filter(has=page.locator("h2", has_text="English")).first
+    expect(english_section).to_be_visible()
+    page.locator('button[data-view="home"]').first.click()
+    page.locator('button[data-subject="maths"]').click()
+    expect(page.locator("#home")).to_have_class("view active")
+    expect(page.locator(".unit-path-section")).to_be_visible()
+
+    # Practice: direct correct and the guided retry path.
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    page.goto(BASE, wait_until="networkidle")
+    page.locator("#start").click()
+    expect(page.locator("#practice")).to_have_class("view active")
+    page.locator("#answer").fill("definitely-not-an-answer")
+    page.locator('#answerform button[type="submit"]').click()
+    expect(page.locator("#feedback.retry")).to_be_visible()
+    expect(page.locator('#answerform button[type="submit"]')).to_have_text("Try again")
+    page.screenshot(path=str(OUT / "practice-retry.png"), full_page=True)
+    page.locator("#answer").fill("still-wrong")
+    page.locator('#answerform button[type="submit"]').click()
+    expect(page.locator("#feedback.bad")).to_be_visible()
+    expect(page.locator(".worked-solution")).not_to_be_empty()
+    page.locator("#next").click()
+
+    # Unit pathway must launch the selected unit and update from local question IDs.
+    page.goto(BASE, wait_until="networkidle")
+    page.locator('.unit-step[data-start-unit="U01H"]').click()
+    expect(page.locator("#sessionlabel")).to_contain_text("U01H")
+    expect(page.locator("#qcode")).to_contain_text("U01H")
+
+    # Flashcards: reveal, rate recall and persist the existing key.
+    page.locator('button[data-view="flashcards"]').first.click()
+    expect(page.locator("#flashcards")).to_have_class("view active")
+    page.locator("#flip").click()
+    expect(page.locator("#cardlabel")).to_contain_text("answer")
+    page.locator("#known").click()
+    assert page.evaluate("localStorage.getItem('studeed-flashcards')"), "Flashcard state was not saved"
+    page.screenshot(path=str(OUT / "flashcards.png"), full_page=True)
+
+    # Study resources: answer reveal and checklist persistence.
+    page.locator('button[data-view="exam-prep"]').first.click()
+    expect(page.locator("#exam-prep")).to_have_class("view active")
+    page.locator('[data-reveal="u01-exam-answer"]').click()
+    expect(page.locator("#u01-exam-answer")).to_have_class("exam-answer show")
+    page.locator('[data-exam-task="maths"]').check()
+    assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
+
+    # Live Study: create a session, save an answer, show feedback.
+    page.locator('button[data-view="live"]').first.click()
+    page.locator("#liveStart").click()
+    expect(page.locator("#liveActive")).to_be_visible()
+    page.locator("#liveAnswer").fill("0")
+    page.locator("#liveCheck").click()
+    expect(page.locator("#liveFeedback")).to_be_visible()
+    assert page.evaluate("localStorage.getItem('studeed-live-session-v1')"), "Live Study state was not saved"
+    page.screenshot(path=str(OUT / "live-study.png"), full_page=True)
+
+    # Mobile nav remains usable and reachable; no width overflow in a real phone layout.
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(BASE, wait_until="networkidle")
+    expect(page.locator(".mobile-nav")).to_be_visible()
+    page.locator('.mobile-nav button[data-view="practice"]').click()
+    expect(page.locator("#practice")).to_have_class("view active")
+    page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
+    page.locator('.mobile-nav button[data-view="live"]').click()
+    expect(page.locator("#live")).to_have_class("view active")
+    page.screenshot(path=str(OUT / "mobile-live-390.png"), full_page=True)
+
+    assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
+    (OUT / "results.txt").write_text("PASS: layout, practice retry, unit selection, flashcards, resource reveal, Live Study persistence, mobile navigation.\n")
+    browser.close()

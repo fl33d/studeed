@@ -23,7 +23,7 @@ if (!Array.isArray(recall.known))
     recall.known = [];
 if (!Array.isArray(recall.reviewed))
     recall.reviewed = [];
-let queue = [], index = 0, locked = false, cardIndex = 0, revealed = false, selectedChoice = null;
+let queue = [], index = 0, locked = false, attemptsForQuestion = 0, cardIndex = 0, revealed = false, selectedChoice = null;
 function save() { state.version = 2; localStorage.setItem("studeed-progress", JSON.stringify(state)); renderStats(); }
 function renderStats() {
     const completed = bank.filter(q => state.done.includes(q.id)).length;
@@ -33,13 +33,48 @@ function renderStats() {
     $("topiccount").textContent = completed + " / " + bank.length;
     $("progressfill").style.width = Math.min(completed / bank.length * 100, 100) + "%";
     $("progressnote").textContent = completed >= bank.length ? "All Higher Tier questions completed. Revisit a unit to keep practising." : completed ? completed + " of " + bank.length + " Higher Tier questions completed." : "Start a Higher Tier session to build your progress.";
+    const totals = { U01H: 10, U02H: 9, U03H: 8, U04H: 8 };
+    Object.keys(totals).forEach(unit => {
+        const done = bank.filter(q => q.unit === unit && state.done.includes(q.id)).length;
+        const count = document.querySelector(`[data-unit-count="${unit}"]`);
+        const fill = document.querySelector(`[data-unit-fill="${unit}"]`);
+        const label = document.querySelector(`[data-unit-label="${unit}"]`);
+        if (count)
+            count.textContent = done + " / " + totals[unit];
+        if (fill)
+            fill.style.width = (done / totals[unit] * 100) + "%";
+        if (label)
+            label.innerHTML = done === totals[unit] ? "Completed <span aria-hidden='true'>✓</span>" : done ? "Continue unit <span aria-hidden='true'>↗</span>" : "Begin unit <span aria-hidden='true'>↗</span>";
+    });
 }
-function showView(name) { document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name)); document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name)); $("crumb").textContent = name === "home" ? "overview" : name === "practice" ? "practice" : name === "exam-prep" ? "exam prep" : name === "live" ? "live study" : "flashcards"; if (name === "flashcards")
+function showView(name) { document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name)); document.querySelectorAll("button[data-view]").forEach(b => { const active = b.dataset.view === name; b.classList.toggle("active", active); if (active)
+    b.setAttribute("aria-current", "page");
+else
+    b.removeAttribute("aria-current"); }); $("crumb").textContent = name === "home" ? "overview" : name === "practice" ? "practice" : name === "exam-prep" ? "study resources" : name === "live" ? "live study" : "flashcards"; if (name === "flashcards")
     renderCard(); if (name === "live")
     renderLiveLanding(); }
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showView(b.dataset.goto)));
-document.querySelectorAll(".subject").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".subject").forEach(x => x.classList.remove("active")); b.classList.add("active"); $("subjectnote").textContent = b.dataset.subject === "maths" ? "Maths practice and flashcards are available now. More subjects are being built." : "This subject is coming soon. Maths is available to practise now."; }));
+document.querySelectorAll(".subject").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const subject = b.dataset.subject;
+    if (subject === "maths") {
+        $("subjectnote").textContent = "Choose one of the four units below, or start a mixed Higher Tier set.";
+        document.querySelector(".unit-path-section")?.scrollIntoView({ block: "start" });
+        return;
+    }
+    const sections = Array.from(document.querySelectorAll("#exam-prep .exam-section"));
+    const target = sections.find(section => {
+        const heading = section.querySelector("h2")?.textContent?.toLowerCase() || "";
+        return subject === "english" ? heading.includes("english") : heading.includes("combined science");
+    });
+    const label = subject === "english" ? "English" : "Combined Science";
+    $("subjectnote").textContent = label + " starter resources are available in Study resources. These are examples, not a complete course.";
+    showView("exam-prep");
+    if (target)
+        target.scrollIntoView({ block: "start" });
+}));
 function setMathText(el, value) { el.replaceChildren(); const parts = String(value).split(/([A-Za-z0-9]+\/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g); for (const part of parts) {
     const match = part.match(/^([A-Za-z0-9]+)\/([A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
     if (!match) {
@@ -76,9 +111,11 @@ document.querySelectorAll("[data-start-unit]").forEach(button => button.addEvent
     start(unit); }));
 function showQuestion() {
     locked = false;
+    attemptsForQuestion = 0;
     selectedChoice = null;
     const item = bank[queue[index]];
     $("qtopic").textContent = item.unit + " · " + item.topic;
+    $("qcode").textContent = item.id;
     setMathText($("prompt"), item.q);
     $("qnumber").textContent = "question " + (index + 1) + " of " + queue.length;
     $("sessionfill").style.width = (index / queue.length * 100) + "%";
@@ -90,6 +127,7 @@ function showQuestion() {
     $("feedback").replaceChildren();
     $("next").style.display = "none";
     $("hintbtn").style.display = "";
+    $("answerform").querySelector('button[type="submit"]').textContent = "Check answer";
     $("choices").replaceChildren();
     item.options.forEach((option, i) => {
         const b = document.createElement("button");
@@ -135,6 +173,14 @@ $("answerform").addEventListener("submit", e => {
         return;
     }
     const ok = selectedChoice !== null ? selectedChoice === item.correctOption : item.a.some(a => normal(a) === v);
+    attemptsForQuestion++;
+    if (!ok && attemptsForQuestion === 1) {
+        $("feedback").className = "feedback show retry";
+        $("feedback").innerHTML = "<strong>Not quite — have another go.</strong><p>You have another attempt. Try a hint or check the method you used.</p>";
+        $("answerform").querySelector('button[type="submit"]').textContent = "Try again";
+        $("answer").focus();
+        return;
+    }
     locked = true;
     state.answered++;
     if (ok)
@@ -145,11 +191,11 @@ $("answerform").addEventListener("submit", e => {
     $("answer").disabled = true;
     $("hintbtn").style.display = "none";
     $("feedback").className = "feedback show " + (ok ? "good" : "bad");
-    $("feedback").innerHTML = "<strong>" + (ok ? "correct." : "not quite — worked solution below.") + "</strong><p class='worked-solution'></p><p class='mistake-warning'><strong>Common mistake: </strong><span></span></p>";
+    $("feedback").innerHTML = "<strong>" + (ok ? (attemptsForQuestion === 1 ? "Correct." : "Correct — nice recovery.") : "Let's work through it.") + "</strong><p class='worked-solution'></p><p class='mistake-warning'><strong>Common mistake: </strong><span></span></p>";
     setMathText($("feedback").querySelector(".worked-solution"), item.why);
     setMathText($("feedback").querySelector(".mistake-warning span"), item.mistake);
     $("next").style.display = "inline-block";
-    $("next").textContent = index === queue.length - 1 ? "finish session ✓" : "next question →";
+    $("next").textContent = index === queue.length - 1 ? "Finish session ✓" : "Next question →";
 });
 $("hintbtn").addEventListener("click", () => $("hint").classList.toggle("show"));
 $("next").addEventListener("click", () => { if (index < queue.length - 1) {
@@ -268,6 +314,7 @@ function renderLiveStats() {
 }
 function renderLiveLanding() {
     const resumable = !!liveState && !liveState.completedAt && liveState.index < liveState.order.length;
+    $("liveTutorPanel").hidden = Boolean(liveState && !resumable);
     $("liveEmpty").hidden = !!(liveState && liveState.completedAt);
     $("liveActive").hidden = true;
     $("liveSummary").hidden = !(liveState && liveState.completedAt);
@@ -285,6 +332,7 @@ function resumeLiveSession() { if (liveState)
 function renderLiveQuestion() {
     if (!liveState)
         return;
+    $("liveTutorPanel").hidden = true;
     const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
     if (!question) {
         finishLiveSession();
