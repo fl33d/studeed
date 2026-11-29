@@ -167,3 +167,33 @@ Draft C is now being refined into a complete composition:
 This is a complete redesign, not a CSS-only pass. Before it can merge, build and review the actual page composition at 320, 375, 390, 768, 1024, 1440 and wide desktop. Test all navigation destinations and verify each visible control. Test practice in mixed/focused mode, wrong/correct/blank input, keypad and keyboard input, hint and worked feedback, flashcard reveal/review/got-it, every exam-answer reveal and checklist persistence, Live Study new/resume/complete/report, Worker ready/offline/failed states, local storage restoration, reduced motion/transparency, keyboard focus and long/empty content.
 
 Do not change question/flashcard text or answer validation during the design pass. If a content error is found, record it separately for a verified content correction. Do not remove a feature to make the redesign easier. This new visual branch is not a production release until the complete page and all flows pass.
+
+
+## Interaction architecture update — Sparx as a learning-flow reference
+
+The user clarified that **the ecosystem shares the Hamood aesthetic, not a single interaction model**. Studeed should be interactive and task-driven. Hamood supplies its visual signature; Sparx supplies selected learning-flow ideas only.
+
+### Patterns to adapt from Sparx
+
+- **Structured pathways:** a visible route through units, topic steps and tasks, with completion shown accurately.
+- **Short, focused tasks:** keep one question/task as the dominant activity, not a huge all-at-once form.
+- **Guided retries:** a mistake can lead to another attempt before the worked solution is shown, where this is appropriate for the task.
+- **Progressive support:** offer a concise hint, then a worked method and common-mistake explanation. Do not reveal every layer by default.
+- **Written method:** provide a dedicated working area where the activity warrants it; do not grade handwritten working unless an actual evaluation feature exists.
+- **Clear completion feedback:** identify what was completed and the next available action without streaks, pressure language or fabricated mastery scores.
+
+### Visual boundary
+
+Do not adopt Sparx's branding, colour palette, dense menu or exact card patterns. Use Hamood's ink/paper base, editorial typography, restrained adaptive glass and the single active-state star motif. Retain sage only for meaningful learning outcomes and progress. The UI should feel like Studeed, not a reskinned Sparx clone.
+
+### Implemented on this review branch so far
+
+- Studeed's full shell and overview were rebuilt around one clear Maths entry point, a truthful subject overview and persistent local-save explanation.
+- Added a four-unit Mathematics pathway with per-unit progress populated from the existing 35-question bank.
+- Added a question reference ID to aid orientation in focused practice.
+- Added one guided retry before revealing the worked explanation; completion/progress remains tied to the existing local question IDs and no new storage schema is introduced.
+- Preserved the existing question bank, answer checking, hint, worked solution, flashcards, exam-prep content, Live Study and Study Coach endpoint. The generated `app.js` bundle must remain in sync with `src/main.ts` before release.
+
+### QA still required
+
+Test first-wrong → retry → correct; first-wrong → retry → second-wrong → worked explanation; direct correct answer; multiple-choice answer; hint before/after retry; unit completion counters; flashcard reveal and ratings; exam-resource reveals/checklist; Live Study new/resume/complete; mobile navigation; and local-storage persistence.
