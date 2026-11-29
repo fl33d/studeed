@@ -53,7 +53,7 @@ function renderStats(): void {
  $("progressfill").style.width=Math.min(completed/bank.length*100,100)+"%";
  $("progressnote").textContent=completed>=bank.length?"All Higher Tier questions completed. Revisit a unit to keep practising.":completed?completed+" of "+bank.length+" Higher Tier questions completed.":"Start a Higher Tier session to build your progress.";
 }
-function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"exam prep":"flashcards";if(name==="flashcards")renderCard()}
+function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"exam prep":name==="live"?"live study":"flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding()}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("subjectnote").textContent=b.dataset.subject==="maths"?"Maths practice and flashcards are available now. More subjects are being built.":"This subject is coming soon. Maths is available to practise now."}));
@@ -139,3 +139,180 @@ document.querySelectorAll<HTMLInputElement>("[data-exam-task]").forEach(box=>{
 });
 
 renderStats();renderCard();
+
+interface LiveQuestion { id: string; topic: string; tag: string; prompt: string; answers: string[]; displayAnswer: string; hint: string; explanation: string; }
+type LiveConfidence = "secure" | "review" | "help";
+interface LiveRecord { answer: string; working: string; confidence: LiveConfidence | null; checked: boolean; correct: boolean; }
+interface LiveSessionState { version: 1; order: string[]; index: number; records: Record<string, LiveRecord>; startedAt: string; completedAt?: string; }
+
+const liveQuestions: LiveQuestion[] = [
+ {id:"arith-01",topic:"Arithmetic & place value",tag:"Arithmetic",prompt:"Work out 4,205 + 3,078.",answers:["7283","7,283"],displayAnswer:"7,283",hint:"Add the hundreds, tens and units carefully, keeping the place-value columns aligned.",explanation:"4,205 + 3,078 = 7,283."},
+ {id:"arith-02",topic:"Arithmetic & place value",tag:"Arithmetic",prompt:"Round 0.006482 to 2 significant figures.",answers:["0.0065","6.5e-3"],displayAnswer:"0.0065",hint:"The first two significant digits are 6 and 4. Look at the next digit to decide whether to round.",explanation:"The first two significant digits are 6 and 4. The next digit is 8, so 4 rounds up to 5: 0.0065."},
+ {id:"indices-01",topic:"Indices & roots",tag:"Indices",prompt:"Simplify 3⁴ × 3². Give your answer as a single power.",answers:["3^6","3⁶"],displayAnswer:"3⁶",hint:"When multiplying powers with the same base, add the indices.",explanation:"3⁴ × 3² = 3⁽⁴⁺²⁾ = 3⁶."},
+ {id:"indices-02",topic:"Indices & roots",tag:"Indices",prompt:"Work out √144 + √25.",answers:["17"],displayAnswer:"17",hint:"Find each square root separately, then add the results.",explanation:"√144 = 12 and √25 = 5, so 12 + 5 = 17."},
+ {id:"factors-01",topic:"Factors, multiples & primes",tag:"Factors & primes",prompt:"Write 84 as a product of prime factors, using index notation where needed.",answers:["2^2x3x7","2²×3×7","2^2*3*7"],displayAnswer:"2² × 3 × 7",hint:"Divide by the smallest prime number repeatedly. Group repeated prime factors as powers.",explanation:"84 = 2 × 2 × 3 × 7 = 2² × 3 × 7."},
+ {id:"factors-02",topic:"Factors, multiples & primes",tag:"Factors & primes",prompt:"Find the highest common factor (HCF) of 24 and 36.",answers:["12"],displayAnswer:"12",hint:"List the factors of both numbers, or use prime factorisation. Choose the greatest factor they share.",explanation:"The common factors include 1, 2, 3, 4, 6 and 12. The highest is 12."},
+ {id:"algebra-01",topic:"Algebra: simplifying expressions",tag:"Algebra",prompt:"Simplify 5a + 3b − 2a + 4b.",answers:["3a+7b","7b+3a"],displayAnswer:"3a + 7b",hint:"Collect like terms: group the a terms together and the b terms together.",explanation:"5a − 2a = 3a and 3b + 4b = 7b, so the expression is 3a + 7b."},
+ {id:"algebra-02",topic:"Algebra: substitution",tag:"Algebra",prompt:"When x = 4, work out 3x² − 2x.",answers:["40"],displayAnswer:"40",hint:"Substitute 4 wherever you see x. Calculate the power before multiplying.",explanation:"3 × 4² − 2 × 4 = 3 × 16 − 8 = 48 − 8 = 40."},
+ {id:"graphs-01",topic:"Tables, charts & scatter graphs",tag:"Graphs",prompt:"A scatter graph has points that trend downwards from left to right. What type of correlation does this show?",answers:["negative correlation","negative"],displayAnswer:"Negative correlation",hint:"Think about what happens to y as x increases.",explanation:"A downward trend means y generally decreases as x increases, which is negative correlation."},
+ {id:"graphs-02",topic:"Tables, charts & scatter graphs",tag:"Graphs",prompt:"A line of best fit is y = 3x + 1. Estimate y when x = 4.",answers:["13"],displayAnswer:"13",hint:"Substitute x = 4 into the line of best fit.",explanation:"y = 3(4) + 1 = 12 + 1 = 13."}
+];
+
+const liveStorageKey = "studeed-live-session-v1";
+let liveState = read<LiveSessionState | null>(liveStorageKey, null);
+if (liveState && (!Array.isArray(liveState.order) || !liveState.records || liveState.version !== 1)) liveState = null;
+
+function saveLiveState(): void {
+ if (!liveState) return;
+ try { localStorage.setItem(liveStorageKey, JSON.stringify(liveState)); $("liveSaveStatus").textContent = "Saved on this device"; }
+ catch { $("liveSaveStatus").textContent = "Could not save — check browser storage"; }
+ renderLiveStats();
+}
+function liveRecord(question: LiveQuestion): LiveRecord {
+ if (!liveState) return {answer:"",working:"",confidence:null,checked:false,correct:false};
+ if (!liveState.records[question.id]) liveState.records[question.id] = {answer:"",working:"",confidence:null,checked:false,correct:false};
+ return liveState.records[question.id];
+}
+function renderLiveStats(): void {
+ if (!liveState) return;
+ const records = Object.values(liveState.records);
+ const checked = records.filter(record => record.checked);
+ $("liveAnswered").textContent = String(checked.length);
+ $("liveSecure").textContent = String(checked.filter(record => record.confidence === "secure").length);
+ $("liveReview").textContent = String(checked.filter(record => record.confidence === "review").length);
+ $("liveHelp").textContent = String(checked.filter(record => record.confidence === "help").length);
+ $("liveProgressFill").style.width = (checked.length / liveState.order.length * 100) + "%";
+}
+function renderLiveLanding(): void {
+ const resumable = !!liveState && !liveState.completedAt && liveState.index < liveState.order.length;
+ $("liveEmpty").hidden = !!(liveState && liveState.completedAt);
+ $("liveActive").hidden = true;
+ $("liveSummary").hidden = !(liveState && liveState.completedAt);
+ $("liveResume").hidden = !resumable;
+ if (liveState && liveState.completedAt) renderLiveSummary();
+}
+function startLiveSession(): void {
+ liveState = {version:1,order:liveQuestions.map(question => question.id),index:0,records:{},startedAt:new Date().toISOString()};
+ saveLiveState();
+ renderLiveQuestion();
+}
+function resumeLiveSession(): void { if (liveState) renderLiveQuestion(); }
+function renderLiveQuestion(): void {
+ if (!liveState) return;
+ const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
+ if (!question) { finishLiveSession(); return; }
+ const record = liveRecord(question);
+ $("liveEmpty").hidden = true; $("liveActive").hidden = false; $("liveSummary").hidden = true;
+ $("livePosition").textContent = "Question " + (liveState.index + 1) + " of " + liveState.order.length;
+ $("liveTopicLabel").textContent = question.topic;
+ $("liveTag").textContent = question.tag;
+ $("livePrompt").textContent = question.prompt;
+ $("liveAnswer").value = record.answer;
+ $("liveWorking").value = record.working;
+ $("liveConfidenceLabel").textContent = record.confidence === "secure" ? "Confident" : record.confidence === "review" ? "A bit unsure" : record.confidence === "help" ? "Need help" : "Not rated yet";
+ document.querySelectorAll(".live-confidence button").forEach(button => button.classList.toggle("selected", (button).dataset.liveConfidence === record.confidence));
+ $("liveHint").textContent = question.hint;
+ $("liveHint").hidden = true;
+ $("liveHintToggle").textContent = "Show a hint";
+ $("liveFeedback").hidden = !record.checked;
+ $("liveFeedback").className = "live-feedback" + (record.correct ? "" : " wrong");
+ $("liveResultTitle").textContent = record.correct ? "Correct — good work." : "Not quite. Review the method below.";
+ $("liveExplanation").textContent = record.checked ? question.explanation : "";
+ $("liveCorrectAnswer").textContent = record.checked ? "Answer: " + question.displayAnswer : "";
+ $("liveNext").hidden = !record.checked;
+ $("liveNext").textContent = liveState.index === liveState.order.length - 1 ? "Finish session →" : "Next question →";
+ $("liveCheck").hidden = record.checked;
+ $("liveSaveStatus").textContent = "Saved on this device";
+ renderLiveStats();
+}
+function setLiveConfidence(status: string): void {
+ if (!liveState) return;
+ const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
+ if (!question) return;
+ const record = liveRecord(question);
+ if (status !== "secure" && status !== "review" && status !== "help") return;
+ if (record.checked && !record.correct && status === "secure") status = "help";
+ record.confidence = status;
+ saveLiveState();
+ renderLiveQuestion();
+}
+function checkLiveAnswer(): void {
+ if (!liveState) return;
+ const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
+ if (!question) return;
+ const answer = String($("liveAnswer").value || "").trim();
+ if (!answer) { $("liveAnswer").focus(); return; }
+ const record = liveRecord(question);
+ record.answer = answer;
+ record.working = String($("liveWorking").value || "");
+ record.checked = true;
+ record.correct = question.answers.some(expected => normal(expected) === normal(answer));
+ if (!record.confidence) record.confidence = record.correct ? "review" : "help";
+ if (!record.correct) record.confidence = "help";
+ saveLiveState();
+ renderLiveQuestion();
+}
+function finishLiveSession(): void {
+ if (!liveState) return;
+ liveState.completedAt = new Date().toISOString();
+ saveLiveState();
+ renderLiveLanding();
+}
+function nextLiveQuestion(): void {
+ if (!liveState) return;
+ if (liveState.index < liveState.order.length - 1) { liveState.index++; saveLiveState(); renderLiveQuestion(); }
+ else finishLiveSession();
+}
+function renderLiveSummary(): void {
+ if (!liveState) return;
+ const records = Object.values(liveState.records);
+ const secure = records.filter(record => record.confidence === "secure").length;
+ const review = records.filter(record => record.confidence === "review").length;
+ const help = records.filter(record => record.confidence === "help").length;
+ $("liveSummarySecure").textContent = String(secure);
+ $("liveSummaryReview").textContent = String(review);
+ $("liveSummaryHelp").textContent = String(help);
+ const helpTopics = liveState.order.map(id => {
+  const question = liveQuestions.find(item => item.id === id);
+  const record = liveState?.records[id];
+  return question && record && record.confidence === "help" ? question.topic : "";
+ }).filter(Boolean);
+ const uniqueHelpTopics = Array.from(new Set(helpTopics));
+ $("liveNeedHelp").replaceChildren();
+ if (uniqueHelpTopics.length) uniqueHelpTopics.forEach(topic => { const item = document.createElement("li"); item.textContent = topic; $("liveNeedHelp").append(item); });
+ else { const item = document.createElement("li"); item.textContent = "No topics marked as needing help."; $("liveNeedHelp").append(item); }
+ const reviewTopics = Array.from(new Set(liveState.order.map(id => {
+  const question = liveQuestions.find(item => item.id === id);
+  const record = liveState?.records[id];
+  return question && record && record.confidence === "review" ? question.topic : "";
+ }).filter(Boolean)));
+ $("liveReviewNote").textContent = reviewTopics.length ? "Worth another look: " + reviewTopics.join(", ") + "." : "No topics marked as unsure.";
+ $("liveSummaryIntro").textContent = "You checked " + records.filter(record => record.checked).length + " of " + liveState.order.length + " questions. This report reflects your answers and confidence choices.";
+ $("liveEmpty").hidden = true; $("liveActive").hidden = true; $("liveSummary").hidden = false;
+}
+$("liveStart").addEventListener("click",startLiveSession);
+$("liveResume").addEventListener("click",resumeLiveSession);
+$("liveRestart").addEventListener("click",startLiveSession);
+$("liveAnswer").addEventListener("input",() => {
+ if (!liveState) return;
+ const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
+ if (!question) return;
+ const record = liveRecord(question); record.answer = String($("liveAnswer").value || ""); record.checked = false;
+ $("liveFeedback").hidden = true; $("liveCheck").hidden = false; $("liveNext").hidden = true;
+ saveLiveState();
+});
+$("liveWorking").addEventListener("input",() => {
+ if (!liveState) return;
+ const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
+ if (!question) return;
+ liveRecord(question).working = String($("liveWorking").value || "");
+ saveLiveState();
+});
+document.querySelectorAll("[data-live-confidence]").forEach(button => button.addEventListener("click",() => setLiveConfidence(button.dataset.liveConfidence || "")));
+$("liveHintToggle").addEventListener("click",() => {
+ const hint = $("liveHint"); hint.hidden = !hint.hidden;
+ $("liveHintToggle").textContent = hint.hidden ? "Show a hint" : "Hide hint";
+});
+$("liveCheck").addEventListener("click",checkLiveAnswer);
+$("liveNext").addEventListener("click",nextLiveQuestion);
+renderLiveLanding();
