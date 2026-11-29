@@ -57,7 +57,7 @@ export default {
     if (url.pathname === "/api/health") {
       if (!allowedOrigin(request)) return json({ok:false,error:"Origin not allowed."},403);
       if (request.method !== "GET") return json({ok:false,error:"Method not allowed."},405);
-      return json({ok:true,service:"Studeed Study Coach"});
+      return json({ok:true,service:"Studeed Study Coach",aiBindingConfigured:!!env.AI && typeof env.AI.run === "function"});
     }
     if (url.pathname === "/api/tutor") {
       if (!allowedOrigin(request)) return json({error:"Origin not allowed."},403);
@@ -106,8 +106,9 @@ export default {
         const reply = extractReply(result);
         if (!reply) return json({error:"The study coach returned an empty reply. Try again."},502);
         return json({reply:reply.slice(0,5000)});
-      } catch {
-        return json({error:"The study coach could not respond. Your saved work is safe; try again later."},503);
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : "Unknown Workers AI error";
+        return json({error:"The study coach could not respond. Your saved work is safe; try again later.",diagnostic:detail.slice(0,240)},503);
       }
     }
     return env.ASSETS.fetch(request);
