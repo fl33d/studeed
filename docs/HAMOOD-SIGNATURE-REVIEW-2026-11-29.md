@@ -197,3 +197,12 @@ Do not adopt Sparx's branding, colour palette, dense menu or exact card patterns
 ### QA still required
 
 Test first-wrong → retry → correct; first-wrong → retry → second-wrong → worked explanation; direct correct answer; multiple-choice answer; hint before/after retry; unit completion counters; flashcard reveal and ratings; exam-resource reveals/checklist; Live Study new/resume/complete; mobile navigation; and local-storage persistence.
+
+
+## Shared aesthetic, product-specific interactive UX
+
+The Fleed ecosystem shares **Hamood's visual identity**, not a single interaction template. The common signature is the ink/paper palette, editorial typography, deliberate grid, restrained Apple-inspired glass on functional layers, ambient detail, precise icon language and the small star-to-shape state motif. That is the part to recognise across the ecosystem.
+
+The user experience must remain native to each product's actual job. Fleedfolio is a canvas/editor with an immersive dock and contextual shelves; Studeed is a guided learning environment with unit paths, retries, worked support and focused sessions; FleedAI is an operational workbench with real run inspection, routing and memory controls; Fleed is an editorial project index. Never add a shared sidebar, dock, dashboard, command palette or workflow simply for visual consistency. Each visible interaction must help the product's real user task, respond clearly to input, and work with keyboard, pointer and touch where appropriate.
+
+**Interactive does not mean noisy.** A useful interaction has an understandable state, a clear response, a way to reverse or recover, and a reduced-motion fallback. The star is a restrained active-state instrument that can morph into a related shape; it is not a universal logo, a sparkle trail or a substitute for a text label. Use richer interactions where they improve the workflow, not decorative animation on every surface.
