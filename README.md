@@ -30,7 +30,7 @@ The Year 10 exam-preparation page is a starter resource, not a complete or exam-
 - **DOM and Form APIs** — interactive keypad, answer submission, flashcard reveal and worked-answer interactions.
 - **Cloudflare static hosting** — continues to serve the single-page application directly.
 
-Live Study is an offline-first guided session. Answers, working and confidence flags are saved in the current browser; its fixed-answer checks are local and it does not currently send work to an AI service. A secure AI tutor connection remains a separate future integration.
+Live Study is an offline-first guided session. Answers, working and confidence flags are saved in the current browser. Fixed-answer Maths checks run locally. The optional Study Coach sends a question and any work the student chooses to submit to the same-origin `/api/tutor` endpoint; the Cloudflare Worker calls Workers AI server-side. Studeed does not send answers while the student types or store tutor requests on its own server. The coach is intended for revision, not assignments where a teacher has prohibited AI use.
 
 The app logic lives in `src/main.ts`. TypeScript compiles to the committed root-level `main.js`, loaded by the existing `index.html`. The build adds no runtime framework or server dependency. The interface, browser-local progress keys and static hosting layout remain intact.
 
