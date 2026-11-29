@@ -23,21 +23,26 @@ The Year 10 exam-preparation page is a starter resource, not a complete or exam-
 
 ## Technology stack
 
-- **HTML5** — semantic page structure, accessible forms and application shell
-- **CSS3** — responsive layout, custom properties, component styling and mobile navigation
-- **Vanilla JavaScript (ES2020+)** — question bank, unit filtering, answer validation, hints, worked feedback, flashcard reveal and progress logic
-- **Browser Web Storage API (localStorage)** — question totals, completed question IDs, flashcard recall and exam-prep checklist
-- **DOM and Form APIs** — interactive keypad, answer submission, accessible controls and reveal interactions
-- **Cloudflare static hosting** — serves the single-page application directly
+- **TypeScript** — typed Higher Tier question and flashcard models, unit filters, session state, answer validation and progress logic.
+- **JavaScript** — compiled browser output generated from the TypeScript source.
+- **HTML5 and CSS3** — semantic page structure, responsive layout, accessible controls and visual presentation.
+- **Browser Web Storage API (localStorage)** — question totals, completed question IDs, flashcard recall and exam-prep checklist.
+- **DOM and Form APIs** — interactive keypad, answer submission, flashcard reveal and worked-answer interactions.
+- **Cloudflare static hosting** — continues to serve the single-page application directly.
 
-Studeed intentionally remains a dependency-free static single-page app in index.html. It requires no package manager, build step, framework, account or external maths-rendering service. The browser-local workflow remains intact.
+The app logic lives in `src/main.ts`. TypeScript compiles to the committed root-level `main.js`, loaded by the existing `index.html`. The build adds no runtime framework or server dependency. The interface, browser-local progress keys and static hosting layout remain intact.
 
 ## Run locally
 
-No build tools or package installation required.
+Requires Node.js 22 or newer.
 
-1. Clone this repository.
-2. Open `index.html` in a browser.
+```bash
+npm install
+npm run typecheck
+npm run build
+```
+
+Then serve the repository root as a static site or open `index.html`. The generated `main.js` is committed so the current static hosting arrangement can serve the page without a runtime build step.
 
 Progress stays in that browser and does not sync between devices.
 
@@ -45,7 +50,7 @@ Progress stays in that browser and does not sync between devices.
 
 **Live site:** [study.fleed.app](https://study.fleed.app/)
 
-The current site is served as a static single-page application on Cloudflare. It needs no build step: the HTML, CSS and JavaScript are served directly. The custom domain was checked on 29 November 2026 and returned HTTP 200. DNS and hosting configuration are managed outside this repository.
+The site remains a static single-page application on Cloudflare. TypeScript is compiled to browser-ready `main.js` before release; the generated output is committed at the repository root so the existing static hosting configuration needs no runtime or asset-directory change. DNS and hosting configuration are managed outside this repository.
 
 ## Roadmap
 
