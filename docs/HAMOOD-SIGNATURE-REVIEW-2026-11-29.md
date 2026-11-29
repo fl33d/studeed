@@ -46,3 +46,21 @@ Check overview with zero and non-zero progress, every navigation section, mixed 
 ## Change boundary
 
 This branch adds a loaded signature stylesheet after the current inline base styles. No TypeScript, question content, local storage, Worker or deployment configuration is changed.
+
+## Iteration cycle 2 — research-informed direction
+
+**New draft: Draft D — Quiet learning desk.**
+
+The first signature layer changes core variables and selected cards, but some inline/base colours may remain. Draft D is a full state audit, not simply a darker background.
+
+- Keep a calm ink canvas with a faint grid, subtle paper/graphite panels and the Hamood editorial hierarchy.
+- Retain Studeed's sage accent for progress, answer feedback and successful learning state; use the cool Hamood slate only for focus and selected non-semantic states.
+- Use one changing star-state marker for the active subject/section. It changes into a stable geometric selection marker; progress is still expressed with clear text and semantic indicators, never the star alone.
+- Make the actual question and worked explanation the visual focus. Put hints, confidence, navigation and filters in supporting positions.
+- Preserve every existing topic, question, flashcard, exam-prep and Live Study flow; keep progress local and the Study Coach request server-side and opt-in.
+
+### Critique and required review
+
+A blanket dark override is not acceptable if it leaves old hard-coded greens or causes contrast failures. Inventory every component and state, especially answer feedback, flashcard reveal, exam session, Live Study and Study Coach errors. Inspect 375/390/768/1440px, empty/populated progress, keyboard focus and reduced motion.
+
+Reference synthesis: [Apple HIG design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [Material 3 Expressive research](https://design.google/library/expressive-material-design-google-research), [Craft](https://www.craft.do/).
