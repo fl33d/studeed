@@ -46,7 +46,7 @@ with sync_playwright() as p:
 
     # Unit pathway must launch the selected unit and update from local question IDs.
     page.goto(BASE, wait_until="networkidle")
-    page.locator('[data-start-unit="U01H"]').click()
+    page.locator('.unit-step[data-start-unit="U01H"]').click()
     expect(page.locator("#sessionlabel")).to_contain_text("U01H")
     expect(page.locator("#qcode")).to_contain_text("U01H")
 
