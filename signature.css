@@ -1118,3 +1118,8 @@ footer {
   .unit-step { min-height: 115px; padding: 11px 10px; }
   .unit-step > strong { font-size: 18px; min-height: 35px; }
 }
+
+.unit-path-section, .exam-section { scroll-margin-top: 82px; }
+@media (prefers-reduced-motion: reduce) {
+  .unit-path-section, .exam-section { scroll-margin-top: 64px; }
+}
