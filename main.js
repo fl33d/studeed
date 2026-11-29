@@ -124,7 +124,7 @@ else {
     input.value = input.value.slice(0, start) + insert + input.value.slice(end);
     next = start + (key === "()" ? 1 : insert.length);
 } input.focus(); input.setSelectionRange(next, next); selectedChoice = null; document.querySelectorAll(".choice").forEach(x => x.classList.remove("selected")); });
-$("start").addEventListener("click", start);
+$("start").addEventListener("click", () => start());
 $("answerform").addEventListener("submit", e => {
     e.preventDefault();
     if (locked)
