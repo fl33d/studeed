@@ -68,7 +68,7 @@ function start(unit: UnitId | "mixed" = "mixed"): void {
  showView("practice");showQuestion();
 }
 $("startfiltered").addEventListener("click",()=>start($("unitfilter").value as UnitId | "mixed"));
-document.querySelectorAll<HTMLElement>("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.startUnit)));
+document.querySelectorAll<HTMLElement>("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.startUnit as UnitId)));
 function showQuestion(): void {
  locked=false;selectedChoice=null;const item=bank[queue[index]];
  $("qtopic").textContent=item.unit+" · "+item.topic;setMathText($("prompt"),item.q);
