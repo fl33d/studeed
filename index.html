@@ -386,7 +386,7 @@ footer{padding:19px 0 25px}
         <div class="live-field"><label for="liveTutorQuestion">What are you trying to understand?</label><textarea id="liveTutorQuestion" rows="3" maxlength="1200" placeholder="Write the question or describe what is confusing you…"></textarea></div>
         <div class="live-field"><label for="liveTutorAttempt">What have you tried? (optional)</label><textarea id="liveTutorAttempt" rows="3" maxlength="2500" placeholder="Your answer, working or ideas so far…"></textarea></div>
         <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask study coach →</button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by Studeed's server.</span></div>
-        <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><p id="liveTutorReplyText"></p></div>
+        <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
         <p class="live-muted" style="font-size:11px">Use this for revision and learning, not for completing work where your teacher has prohibited AI use.</p>
       </section>
     <div id="liveActive" hidden>
@@ -412,7 +412,7 @@ footer{padding:19px 0 25px}
         </div>
         <div class="live-actions"><button type="button" class="secondary" id="liveHintToggle">Show a hint</button><button type="button" class="primary" id="liveCheck">Check answer</button><span class="live-save" id="liveSaveInline">Autosaves as you type</span></div>
         <div class="live-actions"><button type="button" class="secondary" id="liveAskAboutQuestion">Ask tutor for a hint about this question</button></div>
-        <div class="live-feedback" id="liveQuestionTutorReply" hidden aria-live="polite"><strong>Study coach</strong><p id="liveQuestionTutorText"></p></div>
+        <div class="live-feedback" id="liveQuestionTutorReply" hidden aria-live="polite"><strong>Study coach</strong><div class="tutor-markdown" id="liveQuestionTutorText"></div></div>
 
         <div class="live-hint" id="liveHint" hidden></div>
         <div class="live-feedback" id="liveFeedback" hidden><strong id="liveResultTitle"></strong><p id="liveExplanation"></p><p id="liveCorrectAnswer"></p></div>
