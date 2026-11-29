@@ -20,16 +20,21 @@ The Year 10 exam-preparation page is a starter resource, not a complete or exam-
 
 - **HTML** — page structure and application shell
 - **CSS** — layout, responsive styling and visual presentation
-- **JavaScript** — question flow, interactions, randomisation and local progress
+- **TypeScript** — typed question banks, flashcards, progress state and application logic
+- **JavaScript** — compiled browser output from the TypeScript source
 
-The current implementation keeps the HTML, CSS and JavaScript together in `index.html`; they are listed separately here to make the stack clear.
+The application logic is maintained in `src/app.ts` and compiled to `app.js`. The HTML and CSS remain in `index.html`.
 
 ## Run locally
 
-No build tools or package installation required.
+Requires Node.js and npm to compile the TypeScript source into the browser asset.
 
-1. Clone this repository.
-2. Open `index.html` in a browser.
+```bash
+npm install
+npm run build
+```
+
+Then open `index.html` in a browser or serve the repository root with a static file server. The application source lives in `src/app.ts`; the generated `app.js` is committed so static hosting can continue serving the site without running a build at request time. Run `npm run typecheck` before committing changes.
 
 Progress stays in that browser and does not sync between devices.
 
@@ -37,7 +42,7 @@ Progress stays in that browser and does not sync between devices.
 
 **Live site:** [study.fleed.app](https://study.fleed.app/)
 
-The current site is served as a static single-page application on Cloudflare. It needs no build step: the HTML, CSS and JavaScript are served directly. The custom domain was checked on 29 November 2026 and returned HTTP 200. DNS and hosting configuration are managed outside this repository.
+The current site is served as a static single-page application on Cloudflare. Its committed HTML, CSS and compiled JavaScript are served directly; the TypeScript build is only needed when changing the application source. The custom domain was checked on 29 November 2026 and returned HTTP 200. DNS and hosting configuration are managed outside this repository.
 
 ## Roadmap
 
