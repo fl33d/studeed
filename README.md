@@ -67,3 +67,7 @@ The site remains a static single-page application on Cloudflare. TypeScript is c
 The current version does not call an AI service and does not need an API key. Progress is stored locally in the browser. Any future server-side or AI features should be opt-in, clearly explained and designed to keep secret keys out of browser code.
 
 studeed is an independent learning project and is not affiliated with an exam board.
+
+## Interface design
+
+The **Study atelier** direction and its alternatives are recorded in [docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md](docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md). The refinement keeps the existing study flows, local progress keys, and optional server-side Study Coach boundary.
