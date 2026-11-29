@@ -93,6 +93,34 @@ footer{padding:19px 0 25px}
   .nav{gap:4px}
   .nav button{gap:5px;font-size:11px}
 }
+
+/* Year 10 exam-prep workspace */
+.exam-intro{padding:17px 19px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 27px}
+.exam-intro p{margin:5px 0;color:var(--muted);font-size:12px}
+.exam-sessions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:32px}
+.exam-session{display:flex;gap:12px;align-items:flex-start;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.exam-session input{accent-color:var(--accent);width:16px;height:16px;margin:3px 0 0;flex:0 0 auto}
+.exam-session strong{display:block;font:400 19px var(--serif)}
+.exam-session small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.exam-section{margin:30px 0}
+.exam-section>p{color:var(--muted);font-size:12px;max-width:760px}
+.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exam-card{padding:16px 17px;background:var(--surface);border:1px solid var(--line);border-radius:9px;min-width:0}
+.exam-card h3{font:400 20px var(--serif);margin:0 0 9px}
+.exam-card p{font-size:12px;color:var(--muted);margin:7px 0}
+.exam-card .exam-question{color:var(--ink);font-size:13px}
+.exam-answer{display:none;margin-top:12px;padding:12px 13px;border-radius:7px;background:var(--surface2);border-left:2px solid var(--accent)}
+.exam-answer.show{display:block}
+.exam-answer p{margin:5px 0;color:var(--muted)}
+.exam-answer strong{color:var(--ink);font-size:12px}
+.exam-tag{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
+.exam-muted{font-size:10px;color:var(--soft);margin-top:12px}
+.exam-inline-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.exam-inline-list li{padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:12px}
+.exam-inline-list strong{color:var(--ink)}
+.exam-divider{border:0;border-top:1px solid var(--line);margin:28px 0}
+@media(max-width:650px){.exam-sessions,.exam-grid{grid-template-columns:1fr}.exam-intro{padding:14px}.exam-card{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -105,6 +133,7 @@ footer{padding:19px 0 25px}
       <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
       <button data-view="practice"><span class="ico">↗</span>Practice</button>
       <button data-view="flashcards"><span class="ico">▤</span>Flashcards</button>
+      <button data-view="exam-prep"><span class="ico">◎</span>Exam prep</button>
     </nav>
   </div>
 </aside>
@@ -132,6 +161,7 @@ footer{padding:19px 0 25px}
   <div class="quicklinks">
     <button class="quick" data-goto="flashcards"><em>01 / RECALL</em><strong>Flashcards</strong><span>Learn key ideas and test what you remember.</span></button>
     <button class="quick" data-goto="practice"><em>02 / PRACTISE</em><strong>Question practice</strong><span>Work through GCSE-style maths questions.</span></button>
+    <button class="quick" data-goto="exam-prep"><em>03 / ASSESSMENTS</em><strong>Year 10 exam prep</strong><span>Maths, English, Combined Science and Christianity RE.</span></button>
   </div>
 </section>
 <section class="view" id="practice">
@@ -145,6 +175,93 @@ footer{padding:19px 0 25px}
     <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark">✳</span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
     <div class="flash-actions"><button class="secondary again" id="again">↺ review again</button><button class="secondary" id="flip">reveal answer</button><button class="secondary known" id="known">✓ got it</button></div>
   </div><aside class="flash-side"><h3>your recall</h3><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div><p>Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p></aside></div>
+</section>
+
+<section class="view" id="exam-prep">
+  <div class="hero">
+    <div><div class="eyebrow">year 10 · assessment preparation</div><h1>exam preparation</h1><p>A focused workspace for your upcoming assessments. Work through a session, attempt the questions, then reveal the worked explanations.</p></div>
+    <div class="hero-date">Monday 30 November 2026<br><span class="tiny">Target: Grade 7+</span></div>
+  </div>
+  <div class="exam-intro">
+    <div class="eyebrow">your current exam focus</div>
+    <p><strong>Maths · English · Combined Science · Religious Education (Christianity)</strong></p>
+    <p>This is a starter plan based on the subjects and topics currently known. Your exact school timetable, paper order and complete teacher-issued topic list have not been recovered, so this page does not pretend to know them. Check your school's revision sheet for anything specific.</p>
+  </div>
+
+  <div class="section-title"><h2>Tonight's study blocks</h2><span>Tick off as you finish</span></div>
+  <div class="exam-sessions">
+    <label class="exam-session"><input type="checkbox" data-exam-task="maths"><span><strong>Maths · 40 min</strong><small>Mixed practice. Maths confidence currently 3/10, so prioritise methods and correcting mistakes.</small></span></label>
+    <label class="exam-session"><input type="checkbox" data-exam-task="science"><span><strong>Combined Science · 30 min</strong><small>Biology, Chemistry and Physics. Recall first, then practise calculations and explanations.</small></span></label>
+    <label class="exam-session"><input type="checkbox" data-exam-task="english"><span><strong>English · 25 min</strong><small>Language analysis and An Inspector Calls literature preparation.</small></span></label>
+    <label class="exam-session"><input type="checkbox" data-exam-task="re"><span><strong>Christianity RE · 15 min</strong><small>Core Christian beliefs, key teachings and explaining different viewpoints.</small></span></label>
+  </div>
+
+  <section class="exam-section">
+    <div class="section-title"><h2>Mathematics</h2><span>Mixed · foundations to stretch</span></div>
+    <p>Attempt each question before revealing the method. Show working, keep track of signs and include units. These questions are original practice, not predictions of your paper.</p>
+    <div class="exam-grid">
+      <article class="exam-card"><div class="exam-tag">Algebra</div><h3>Linear equations</h3><p class="exam-question">Solve: 4(2x − 3) = 5x + 9.</p><button class="secondary exam-reveal" data-reveal="maths-a">Show worked answer</button><div class="exam-answer" id="maths-a"><strong>x = 7</strong><p>Expand: 8x − 12 = 5x + 9. Subtract 5x: 3x − 12 = 9. Add 12: 3x = 21. Divide by 3.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Percentages</div><h3>Reverse percentage</h3><p class="exam-question">After a 20% increase, a value is 84. Find the original value.</p><button class="secondary exam-reveal" data-reveal="maths-b">Show worked answer</button><div class="exam-answer" id="maths-b"><strong>70</strong><p>84 represents 120%. Original = 84 ÷ 1.2 = 70. Do not subtract 20% from 84.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Ratio</div><h3>Sharing in a ratio</h3><p class="exam-question">Share £96 in the ratio 5:3.</p><button class="secondary exam-reveal" data-reveal="maths-c">Show worked answer</button><div class="exam-answer" id="maths-c"><strong>£60 and £36</strong><p>5 + 3 = 8 parts. £96 ÷ 8 = £12 per part. 5 × £12 = £60 and 3 × £12 = £36.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Graphs</div><h3>Straight-line equation</h3><p class="exam-question">A line has gradient 3 and passes through (2, 7). Find its equation.</p><button class="secondary exam-reveal" data-reveal="maths-d">Show worked answer</button><div class="exam-answer" id="maths-d"><strong>y = 3x + 1</strong><p>Use y = mx + c. Substitute (2, 7): 7 = 3(2) + c, so c = 1.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Algebra</div><h3>Simultaneous equations</h3><p class="exam-question">Solve: 2x + y = 13 and x − y = 2.</p><button class="secondary exam-reveal" data-reveal="maths-e">Show worked answer</button><div class="exam-answer" id="maths-e"><strong>x = 5, y = 3</strong><p>Add the equations: 3x = 15, so x = 5. Substitute into x − y = 2: y = 3.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Geometry</div><h3>Pythagoras</h3><p class="exam-question">A right-angled triangle has shorter sides 5 cm and 12 cm. Find its hypotenuse.</p><button class="secondary exam-reveal" data-reveal="maths-f">Show worked answer</button><div class="exam-answer" id="maths-f"><strong>13 cm</strong><p>c² = 5² + 12² = 25 + 144 = 169. c = √169 = 13 cm.</p></div></article>
+    </div>
+    <p class="exam-muted">Also revisit: fractions, factorising, expanding brackets, indices, probability, area, angles and rearranging formulae where these are on your class list.</p>
+  </section>
+
+  <hr class="exam-divider">
+
+  <section class="exam-section">
+    <div class="section-title"><h2>Combined Science</h2><span>Biology · Chemistry · Physics</span></div>
+    <p>Use precise scientific vocabulary. In calculations, write the equation, substitute values, calculate and include the unit.</p>
+    <div class="exam-grid">
+      <article class="exam-card"><div class="exam-tag">Biology</div><h3>Enzymes</h3><p class="exam-question">Explain why an enzyme may stop working at very high temperatures.</p><button class="secondary exam-reveal" data-reveal="science-a">Show model answer</button><div class="exam-answer" id="science-a"><strong>Denaturation changes the active site.</strong><p>High temperatures can denature the enzyme. Its active site changes shape, so the substrate no longer fits and fewer enzyme-substrate complexes form.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Biology</div><h3>Osmosis</h3><p class="exam-question">What is osmosis?</p><button class="secondary exam-reveal" data-reveal="science-b">Show model answer</button><div class="exam-answer" id="science-b"><strong>Net movement of water through a partially permeable membrane.</strong><p>Water moves from a more dilute solution to a more concentrated solution, down its water concentration gradient.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Chemistry</div><h3>Relative formula mass</h3><p class="exam-question">Calculate Mr of CaCO₃. Ca = 40, C = 12, O = 16.</p><button class="secondary exam-reveal" data-reveal="science-c">Show worked answer</button><div class="exam-answer" id="science-c"><strong>100</strong><p>40 + 12 + (3 × 16) = 40 + 12 + 48 = 100.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Chemistry</div><h3>Balancing equations</h3><p class="exam-question">Balance: Al + O₂ → Al₂O₃.</p><button class="secondary exam-reveal" data-reveal="science-d">Show worked answer</button><div class="exam-answer" id="science-d"><strong>4Al + 3O₂ → 2Al₂O₃</strong><p>There are now 4 aluminium atoms and 6 oxygen atoms on each side. Change coefficients, never the small numbers inside formulae.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Physics</div><h3>Speed</h3><p class="exam-question">A cyclist travels 150 m in 12 seconds. Calculate average speed.</p><button class="secondary exam-reveal" data-reveal="science-e">Show worked answer</button><div class="exam-answer" id="science-e"><strong>12.5 m/s</strong><p>Speed = distance ÷ time = 150 ÷ 12 = 12.5 m/s.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Physics</div><h3>Electricity</h3><p class="exam-question">A 6 V battery is connected to a 3 Ω resistor. Calculate current.</p><button class="secondary exam-reveal" data-reveal="science-f">Show worked answer</button><div class="exam-answer" id="science-f"><strong>2 A</strong><p>V = IR, so I = V ÷ R = 6 ÷ 3 = 2 A.</p></div></article>
+    </div>
+    <ul class="exam-inline-list">
+      <li><strong>Biology recall:</strong> cell structures, diffusion, active transport, photosynthesis and respiration.</li>
+      <li><strong>Chemistry recall:</strong> atomic structure, periodic table, bonding, acids and conservation of mass.</li>
+      <li><strong>Physics recall:</strong> energy, forces, motion, waves, density, weight and required practicals.</li>
+    </ul>
+    <p class="exam-muted">These are broad GCSE starter topics. Your school's Combined Science topic list takes priority.</p>
+  </section>
+
+  <hr class="exam-divider">
+
+  <section class="exam-section">
+    <div class="section-title"><h2>English</h2><span>Language · Literature</span></div>
+    <div class="exam-grid">
+      <article class="exam-card"><div class="exam-tag">Language</div><h3>PEZCE and analysis</h3><p class="exam-question">How does a writer create tension in this sentence: “The door creaked open, but nobody stood on the other side”?</p><button class="secondary exam-reveal" data-reveal="english-a">Show model response</button><div class="exam-answer" id="english-a"><strong>Focus on the contrast and the verb “creaked”.</strong><p>The verb “creaked” suggests a slow, unsettling movement, making the opening of the door seem threatening. The contrast between the door opening and the absence of anyone creates uncertainty. Use the exact PEZCE structure your teacher taught you; do not force a generic paragraph formula if your class uses a specific one.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Literature</div><h3>An Inspector Calls</h3><p class="exam-question">How does Priestley present responsibility in the play?</p><button class="secondary exam-reveal" data-reveal="english-b">Show essay plan</button><div class="exam-answer" id="english-b"><strong>Possible argument:</strong><p>Priestley contrasts characters who accept responsibility with those who reject it. Build paragraphs around Mr Birling's self-interest, Sheila's willingness to reflect, and the Inspector's message about collective responsibility. Discuss how the audience is encouraged to judge the Birlings' attitudes. Use accurate quotations from your own copy of the play.</p></div></article>
+    </div>
+    <ul class="exam-inline-list">
+      <li><strong>Language:</strong> practise inference, language analysis, structure, evaluation and descriptive or narrative writing.</li>
+      <li><strong>Literature:</strong> revise characters, responsibility, class, gender, generational conflict and the Inspector's role in <em>An Inspector Calls</em>.</li>
+    </ul>
+  </section>
+
+  <hr class="exam-divider">
+
+  <section class="exam-section">
+    <div class="section-title"><h2>Religious Education</h2><span>Christianity</span></div>
+    <p>Revise the central Christian beliefs below. Different schools and exam boards select different details, so use your class notes for the exact assessed scope.</p>
+    <div class="exam-grid">
+      <article class="exam-card"><div class="exam-tag">Beliefs</div><h3>The Trinity</h3><p class="exam-question">What do Christians mean by the Trinity?</p><button class="secondary exam-reveal" data-reveal="re-a">Show model answer</button><div class="exam-answer" id="re-a"><strong>One God in three persons.</strong><p>Father, Son and Holy Spirit. Christians understand these as distinct persons who are one God, not three separate gods.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Beliefs</div><h3>Incarnation</h3><p class="exam-question">What is the Incarnation?</p><button class="secondary exam-reveal" data-reveal="re-b">Show model answer</button><div class="exam-answer" id="re-b"><strong>God becoming human in Jesus Christ.</strong><p>Christians believe Jesus is both fully human and fully divine.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Jesus</div><h3>Resurrection</h3><p class="exam-question">Why is the Resurrection important to Christians?</p><button class="secondary exam-reveal" data-reveal="re-c">Show model answer</button><div class="exam-answer" id="re-c"><strong>It supports belief in Jesus' victory over death.</strong><p>It is central to Christian faith and gives many Christians hope in life after death.</p></div></article>
+      <article class="exam-card"><div class="exam-tag">Salvation</div><h3>Salvation</h3><p class="exam-question">What is meant by salvation?</p><button class="secondary exam-reveal" data-reveal="re-d">Show model answer</button><div class="exam-answer" id="re-d"><strong>Deliverance from sin and its consequences.</strong><p>Christians connect salvation with Jesus' life, death and resurrection. Traditions differ in how they explain grace, faith and good works.</p></div></article>
+    </div>
+    <ul class="exam-inline-list">
+      <li><strong>Also recall:</strong> creation, stewardship, crucifixion, forgiveness, worship, prayer and Christian views about life after death.</li>
+      <li><strong>Exam technique:</strong> explain the belief, give a relevant teaching or example from your class notes, then show why it matters to Christians. For evaluation questions, explain more than one viewpoint and reach a reasoned conclusion.</li>
+    </ul>
+  </section>
+  <p class="exam-muted">Your checklist and open/closed answers are stored in this browser only. They do not sync between devices.</p>
 </section>
 </main>
 <footer><span>Studeed</span></footer>
@@ -206,6 +323,27 @@ $("flashcard").addEventListener("click",flipCard);$("flip").addEventListener("cl
 function rateCard(known){if(!recall.reviewed.includes(cardIndex))recall.reviewed.push(cardIndex);if(known){if(!recall.known.includes(cardIndex))recall.known.push(cardIndex)}else{recall.known=recall.known.filter(x=>x!==cardIndex)}localStorage.setItem("studeed-flashcards",JSON.stringify(recall));cardIndex=(cardIndex+1)%cards.length;revealed=false;renderCard()}
 $("known").addEventListener("click",()=>rateCard(true));$("again").addEventListener("click",()=>rateCard(false));
 $("today").textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+
+// Year 10 exam-prep interactions; progress remains local like the rest of Studeed.
+const examPrepKey = "studeed-exam-prep-v1";
+let examPrepState = read(examPrepKey,{});
+document.querySelectorAll("[data-reveal]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const panel=$(button.dataset.reveal);
+    if(!panel)return;
+    panel.classList.toggle("show");
+    button.textContent=panel.classList.contains("show")?"Hide worked answer":"Show worked answer";
+  });
+});
+document.querySelectorAll("[data-exam-task]").forEach(box=>{
+  const key=box.dataset.examTask;
+  box.checked=!!examPrepState[key];
+  box.addEventListener("change",()=>{
+    examPrepState[key]=box.checked;
+    localStorage.setItem(examPrepKey,JSON.stringify(examPrepState));
+  });
+});
+
 renderStats();renderCard();
 </script>
 </body>
