@@ -64,3 +64,106 @@ The first signature layer changes core variables and selected cards, but some in
 A blanket dark override is not acceptable if it leaves old hard-coded greens or causes contrast failures. Inventory every component and state, especially answer feedback, flashcard reveal, exam session, Live Study and Study Coach errors. Inspect 375/390/768/1440px, empty/populated progress, keyboard focus and reduced motion.
 
 Reference synthesis: [Apple HIG design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [Material 3 Expressive research](https://design.google/library/expressive-material-design-google-research), [Craft](https://www.craft.do/).
+
+
+## Full-product redesign — Studeed moves from reskin to a complete experience rethink
+
+**Decision:** Studeed is not a quick theme pass. The earlier "Study atelier" CSS experiment is a visual study only and is not the product redesign. The next design candidate is **Draft D — The learning workspace**. It must be designed, critiqued and tested as a complete product experience, from first visit through question feedback and session review.
+
+### Product audit — current behaviour and protected capabilities
+
+The current implementation is a static single-page app with a TypeScript source compiled to `main.js`, an optional same-origin Cloudflare Worker route for Study Coach, and browser-local progress.
+
+| Current area | Verified existing capability | Redesign boundary |
+|---|---|---|
+| Overview | Local question totals, correct totals, accuracy; one active Maths subject; several explicitly unavailable subject tiles; quick links | Rebuild home hierarchy and subject availability messaging without pretending more subjects are live |
+| Maths practice | 35 original Higher Tier questions across U01H–U04H, mixed/focused sessions, multiple choice and typed input, maths keypad, hints, worked reasoning and common-mistake notes | Rebuild question workspace and responsive answer controls; preserve IDs, accepted answers, validation and feedback |
+| Flashcards | 16 Maths Foundations cards, reveal/flip, review-again and got-it states, recall totals | Rebuild deck navigation and card composition; preserve card ordering/data and existing state |
+| Exam prep | Maths unit examples plus starter resources for Combined Science, English and Christianity RE; revealable answers and browser-local checkboxes | Reframe as a structured resource library, clearly label starter content vs the fuller Maths set; preserve all existing notes, reveal controls and checklist behaviour |
+| Live Study | Fixed 10-question guided Maths session; answer and working autosaved locally; confidence choices, hint, check-answer and a session report; resume capability | Make this the focused session mode with stronger progress and state hierarchy; preserve order, answer checking, resume and report |
+| Study Coach | Separate on-demand form; explicit button submission; optional context fields; same-origin Worker API; server-side Workers AI; bounded request and rate-limiting | Give the feature a clear and calm place within the Live Study entry flow; remain opt-in and never send data as the user types |
+
+### Data and privacy invariants
+
+The following browser storage keys and their existing schemas/migrations must remain compatible:
+
+- `studeed-progress` — question totals, completed question IDs and progress version.
+- `studeed-flashcards` — known/reviewed card IDs and recall version.
+- `studeed-exam-prep-v1` — exam-preparation checklist booleans.
+- `studeed-live-session-v1` — current Live Study order, index, answers, working, confidence and session timestamps.
+
+Keep progress on the current device. Do not introduce accounts, analytics, cross-device sync, a new database, or a paid service within this redesign. Do not expose Workers AI bindings or secrets in the browser. Keep the on-demand request route server-side, same-origin, origin-checked and rate-limited. A local progress screen must say exactly what is saved locally; do not imply that the server stores or syncs learner work.
+
+**Privacy correction:** remove the specific school name from the public-facing Live Study description. Refer to the included topics without identifying a school. Avoid inserting a school name, timetable, teacher or assessment details into public copy, analytics, prompts or source screenshots.
+
+### Three complete directions considered
+
+#### Draft A — The resource library
+
+A calm editorial catalogue of subjects, units and learning materials. The user opens a subject, then a unit, then a practice or resource. It gives the content a strong structure and makes future subject expansion straightforward.
+
+**Strengths:** excellent discovery and scalable navigation; clear distinction between courses and resource collections.  
+**Weaknesses:** not enough emphasis on resuming an activity; practice and recall can feel like separate destinations rather than a continuous learning loop; risks adding multiple nested levels for the amount of current content.
+
+#### Draft B — Focus studio
+
+The app opens into a near-fullscreen question/session experience. Overview, subject catalogue, practice, flashcards and the coach become secondary entry points. A single activity takes over the screen with progress, working space, hints and feedback.
+
+**Strengths:** strong concentration; works well for Live Study; feels immersive and purpose-built.  
+**Weaknesses:** poor first-use discovery; hides the small but useful content library; does not make the difference between the 35-question set, 16 flashcards and starter resources obvious; too dominant as the whole app.
+
+#### Draft C — The learning workspace (selected for the next iteration)
+
+A balanced, content-first dashboard with a stable workspace rail on desktop and an accessible compact navigation on phones. The home view is a concise "what is available / where do I continue?" surface, not a wall of statistics. Practice, flashcards and Live Study open into focused activity modes. Exam prep is a browsable resource area that separates the deeper Maths unit material from the starter subject notes.
+
+**Strengths:** preserves all existing jobs and keeps them understandable; provides a simple route into each mode; supports a richer Studeed identity without turning it into a gamified tracker.  
+**Risks:** the app could still become five visually disconnected sections unless navigation, title hierarchy, material, selection state and transition language are shared consistently.
+
+### Research that changed the direction
+
+The new evidence supports a careful blend of clear navigation, task-specific focus and restrained expressive feedback:
+
+- **Apple materials:** Liquid Glass belongs on functional layers such as toolbars, sidebars and navigation, not behind learning content. Its regular material adjusts background luminance to protect legibility; clearer material is reserved for rich media surfaces. Studeed should use dark adaptive glass on the rail/topbar or phone navigation only; question text and worked solutions stay crisp.
+- **Apple macOS guidance:** large screens can present more content with fewer nested levels; controls should be hideable when secondary, and shortcuts should complement pointer/touch use. Mobile needs large, predictable tap targets without shrinking the desktop controls.
+- **Google Material 3 Expressive:** shape, size, motion, colour and containment can create hierarchy and emotional character. The research also cautions against abandoning familiar interaction patterns: a playful redesign that makes a playlist unrecognisable harms usability. Studeed gets one consistent selected-state star marker and related shape changes, not random shape decoration.
+- **Khan Academy:** the home dashboard makes next steps, course progress and the learning queue understandable; mastery indicators appear across course and unit contexts. Studeed can borrow the clear distinction between course/subject and next activity, but it cannot claim a learning queue, mastery system, assignments, gems or streaks without the data and functionality to support them.
+- **Brilliant:** lessons begin with a focused concept, visual intuition and active problem-solving with immediate feedback. This suggests a useful question hierarchy—prompt first, answer and working, then feedback and one next action—rather than adding more dashboard widgets.
+- **Learning research:** recent classroom meta-analysis found average benefits for retrieval, distributed and interleaved practice, with moderators depending on content, timing and feedback. A review in *Nature Reviews Psychology* also discusses spacing and retrieval practice. These findings inform the experience, but do not justify adding an unsourced "AI recommended next topic" feature or altering validated question content as part of a visual redesign.
+
+Reference sources: [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Apple macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), [Google Material 3 Expressive research](https://design.google/library/expressive-material-design-google-research), [Khan Academy learner dashboard](https://support.khanacademy.org/hc/en-us/articles/46935588089997-How-do-I-use-the-student-dashboard-in-Khan-Academy), [Khan Academy skill progress](https://support.khanacademy.org/hc/en-us/articles/47078681852045-Where-can-I-view-my-skill-progress-in-Khan-Academy-Reimagined), [Brilliant learning approach](https://brilliant.org/about/), [2026 classroom practice meta-analysis](https://doi.org/10.1007/s10648-026-10225-5), and [spacing/retrieval review](https://www.nature.com/articles/s44159-022-00089-1).
+
+### Draft D — The learning workspace, second iteration
+
+Draft C is now being refined into a complete composition:
+
+1. **Navigation and frame:** a slim left rail on wide screens, a compact mobile navigation surface with safe-area spacing, a context-aware topbar and a local-save/privacy cue. The rail and topbar use the shared Apple-inspired dark regular glass; content panels do not.
+2. **Home / Overview:** a clear greeting/title and date, three factual progress values, one central Maths continuation/practice area, a compact progress detail panel, and quick destinations for Flashcards, Exam prep and Live Study. No calendar, streak, missions, social ranking or invented activity feed.
+3. **Subject library:** a truthful "Available now" Maths area, with future/short-form resources clearly separated. Do not disguise "coming soon" pages as fully working courses.
+4. **Practice:** a focused one-question-at-a-time workspace. Unit and mixed set are selected before starting; the question and answer are dominant; hints and worked feedback have separate, predictable surfaces; the maths keypad supports touch without overwhelming a keyboard user.
+5. **Flashcards:** a tactile but calm flip card, clear front/back hierarchy, visible current-card position, and unmistakable Review again / Got it actions. Do not use a deck timer or gamified streak.
+6. **Exam prep:** a browsable resource index grouped by subject with the full Maths U01H–U04H area highlighted as the deeper question set, and the other existing resources honestly labelled as starter examples. Each revealable answer remains in context. The existing checklist remains accessible and locally saved.
+7. **Live Study:** a distraction-free session with one question at a time, a stable progress line, separate answer and working areas, a confidence choice, hint, check-answer feedback and a clear next action. The final report reflects recorded answers/confidence and is explicitly not an AI assessment.
+8. **Study Coach:** a quiet optional extension of Live Study, with a clear offline/ready state and a prominent "Only sent when you ask" privacy explanation. It does not prefill or send personal information and has no automatic prompts.
+9. **Star-state language:** a single small star marker indicates the active nav destination or current focus. When the selected destination changes, that same marker morphs into a related rounded/contained shape. It never becomes a set of decorative stars, a progress meter, or the sole indication of selection.
+10. **Visual system:** Hamood ink/paper palette and grid; sage retained only for learning semantics (correctness, learning progress and key learning feedback); a restrained cool slate used for keyboard focus and neutral selection; editorial serif for major page titles, clean sans for content and a mono face only for short technical metadata. Use hairlines, fewer surfaces, larger readable labels and consistent left edges.
+
+### Draft D critique and required refinement
+
+| Area | Risk | Release decision |
+|---|---|---|
+| Overview | Three stats + multiple quick links can become a card grid | Use one featured "continue / start" region and one concise progress detail; quick actions stay secondary |
+| Subject cards | Coming-soon subject tiles create false expectations | Separate live interactive practice from starter material and future content |
+| Practice | Combining answer, keypad, hints and feedback is dense on mobile | Stack controls; keypad must never obscure the question or keyboard; keep hints collapsed |
+| Flashcards | Card flip can hide the action to rate recall | Keep front/back status and the two rating actions permanently visible when appropriate |
+| Exam prep | Long set of static examples can become a long feed | Use a subject index and section navigation; preserve content, avoid excessive accordions |
+| Live Study | Multiple metrics compete with question and working | Keep the question central; metrics secondary; confidence choice explicit |
+| Study Coach | Could look available when Worker binding is offline | Show truthful readiness state and errors; make requests only on an explicit click |
+| Glass | Heavy blur reduces legibility over complex questions | Apply only to navigation and transient tool surfaces; keep content surfaces solid and legible |
+| Expressive star | Can become generic sparkle decoration | One active marker, one state transition, no confetti or repeating animation |
+| Privacy | Existing copy names a school | Remove the specific school reference; maintain local-only progress and opt-in Coach boundary |
+
+### Required implementation and QA
+
+This is a complete redesign, not a CSS-only pass. Before it can merge, build and review the actual page composition at 320, 375, 390, 768, 1024, 1440 and wide desktop. Test all navigation destinations and verify each visible control. Test practice in mixed/focused mode, wrong/correct/blank input, keypad and keyboard input, hint and worked feedback, flashcard reveal/review/got-it, every exam-answer reveal and checklist persistence, Live Study new/resume/complete/report, Worker ready/offline/failed states, local storage restoration, reduced motion/transparency, keyboard focus and long/empty content.
+
+Do not change question/flashcard text or answer validation during the design pass. If a content error is found, record it separately for a verified content correction. Do not remove a feature to make the redesign easier. This new visual branch is not a production release until the complete page and all flows pass.
