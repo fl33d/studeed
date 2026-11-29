@@ -496,6 +496,7 @@ function appendTutorInline(parent, raw) {
         parent.append(document.createTextNode(raw.slice(last)));
 }
 function renderTutorMarkdown(target, markdown) {
+    target.classList.add("tutor-markdown");
     target.replaceChildren();
     const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
     let paragraph = [];
