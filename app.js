@@ -461,6 +461,101 @@ async function checkTutorStatus() {
         $("liveAiStatus").className = "live-ai-status offline";
     }
 }
+function appendTutorInline(parent, raw) {
+    const token = /(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_|\x60([^\x60]+)\x60)/g;
+    let last = 0;
+    let match;
+    while ((match = token.exec(raw))) {
+        if (match.index > last)
+            parent.append(document.createTextNode(raw.slice(last, match.index)));
+        let node;
+        if (match[2] && match[3]) {
+            const url = new URL(match[3]);
+            node = document.createElement("a");
+            node.setAttribute("href", url.href);
+            node.setAttribute("target", "_blank");
+            node.setAttribute("rel", "noopener noreferrer");
+            node.textContent = match[2];
+        }
+        else if (match[4] || match[5]) {
+            node = document.createElement("strong");
+            node.textContent = match[4] || match[5];
+        }
+        else if (match[6] || match[7]) {
+            node = document.createElement("em");
+            node.textContent = match[6] || match[7];
+        }
+        else {
+            node = document.createElement("code");
+            node.textContent = match[8];
+        }
+        parent.append(node);
+        last = token.lastIndex;
+    }
+    if (last < raw.length)
+        parent.append(document.createTextNode(raw.slice(last)));
+}
+function renderTutorMarkdown(target, markdown) {
+    target.replaceChildren();
+    const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+    let paragraph = [];
+    let list = null;
+    let listType = "";
+    const flushParagraph = () => { if (!paragraph.length)
+        return; const p = document.createElement("p"); appendTutorInline(p, paragraph.join(" ").trim()); target.append(p); paragraph = []; };
+    const closeList = () => { list = null; listType = ""; };
+    for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+            flushParagraph();
+            closeList();
+            continue;
+        }
+        const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+        if (heading) {
+            flushParagraph();
+            closeList();
+            const h = document.createElement("h" + heading[1].length);
+            appendTutorInline(h, heading[2]);
+            target.append(h);
+            continue;
+        }
+        if (/^([-*_])\1\1+\s*$/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            target.append(document.createElement("hr"));
+            continue;
+        }
+        const quote = /^>\s?(.*)$/.exec(trimmed);
+        if (quote) {
+            flushParagraph();
+            closeList();
+            const b = document.createElement("blockquote");
+            appendTutorInline(b, quote[1]);
+            target.append(b);
+            continue;
+        }
+        const unordered = /^(?:[-*+]|\u2022)\s+(.+)$/.exec(trimmed);
+        const ordered = /^\d+[.)]\s+(.+)$/.exec(trimmed);
+        if (unordered || ordered) {
+            flushParagraph();
+            const type = ordered ? "ol" : "ul";
+            if (!list || listType !== type) {
+                closeList();
+                list = document.createElement(type);
+                listType = type;
+                target.append(list);
+            }
+            const li = document.createElement("li");
+            appendTutorInline(li, (unordered || ordered)[1]);
+            list.append(li);
+            continue;
+        }
+        closeList();
+        paragraph.push(trimmed);
+    }
+    flushParagraph();
+}
 async function requestTutor(payload, replyBoxId, replyTextId, title) {
     const button = $("liveTutorAsk");
     if (button && replyBoxId === "liveTutorReply") {
@@ -481,7 +576,7 @@ async function requestTutor(payload, replyBoxId, replyTextId, title) {
         const result = await response.json();
         if (!response.ok)
             throw new Error(result.error || "The study coach is not available right now.");
-        out.textContent = String(result.reply || "I couldn't produce a response. Try asking in a different way.");
+        renderTutorMarkdown(out, String(result.reply || "I could not produce a response. Try asking in a different way."));
         box.querySelector("strong").textContent = title;
     }
     catch (error) {
