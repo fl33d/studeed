@@ -6,11 +6,15 @@ studeed is currently a static, single-page application. It is designed to run di
 
 ## Features
 
-- Responsive dashboard and simple subject navigation
+- Responsive dashboard with subject navigation, maths practice and flashcards
 - Starter maths question bank covering index laws, standard form, expanding, factorising, linear equations, percentages and quadratics
-- Randomised practice sessions
-- Hints and worked explanations after answers
+- Year 10 exam-preparation workspace for Maths, English, Combined Science and Christianity RE
+- Original mixed Maths questions with worked solutions, plus short Biology, Chemistry, Physics, English and Christianity recall practice
+- A revision-block checklist saved locally in the current browser
+- Randomised maths practice sessions, hints and worked explanations
 - Progress saved in the current browser using local storage
+
+The Year 10 exam-preparation page is a starter resource, not a complete or exam-board-verified course. Students should check their teacher's topic list and assessment timetable; the app does not infer the order or content of school exams.
 
 ## Languages and technologies
 
