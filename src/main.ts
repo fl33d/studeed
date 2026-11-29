@@ -108,7 +108,7 @@ $("answerform").addEventListener("submit",e=>{
  if(!ok&&attemptsForQuestion===1){
   $("feedback").className="feedback show retry";
   $("feedback").innerHTML="<strong>Not quite — have another go.</strong><p>You have another attempt. Try a hint or check the method you used.</p>";
-  $("answerform").querySelector<HTMLButtonElement>('button[type="submit"]')!.textContent="Try again";
+  ($("answerform").querySelector('button[type="submit"]') as HTMLButtonElement).textContent="Try again";
   $("answer").focus();
   return;
  }
