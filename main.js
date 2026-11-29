@@ -284,8 +284,8 @@ async function checkTutorStatus() {
  try {
   const response = await fetch("/api/health", {method:"GET",credentials:"same-origin",cache:"no-store"});
   if (!response.ok) throw new Error("not available");
-  const data = await response.json() as {ok?:boolean};
-  if (!data.ok) throw new Error("not ready");
+  const data = await response.json();
+  if (!data.ok || data.aiBindingConfigured !== true) throw new Error("not ready");
   $("liveAiStatus").textContent = "AI coach ready";
   $("liveAiStatus").className = "live-ai-status ready";
  } catch {
