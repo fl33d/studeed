@@ -32,7 +32,7 @@ The Year 10 exam-preparation page is a starter resource, not a complete or exam-
 
 Live Study is an offline-first guided session. Answers, working and confidence flags are saved in the current browser. Fixed-answer Maths checks run locally. The optional Study Coach sends a question and any work the student chooses to submit to the same-origin `/api/tutor` endpoint; the Cloudflare Worker calls Workers AI server-side. Studeed does not send answers while the student types or store tutor requests on its own server. The coach is intended for revision, not assignments where a teacher has prohibited AI use.
 
-The app logic lives in `src/main.ts`. TypeScript compiles to the committed root-level `main.js`, loaded by the existing `index.html`. The build adds no runtime framework or server dependency. The interface, browser-local progress keys and static hosting layout remain intact.
+The browser logic lives in `src/main.ts` and compiles to the committed root-level `main.js`. The Cloudflare Worker entrypoint lives in `src/worker.ts`; Wrangler serves the root-level static app and routes `/api/*` to the Worker. `.assetsignore` prevents source files and configuration from being uploaded as public assets. Cloudflare Workers AI is called only from the Worker, never directly from browser code.
 
 ## Run locally
 
@@ -44,7 +44,7 @@ npm run typecheck
 npm run build
 ```
 
-Then serve the repository root as a static site or open `index.html`. The generated `main.js` is committed so the current static hosting arrangement can serve the page without a runtime build step.
+Then run `npm run dev` to preview the app and its Worker locally. Run `npm run deploy` to build the browser TypeScript and deploy the Worker.
 
 Progress stays in that browser and does not sync between devices.
 
