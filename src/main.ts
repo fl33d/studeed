@@ -66,7 +66,24 @@ function renderStats(): void {
 function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"study resources":name==="live"?"live study":"flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding()}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
-document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("subjectnote").textContent=b.dataset.subject==="maths"?"Maths practice and flashcards are available now. More subjects are being built.":"This subject is coming soon. Maths is available to practise now."}));
+document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ const subject=b.dataset.subject;
+ if(subject==="maths"){
+  $("subjectnote").textContent="Choose one of the four units below, or start a mixed Higher Tier set.";
+  document.querySelector(".unit-path-section")?.scrollIntoView({block:"start"});
+  return;
+ }
+ const sections=Array.from(document.querySelectorAll<HTMLElement>("#exam-prep .exam-section"));
+ const target=sections.find(section=>{
+  const heading=section.querySelector("h2")?.textContent?.toLowerCase()||"";
+  return subject==="english"?heading.includes("english"):heading.includes("combined science");
+ });
+ const label=subject==="english"?"English":"Combined Science";
+ $("subjectnote").textContent=label+" starter resources are available in Study resources. These are examples, not a complete course.";
+ showView("exam-prep");
+ if(target)target.scrollIntoView({block:"start"});
+}));
 function setMathText(el: HTMLElement, value: string): void {el.replaceChildren();const parts=String(value).split(/([A-Za-z0-9]+\/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g);for(const part of parts){const match=part.match(/^([A-Za-z0-9]+)\/([A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);if(!match){el.append(document.createTextNode(part));continue}const frac=document.createElement("span");frac.className="frac";const top=document.createElement("span");top.className="frac-top";top.textContent=match[1];const line=document.createElement("span");line.className="frac-line";const bottom=document.createElement("span");bottom.className="frac-bottom";bottom.textContent=match[2];frac.append(top,line,bottom);el.append(frac)}}
 function normal(s: string): string {return s.toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c))).replace(/[⁻−]/g,"-").replace(/⁺/g,"+").replace(/[\s£,]/g,"").replace(/[×·]/g,"x").replace(/\*+/g,"x").replace(/\^/g,"")}
 let activeUnit: UnitId | "mixed" = "mixed";
