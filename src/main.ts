@@ -67,7 +67,7 @@ function start(unit: UnitId | "mixed" = "mixed"): void {
  $("sessionlabel").textContent=unit==="mixed"?"higher tier · mixed practice":unit+" · focused practice";
  showView("practice");showQuestion();
 }
-$("startfiltered").addEventListener("click",()=>start($("unitfilter").value));
+$("startfiltered").addEventListener("click",()=>start($("unitfilter").value as UnitId | "mixed"));
 document.querySelectorAll<HTMLElement>("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.startUnit)));
 function showQuestion(): void {
  locked=false;selectedChoice=null;const item=bank[queue[index]];
