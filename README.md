@@ -31,14 +31,9 @@ Progress stays in that browser and does not sync between devices.
 
 ## Deployment
 
-The project can be hosted as a static site on Cloudflare Pages:
+**Live site:** [study.fleed.app](https://study.fleed.app/)
 
-1. Connect the `fl33d/studeed` repository.
-2. Select the `main` branch.
-3. Leave the build command empty.
-4. Set the build output directory to `/`.
-
-No deployment or DNS changes are made by this repository.
+The current site is served as a static single-page application on Cloudflare. It needs no build step: the HTML, CSS and JavaScript are served directly. The custom domain was checked on 29 November 2026 and returned HTTP 200. DNS and hosting configuration are managed outside this repository.
 
 ## Roadmap
 
