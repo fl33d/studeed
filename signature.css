@@ -928,8 +928,25 @@ footer {
     height: 5px;
     background: var(--slate);
     clip-path: polygon(50% 0%,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0% 50%,39% 37%);
+    transition: transform .34s var(--spring), clip-path .34s var(--ease);
   }
-  .mobile-nav button.active:hover::after { transform: rotate(45deg); }
+  .mobile-nav button[data-view="practice"].active::after {
+    transform: rotate(22.5deg);
+    clip-path: polygon(50% 0%,82% 15%,100% 50%,82% 85%,50% 100%,18% 85%,0% 50%,18% 15%);
+  }
+  .mobile-nav button[data-view="flashcards"].active::after {
+    transform: rotate(45deg);
+    clip-path: polygon(50% 0%,88% 20%,88% 80%,50% 100%,12% 80%,12% 20%);
+  }
+  .mobile-nav button[data-view="exam-prep"].active::after {
+    transform: rotate(22.5deg);
+    clip-path: polygon(50% 0%,92% 25%,92% 75%,50% 100%,8% 75%,8% 25%);
+  }
+  .mobile-nav button[data-view="live"].active::after {
+    transform: rotate(45deg);
+    clip-path: polygon(50% 0%,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0% 50%,15% 15%);
+  }
+  .mobile-nav button.active:hover::after { filter: drop-shadow(0 0 4px rgba(167,171,194,.45)); }
   footer { padding: 16px 18px calc(110px + env(safe-area-inset-bottom)); }
   .flash-layout { grid-template-columns: 1fr; }
   .flash-side { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 10px; }
