@@ -206,3 +206,41 @@ The Fleed ecosystem shares **Hamood's visual identity**, not a single interactio
 The user experience must remain native to each product's actual job. Fleedfolio is a canvas/editor with an immersive dock and contextual shelves; Studeed is a guided learning environment with unit paths, retries, worked support and focused sessions; FleedAI is an operational workbench with real run inspection, routing and memory controls; Fleed is an editorial project index. Never add a shared sidebar, dock, dashboard, command palette or workflow simply for visual consistency. Each visible interaction must help the product's real user task, respond clearly to input, and work with keyboard, pointer and touch where appropriate.
 
 **Interactive does not mean noisy.** A useful interaction has an understandable state, a clear response, a way to reverse or recover, and a reduced-motion fallback. The star is a restrained active-state instrument that can morph into a related shape; it is not a universal logo, a sparkle trail or a substitute for a text label. Use richer interactions where they improve the workflow, not decorative animation on every surface.
+
+
+## Iteration cycle 3 — actual browser review and release state
+
+**Selected direction:** Draft D — The learning workspace, with Studeed's interactive learning model and the Hamood visual signature.
+
+### Refined product decisions
+
+- The visual system remains Hamood-led: dark ink and paper contrast, editorial serif headings, controlled grid, restrained adaptive glass on navigation, a crisp content canvas, and a small morphing star as the selected-state marker.
+- The user clarified that the shared Hamood identity must not flatten UX across the ecosystem. Studeed retains its own highly interactive learning experience; Sparx is a reference for learning flow, not branding or a template.
+- The four-unit pathway is derived from the actual question bank totals and local completed question IDs: U01H (10), U02H (9), U03H (8) and U04H (8).
+- Subject tiles now navigate to the Maths pathway or the appropriate English / Combined Science starter-resource section; they no longer act as styling-only selectors.
+- The home screen's progress labels explicitly say that values are in this browser. No server-sync or mastery claim is implied.
+- The one-retry practice flow, question identifier, hints, worked solution, common-mistake explanation and unit launch all use the existing question bank and storage structures.
+- The specific school reference has been removed from the public Live Study description.
+
+### Browser evidence
+
+The Playwright review on the branch's generated application bundle completed successfully on the current TypeScript source revision and exercised:
+
+- 320, 375, 390, 768, 1024 and 1440px layouts with no horizontal overflow
+- actual local Worker preview (HTTP 200)
+- subject-card navigation into the Maths pathway and subject resources
+- practice wrong → retry → worked solution
+- unit selection and question ID
+- flashcard reveal, rating and browser persistence
+- exam resource answer reveal and local checklist persistence
+- Live Study start, answer feedback and browser persistence
+- mobile navigation and practice/Live Study at 390px
+- zero browser JavaScript exceptions
+
+The build workflow passed type-check, production build, generated `app.js` synchronization, bundle consistency check and Wrangler deployment dry-run. The bundle synchronization bot commit contains the output generated from the tested TypeScript source.
+
+### Remaining release checks
+
+- Re-run the full workflow on the exact current PR head after documentation updates.
+- Verify the actual Cloudflare deployment after merge. A successful Worker dry-run is not a live deployment.
+- Preserve the current Worker AI binding, same-origin Study Coach endpoint, local progress keys, and question/flashcard content.
