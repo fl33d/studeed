@@ -110,28 +110,12 @@ export default {
       try {
         const result = await env.AI.run(MODEL,{
           messages:[{role:"system",content:system},{role:"user",content:user}],
-          max_tokens:320,
-          temperature:0.2
+          max_tokens:480,
+          temperature:0.2,
+          chat_template_kwargs:{enable_thinking:false}
         });
         const reply = extractReply(result);
-        if (!reply) {
-          const object = result && typeof result === "object" ? result as Record<string, unknown> : null;
-          const choices = object && Array.isArray(object.choices) ? object.choices : [];
-          const first = choices.length && choices[0] && typeof choices[0] === "object" ? choices[0] as Record<string, unknown> : null;
-          const message = first?.message && typeof first.message === "object" ? first.message as Record<string, unknown> : null;
-          const diagnostic = {
-            resultType: typeof result,
-            resultConstructor: result && typeof result === "object" ? (result as {constructor?:{name?:string}}).constructor?.name || "object" : null,
-            resultKeys: object ? Object.keys(object).slice(0,20) : [],
-            responseType: object ? typeof object.response : "missing",
-            outputTextType: object ? typeof object.output_text : "missing",
-            choicesLength: choices.length,
-            firstChoiceKeys: first ? Object.keys(first).slice(0,12) : [],
-            messageKeys: message ? Object.keys(message).slice(0,12) : [],
-            contentType: message ? typeof message.content : "missing"
-          };
-          return json({error:"The study coach returned an empty reply. Try again.",diagnostic},502);
-        }
+        if (!reply) return json({error:"The study coach returned an empty reply. Try again."},502);
         return json({reply:reply.slice(0,5000)});
       } catch {
         return json({error:"The study coach could not respond. Your saved work is safe; try again later."},503);
