@@ -221,6 +221,8 @@ function renderLiveQuestion(): void {
  $("liveCorrectAnswer").textContent = record.checked ? "Answer: " + question.displayAnswer : "";
  $("liveNext").hidden = !record.checked;
  $("liveNext").textContent = liveState.index === liveState.order.length - 1 ? "Finish session →" : "Next question →";
+ $("liveQuestionTutorReply").hidden = true;
+ $("liveAskAboutQuestion").disabled = false;
  $("liveCheck").hidden = record.checked;
  $("liveSaveStatus").textContent = "Saved on this device";
  renderLiveStats();
@@ -315,5 +317,59 @@ $("liveHintToggle").addEventListener("click",() => {
  $("liveHintToggle").textContent = hint.hidden ? "Show a hint" : "Hide hint";
 });
 $("liveCheck").addEventListener("click",checkLiveAnswer);
+
+async function checkTutorStatus(): Promise<void> {
+ try {
+  const response = await fetch("/api/health", {method:"GET",credentials:"same-origin",cache:"no-store"});
+  if (!response.ok) throw new Error("not available");
+  const data = await response.json() as {ok?:boolean};
+  if (!data.ok) throw new Error("not ready");
+  $("liveAiStatus").textContent = "AI coach ready";
+  $("liveAiStatus").className = "live-ai-status ready";
+ } catch {
+  $("liveAiStatus").textContent = "AI setup pending";
+  $("liveAiStatus").className = "live-ai-status offline";
+ }
+}
+interface TutorRequest {
+ subject: string; topic: string; question: string; answer: string; working: string; action: "coach" | "hint";
+}
+async function requestTutor(payload: TutorRequest, replyBoxId: string, replyTextId: string, title: string): Promise<void> {
+ const button = $("liveTutorAsk") as HTMLButtonElement | null;
+ if (button && replyBoxId === "liveTutorReply") {button.disabled = true;button.textContent = "Thinking…";}
+ const askButton = $("liveAskAboutQuestion") as HTMLButtonElement | null;
+ if (askButton && replyBoxId === "liveQuestionTutorReply") {askButton.disabled=true;askButton.textContent="Thinking…";}
+ const box=$(replyBoxId) as HTMLElement;
+ const out=$(replyTextId) as HTMLElement;
+ box.hidden=false;
+ out.textContent="Thinking through your question…";
+ try {
+  const response=await fetch("/api/tutor",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+  const result=await response.json() as {reply?:string;error?:string};
+  if(!response.ok) throw new Error(result.error || "The study coach is not available right now.");
+  out.textContent=String(result.reply || "I couldn't produce a response. Try asking in a different way.");
+  box.querySelector("strong")!.textContent=title;
+ } catch(error) {
+  out.textContent=error instanceof Error?error.message:"The study coach could not connect. Your saved work is safe.";
+  box.querySelector("strong")!.textContent="Connection issue";
+ } finally {
+  if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask study coach →";}
+  if(askButton && replyBoxId === "liveQuestionTutorReply"){askButton.disabled=false;askButton.textContent="Ask tutor for a hint about this question";}
+ }
+}
+$("liveTutorAsk").addEventListener("click",()=>{
+ const question=String($("liveTutorQuestion").value||"").trim();
+ if(!question){$("liveTutorQuestion").focus();return;}
+ requestTutor({subject:String($("liveTutorSubject").value),topic:String($("liveTutorTopic").value||"").trim(),question,answer:"",working:String($("liveTutorAttempt").value||"").trim(),action:"coach"},"liveTutorReply","liveTutorReplyText","Study coach");
+});
+$("liveAskAboutQuestion").addEventListener("click",()=>{
+ if(!liveState)return;
+ const question=liveQuestions.find(item=>item.id===liveState?.order[liveState.index]);
+ if(!question)return;
+ const record=liveRecord(question);
+ requestTutor({subject:"Maths",topic:question.topic,question:question.prompt,answer:record.answer,working:record.working,action:"hint"},"liveQuestionTutorReply","liveQuestionTutorText","Study coach");
+});
+
+checkTutorStatus();
 $("liveNext").addEventListener("click",nextLiveQuestion);
 renderLiveLanding();
