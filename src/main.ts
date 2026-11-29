@@ -349,6 +349,7 @@ function appendTutorInline(parent: HTMLElement, raw: string): void {
  if (last < raw.length) parent.append(document.createTextNode(raw.slice(last)));
 }
 function renderTutorMarkdown(target: HTMLElement, markdown: string): void {
+ target.classList.add("tutor-markdown");
  target.replaceChildren();
  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
  let paragraph: string[] = [];
