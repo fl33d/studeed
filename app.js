@@ -55,7 +55,26 @@ else
     renderLiveLanding(); }
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showView(b.dataset.goto)));
-document.querySelectorAll(".subject").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".subject").forEach(x => x.classList.remove("active")); b.classList.add("active"); $("subjectnote").textContent = b.dataset.subject === "maths" ? "Maths practice and flashcards are available now. More subjects are being built." : "This subject is coming soon. Maths is available to practise now."; }));
+document.querySelectorAll(".subject").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const subject = b.dataset.subject;
+    if (subject === "maths") {
+        $("subjectnote").textContent = "Choose one of the four units below, or start a mixed Higher Tier set.";
+        document.querySelector(".unit-path-section")?.scrollIntoView({ block: "start" });
+        return;
+    }
+    const sections = Array.from(document.querySelectorAll("#exam-prep .exam-section"));
+    const target = sections.find(section => {
+        const heading = section.querySelector("h2")?.textContent?.toLowerCase() || "";
+        return subject === "english" ? heading.includes("english") : heading.includes("combined science");
+    });
+    const label = subject === "english" ? "English" : "Combined Science";
+    $("subjectnote").textContent = label + " starter resources are available in Study resources. These are examples, not a complete course.";
+    showView("exam-prep");
+    if (target)
+        target.scrollIntoView({ block: "start" });
+}));
 function setMathText(el, value) { el.replaceChildren(); const parts = String(value).split(/([A-Za-z0-9]+\/[A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g); for (const part of parts) {
     const match = part.match(/^([A-Za-z0-9]+)\/([A-Za-z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
     if (!match) {
