@@ -28,6 +28,16 @@ with sync_playwright() as p:
         })""")
         assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
 
+    # Subject cards must navigate to real available learning resources.
+    page.locator('button[data-subject="english"]').click()
+    expect(page.locator("#exam-prep")).to_have_class("view active")
+    english_section = page.locator("#exam-prep .exam-section").filter(has=page.locator("h2", has_text="English")).first
+    expect(english_section).to_be_visible()
+    page.locator('button[data-view="home"]').first.click()
+    page.locator('button[data-subject="maths"]').click()
+    expect(page.locator("#home")).to_have_class("view active")
+    expect(page.locator(".unit-path-section")).to_be_visible()
+
     # Practice: direct correct and the guided retry path.
     page.set_viewport_size({"width": 1440, "height": 1000})
     page.goto(BASE, wait_until="networkidle")
