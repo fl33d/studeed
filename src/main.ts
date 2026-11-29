@@ -210,7 +210,7 @@ function renderLiveQuestion(): void {
  $("liveAnswer").value = record.answer;
  $("liveWorking").value = record.working;
  $("liveConfidenceLabel").textContent = record.confidence === "secure" ? "Confident" : record.confidence === "review" ? "A bit unsure" : record.confidence === "help" ? "Need help" : "Not rated yet";
- document.querySelectorAll(".live-confidence button").forEach(button => button.classList.toggle("selected", (button).dataset.liveConfidence === record.confidence));
+ document.querySelectorAll<HTMLButtonElement>(".live-confidence button").forEach(button => button.classList.toggle("selected", (button).dataset.liveConfidence === record.confidence));
  $("liveHint").textContent = question.hint;
  $("liveHint").hidden = true;
  $("liveHintToggle").textContent = "Show a hint";
@@ -308,7 +308,7 @@ $("liveWorking").addEventListener("input",() => {
  liveRecord(question).working = String($("liveWorking").value || "");
  saveLiveState();
 });
-document.querySelectorAll("[data-live-confidence]").forEach(button => button.addEventListener("click",() => setLiveConfidence(button.dataset.liveConfidence || "")));
+document.querySelectorAll<HTMLButtonElement>("[data-live-confidence]").forEach(button => button.addEventListener("click",() => setLiveConfidence(button.dataset.liveConfidence || "")));
 $("liveHintToggle").addEventListener("click",() => {
  const hint = $("liveHint"); hint.hidden = !hint.hidden;
  $("liveHintToggle").textContent = hint.hidden ? "Show a hint" : "Hide hint";
