@@ -85,7 +85,7 @@ function showQuestion(): void {
  $("qnumber").textContent="question "+(index+1)+" of "+queue.length;
  $("sessionfill").style.width=(index/queue.length*100)+"%";
  $("answer").value="";$("answer").disabled=false;$("hint").classList.remove("show");setMathText($("hint"),item.hint);
- $("feedback").className="feedback";$("feedback").replaceChildren();$("next").style.display="none";$("hintbtn").style.display="";$("answerform").querySelector<HTMLButtonElement>('button[type="submit"]')!.textContent="Check answer";
+ $("feedback").className="feedback";$("feedback").replaceChildren();$("next").style.display="none";$("hintbtn").style.display="";($("answerform").querySelector('button[type="submit"]') as HTMLButtonElement).textContent="Check answer";
  $("choices").replaceChildren();
  item.options.forEach((option,i)=>{
   const b=document.createElement("button");b.type="button";b.className="choice";
