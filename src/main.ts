@@ -53,7 +53,7 @@ function renderStats(): void {
  $("progressfill").style.width=Math.min(completed/bank.length*100,100)+"%";
  $("progressnote").textContent=completed>=bank.length?"All Higher Tier questions completed. Revisit a unit to keep practising.":completed?completed+" of "+bank.length+" Higher Tier questions completed.":"Start a Higher Tier session to build your progress.";
 }
-function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"exam prep":name==="live"?"live study":"flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding()}
+function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"study resources":name==="live"?"live study":"flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding()}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("subjectnote").textContent=b.dataset.subject==="maths"?"Maths practice and flashcards are available now. More subjects are being built.":"This subject is coming soon. Maths is available to practise now."}));
@@ -185,6 +185,7 @@ function renderLiveStats(): void {
 }
 function renderLiveLanding(): void {
  const resumable = !!liveState && !liveState.completedAt && liveState.index < liveState.order.length;
+ $("liveTutorPanel").hidden = Boolean(liveState && !resumable);
  $("liveEmpty").hidden = !!(liveState && liveState.completedAt);
  $("liveActive").hidden = true;
  $("liveSummary").hidden = !(liveState && liveState.completedAt);
@@ -199,6 +200,7 @@ function startLiveSession(): void {
 function resumeLiveSession(): void { if (liveState) renderLiveQuestion(); }
 function renderLiveQuestion(): void {
  if (!liveState) return;
+ $("liveTutorPanel").hidden = true;
  const question = liveQuestions.find(item => item.id === liveState?.order[liveState.index]);
  if (!question) { finishLiveSession(); return; }
  const record = liveRecord(question);
