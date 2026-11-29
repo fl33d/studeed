@@ -1,0 +1,113 @@
+/* Hamood signature — Studeed workspace refinement. Keep the sage accent semantic. */
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111114;
+  --surface2: #19191d;
+  --surface3: #24242b;
+  --line: rgba(247,247,248,.12);
+  --ink: #f7f7f8;
+  --muted: #a6a6af;
+  --soft: #73737d;
+  --accent: #c7e6a6;
+  --accent-ink: #182012;
+}
+html { background: var(--bg); }
+body {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(167,171,194,.09), transparent 56%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(247,247,248,.025) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(247,247,248,.025) 39px 40px);
+}
+::selection { background: rgba(167,171,194,.35); color: #fff; }
+.app { background: transparent; }
+.rail {
+  background: rgba(9,9,11,.82);
+  border-right-color: rgba(247,247,248,.11);
+  -webkit-backdrop-filter: blur(24px) saturate(1.22);
+  backdrop-filter: blur(24px) saturate(1.22);
+}
+.brand { color: #f7f7f8; }
+.nav button.active {
+  background: rgba(247,247,248,.075);
+  border-color: rgba(247,247,248,.12);
+  color: #fff;
+}
+.nav button:hover { background: rgba(247,247,248,.055); color: #fff; }
+.main { background: transparent; }
+.topbar {
+  background: rgba(9,9,11,.72);
+  border-bottom-color: rgba(247,247,248,.11);
+  -webkit-backdrop-filter: blur(22px) saturate(1.22);
+  backdrop-filter: blur(22px) saturate(1.22);
+}
+.crumb b { color: #f7f7f8; }
+.hero h1, .flash-head h1, .live-hero h1 { letter-spacing: -.045em; }
+.stat, .subject, .sidecard, .quick, .flash-side, .question-card, .flashcard, .empty-state,
+.exam-intro, .exam-session, .exam-card, .live-card, .live-metric, .live-empty {
+  background: rgba(17,17,20,.88);
+  border-color: rgba(247,247,248,.12);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+.subject:hover, .subject.active, .flashcard:hover {
+  background: rgba(25,25,29,.96);
+  border-color: rgba(199,230,166,.48);
+}
+.subject .meta, .tiny, .hero-date, .deck-info, .flash-progress, .live-muted { color: #a6a6af; }
+.subject h3, .sidecard h2, .section-title h2, .quick strong, .flash-side h3,
+.exam-session strong, .exam-card h3 { color: #f7f7f8; }
+.track, .live-progress { background: #292930; }
+.fill, .live-progress>span { background: var(--accent); }
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px rgba(255,255,255,.20);
+}
+.secondary {
+  background: rgba(255,255,255,.035);
+  border-color: rgba(247,247,248,.16);
+  color: #dedee2;
+}
+.secondary:hover { background: rgba(255,255,255,.08); border-color: rgba(247,247,248,.25); }
+.answer, .unit-filter select, .live-field input, .live-field textarea {
+  background: #09090b;
+  border-color: rgba(247,247,248,.15);
+  color: #f7f7f8;
+}
+.answer::placeholder, .live-field textarea::placeholder { color: #73737d; }
+.choice, .padkey, .live-topic, .live-confidence button {
+  background: rgba(255,255,255,.04);
+  border-color: rgba(247,247,248,.13);
+  color: #dedee2;
+}
+.choice:hover, .padkey:hover, .live-confidence button:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(199,230,166,.40);
+}
+.choice.selected { background: rgba(199,230,166,.10); border-color: var(--accent); }
+.flashcard .cardtop, .flashcard .cardfoot { color: #a6a6af; }
+.flashcard .cardtext { color: #f7f7f8; }
+.exam-answer, .hint, .feedback { background: rgba(255,255,255,.055); color: #dedee2; }
+.exam-answer p, .feedback p { color: #b7b7c0; }
+footer { border-top-color: rgba(247,247,248,.12); color: #858590; }
+@media (max-width: 650px) {
+  .rail { background: rgba(9,9,11,.9); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rail, .topbar { background: #09090b; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .subject, .sidecard, .stat, .quick, .flash-side, .question-card, .flashcard,
+  .exam-intro, .exam-session, .exam-card, .live-card, .live-metric {
+    background: #111114;
+  }
+}
