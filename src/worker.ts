@@ -17,7 +17,7 @@ interface TutorPayload {
   working?: string;
   action?: string;
 }
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const windows = new Map<string,{start:number;count:number}>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 8;
@@ -106,9 +106,8 @@ export default {
         const reply = extractReply(result);
         if (!reply) return json({error:"The study coach returned an empty reply. Try again."},502);
         return json({reply:reply.slice(0,5000)});
-      } catch (error) {
-        const detail = error instanceof Error ? error.message : "Unknown Workers AI error";
-        return json({error:"The study coach could not respond. Your saved work is safe; try again later.",diagnostic:detail.slice(0,240)},503);
+      } catch {
+        return json({error:"The study coach could not respond. Your saved work is safe; try again later."},503);
       }
     }
     return env.ASSETS.fetch(request);
