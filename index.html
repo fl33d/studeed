@@ -135,6 +135,58 @@ footer{padding:19px 0 25px}
 .exam-unit .exam-unit-action{margin-top:10px;border-color:#687a58;color:var(--accent)}
 .exam-unit .exam-answer{width:100%}
 @media(max-width:650px){.practice-controls{align-items:stretch}.unit-filter{min-width:100%}.exam-unit-grid{grid-template-columns:1fr}.exam-unit-action,#startfiltered{width:100%}}
+
+/* Live Study */
+.live-wrap{max-width:900px;margin:0 auto}
+.live-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:14px 0 25px}
+.live-hero h1{font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px;margin:10px 0}
+.live-hero p,.live-muted{color:var(--muted);font-size:13px;max-width:650px}
+.live-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:clamp(18px,4vw,28px);margin:16px 0}
+.live-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+.live-topic{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.live-topic strong{display:block;font:400 17px var(--serif);margin-bottom:2px}
+.live-topic span{font-size:11px;color:var(--muted)}
+.live-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.live-actions button{min-height:42px}
+.live-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin-bottom:9px}
+.live-progress{height:5px;background:var(--surface3);border-radius:9px;overflow:hidden;margin:10px 0 18px}
+.live-progress>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.live-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.live-metric{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.live-metric strong{display:block;font:400 24px var(--serif)}
+.live-metric span{font-size:10px;color:var(--muted)}
+.live-q-topic{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.live-question{font:400 clamp(24px,3.5vw,34px)/1.3 var(--serif);margin:13px 0 22px;letter-spacing:-.5px}
+.live-field{display:grid;gap:7px;margin:15px 0}
+.live-field label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.live-field textarea{width:100%;min-height:76px;resize:vertical;padding:13px 14px;background:#11120f;border:1px solid var(--line);border-radius:7px;color:var(--ink);font:14px/1.55 var(--sans)}
+.live-field textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.live-confidence{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}
+.live-confidence button{border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:var(--surface2);color:var(--muted);font-size:12px}
+.live-confidence button.selected{border-color:var(--accent);color:var(--ink);background:#242d1e}
+.live-save{font-size:11px;color:var(--soft)}
+.live-hint,.live-feedback{padding:13px 15px;margin-top:13px;background:var(--surface2);border-radius:8px;font-size:13px}
+.live-feedback{border-left:2px solid var(--accent)}
+.live-feedback.wrong{border-left-color:#bd8a62}
+.live-feedback strong{display:block;margin-bottom:5px}
+.live-feedback p{color:var(--muted);margin:4px 0 0}
+.live-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.live-summary-stat{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:15px}
+.live-summary-stat strong{display:block;font:400 27px var(--serif)}
+.live-summary-stat span{font-size:11px;color:var(--muted)}
+.live-flag-list{margin:8px 0 18px;padding-left:19px;color:var(--muted);font-size:13px}
+.live-ai-note{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--muted);font-size:12px;margin-top:18px}
+.live-empty{padding:clamp(20px,4vw,32px);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.live-wrap [hidden]{display:none!important}
+@media(max-width:650px){
+ .live-topic-list{grid-template-columns:1fr}
+ .live-hero{display:block}
+ .live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .live-summary-grid{grid-template-columns:1fr 1fr}
+ .live-card{padding:17px}
+ .live-actions button{flex:1}
+}
+
 </style>
 </head>
 <body>
@@ -148,6 +200,7 @@ footer{padding:19px 0 25px}
       <button data-view="practice"><span class="ico">↗</span>Practice</button>
       <button data-view="flashcards"><span class="ico">▤</span>Flashcards</button>
       <button data-view="exam-prep"><span class="ico">◎</span>Exam prep</button>
+      <button data-view="live"><span class="ico">◉</span>Live</button>
     </nav>
   </div>
 </aside>
@@ -176,6 +229,7 @@ footer{padding:19px 0 25px}
     <button class="quick" data-goto="flashcards"><em>01 / RECALL</em><strong>Flashcards</strong><span>Learn key ideas and test what you remember.</span></button>
     <button class="quick" data-goto="practice"><em>02 / PRACTISE</em><strong>Question practice</strong><span>Work through GCSE-style maths questions.</span></button>
     <button class="quick" data-goto="exam-prep"><em>03 / ASSESSMENTS</em><strong>Year 10 exam prep</strong><span>Maths, English, Combined Science and Christianity RE.</span></button>
+    <button class="quick" data-goto="live"><em>04 / FOCUSED WORK</em><strong>Live Study</strong><span>Write answers, save working and track where you need help.</span></button>
   </div>
 </section>
 <section class="view" id="practice">
@@ -275,6 +329,72 @@ footer{padding:19px 0 25px}
   </section>
   <p class="exam-muted">Your checklist and open/closed answers are stored in this browser only. They do not sync between devices.</p>
 </section>
+
+<section class="view" id="live">
+  <div class="live-wrap">
+    <button class="back" data-goto="home">← back to overview</button>
+    <div id="liveEmpty">
+      <div class="live-empty">
+        <div class="eyebrow">guided practice · year 10</div>
+        <div class="live-hero"><div><h1>Live Study</h1><p>A focused Maths session built around the Autumn topics in your Burlington Danes Year 10 curriculum. Write your answer and working, then mark how confident you feel.</p></div></div>
+        <div class="live-topic-list">
+          <div class="live-topic"><strong>Arithmetic & place value</strong><span>Accuracy, rounding and significant figures</span></div>
+          <div class="live-topic"><strong>Indices & roots</strong><span>Index laws and square roots</span></div>
+          <div class="live-topic"><strong>Factors & primes</strong><span>Prime factors and HCF</span></div>
+          <div class="live-topic"><strong>Algebra</strong><span>Simplifying expressions and substitution</span></div>
+          <div class="live-topic"><strong>Tables, charts & graphs</strong><span>Interpreting scatter graphs and relationships</span></div>
+        </div>
+        <div class="live-actions"><button class="primary" id="liveStart">Start 10-question session →</button><button class="secondary" id="liveResume" hidden>Resume saved session</button></div>
+        <div class="live-ai-note"><strong>Saved on this device.</strong> Your answers and working are autosaved in this browser. AI feedback is not connected yet, so this version checks its fixed-answer questions locally and tracks the help you request.</div>
+      </div>
+    </div>
+    <div id="liveActive" hidden>
+      <div class="live-hero"><div><div class="eyebrow">live session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
+      <div class="live-topline"><span id="livePosition">Question 1 of 10</span><span id="liveTopicLabel">Arithmetic & place value</span></div>
+      <div class="live-progress"><span id="liveProgressFill"></span></div>
+      <div class="live-metrics" aria-label="Session progress">
+        <div class="live-metric"><strong id="liveAnswered">0</strong><span>Checked</span></div>
+        <div class="live-metric"><strong id="liveSecure">0</strong><span>Confident</span></div>
+        <div class="live-metric"><strong id="liveReview">0</strong><span>Unsure</span></div>
+        <div class="live-metric"><strong id="liveHelp">0</strong><span>Need help</span></div>
+      </div>
+      <article class="live-card">
+        <div class="live-q-topic" id="liveTag">ARITHMETIC</div>
+        <h2 class="live-question" id="livePrompt">Work out the answer.</h2>
+        <div class="live-field"><label for="liveAnswer">Your answer</label><textarea id="liveAnswer" rows="2" placeholder="Write your answer here…" spellcheck="false"></textarea></div>
+        <div class="live-field"><label for="liveWorking">Your working (recommended)</label><textarea id="liveWorking" rows="3" placeholder="Show the steps you used…"></textarea></div>
+        <div class="live-topline"><span>How confident do you feel?</span><span id="liveConfidenceLabel">Not rated yet</span></div>
+        <div class="live-confidence" role="group" aria-label="How confident do you feel?">
+          <button type="button" data-live-confidence="secure">I understand</button>
+          <button type="button" data-live-confidence="review">A bit unsure</button>
+          <button type="button" data-live-confidence="help">I need help</button>
+        </div>
+        <div class="live-actions"><button type="button" class="secondary" id="liveHintToggle">Show a hint</button><button type="button" class="primary" id="liveCheck">Check answer</button><span class="live-save" id="liveSaveInline">Autosaves as you type</span></div>
+        <div class="live-hint" id="liveHint" hidden></div>
+        <div class="live-feedback" id="liveFeedback" hidden><strong id="liveResultTitle"></strong><p id="liveExplanation"></p><p id="liveCorrectAnswer"></p></div>
+        <div class="live-actions" style="justify-content:flex-end;margin-top:18px"><button type="button" class="primary" id="liveNext" hidden>Next question →</button></div>
+      </article>
+    </div>
+    <div id="liveSummary" hidden>
+      <div class="live-empty">
+        <div class="eyebrow">session complete</div>
+        <h1 style="font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px">Your session report</h1>
+        <p class="live-muted" id="liveSummaryIntro">Here is what you marked as secure and what needs another look.</p>
+        <div class="live-summary-grid">
+          <div class="live-summary-stat"><strong id="liveSummarySecure">0</strong><span>Confident</span></div>
+          <div class="live-summary-stat"><strong id="liveSummaryReview">0</strong><span>Review again</span></div>
+          <div class="live-summary-stat"><strong id="liveSummaryHelp">0</strong><span>Need help</span></div>
+        </div>
+        <h2 style="font:400 23px var(--serif)">Topics to revisit</h2>
+        <ul class="live-flag-list" id="liveNeedHelp"></ul>
+        <p class="live-muted" id="liveReviewNote"></p>
+        <div class="live-actions"><button class="primary" id="liveRestart">Start another session</button><button class="secondary" data-goto="home">Back to overview</button></div>
+        <div class="live-ai-note">This report is based on your checked answers and confidence choices. It is not an AI-generated assessment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 <footer><span>Studeed</span></footer>
 </div>
