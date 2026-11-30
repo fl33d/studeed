@@ -21,8 +21,8 @@ with sync_playwright() as p:
       railBlur: getComputedStyle(document.querySelector('.rail')).backdropFilter,
       railPosition: getComputedStyle(document.querySelector('.rail')).position
     })""")
-    assert theme["colorScheme"] == "dark", f"Expected the 2026 Studeed ink surface: {theme}"
-    assert "Instrument Sans" in theme["bodyFont"], f"Expected the Studeed signature type: {theme}"
+    assert theme["colorScheme"] == "dark", f"Expected the Studeed monochrome ink surface: {theme}"
+    assert "Instrument Sans" in theme["bodyFont"], f"Expected the Studeed interface type: {theme}"
     assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     surface = page.evaluate("""() => ({
@@ -49,9 +49,9 @@ with sync_playwright() as p:
         return v;
       })()
     })""")
-    assert surface["topbarPosition"] == "sticky", f"Expected the frosted signature topbar: {surface}"
-    assert "9, 9, 11" in surface["topbarBackground"], f"Topbar should remain ink, not revert to the light theme: {surface}"
-    assert surface["confidenceSelected"]["color"] == "rgb(232, 242, 222)", f"Selected confidence label lacks contrast: {surface}"
+    assert surface["topbarPosition"] == "sticky", f"Expected the clean sticky topbar: {surface}"
+    assert "9, 9, 11" in surface["topbarBackground"], f"Topbar should remain neutral ink: {surface}"
+    assert surface["confidenceSelected"]["color"] == "rgb(232, 232, 238)", f"Selected confidence label lacks contrast: {surface}"
     assert surface["retryText"]["color"] == "rgb(174, 176, 190)", f"Retry explanation lacks contrast: {surface}"
 
     # Review the actual home screen at desktop, tablet and phone widths.
@@ -66,15 +66,14 @@ with sync_playwright() as p:
         })""")
         assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
 
-    # Subject cards must navigate to real available learning resources.
-    page.locator('button[data-subject="english"]').click()
-    expect(page.locator("#exam-prep")).to_have_class("view active")
-    english_section = page.locator("#exam-prep .exam-section").filter(has=page.locator("h2", has_text="English")).first
-    expect(english_section).to_be_visible()
+    # Overview is a concise route into mixed practice, four focused units and secondary study modes.
+    expect(page.locator(".mixed-card")).to_be_visible()
+    expect(page.locator(".unit-step")).to_have_count(4)
+    expect(page.locator(".activity-link")).to_have_count(3)
+    page.locator('button[data-goto="flashcards"]').click()
+    expect(page.locator("#flashcards")).to_have_class("view active")
     page.locator('button[data-view="home"]').first.click()
-    page.locator('button[data-subject="maths"]').click()
     expect(page.locator("#home")).to_have_class("view active")
-    expect(page.locator(".unit-path-section")).to_be_visible()
 
     # Practice: direct correct and the guided retry path.
     page.set_viewport_size({"width": 1440, "height": 1000})
