@@ -65,6 +65,7 @@ a { color: inherit; text-underline-offset: 3px; }
   color: var(--study-paper); font: 600 23px/1 var(--study-sans); letter-spacing: -.075em;
   text-decoration: none;
 }
+.brand-star { display: none !important; }
 .brand-star {
   width: 9px; height: 9px; flex: 0 0 auto; background: var(--study-slate);
   clip-path: polygon(50% 0%,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0% 50%,39% 37%);
