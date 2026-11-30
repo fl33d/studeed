@@ -21,16 +21,16 @@ with sync_playwright() as p:
       railBlur: getComputedStyle(document.querySelector('.rail')).backdropFilter,
       railPosition: getComputedStyle(document.querySelector('.rail')).position
     })""")
-    assert theme["colorScheme"] == "light", f"Expected the 2026 Fleed light surface: {theme}"
-    assert "Inter" in theme["bodyFont"], f"Expected the Fleed interface type: {theme}"
+    assert theme["colorScheme"] == "dark", f"Expected the 2026 Studeed ink surface: {theme}"
+    assert "Instrument Sans" in theme["bodyFont"], f"Expected the Studeed signature type: {theme}"
     assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     surface = page.evaluate("""() => ({
-      crumbBackground: getComputedStyle(document.querySelector('.topbar')).backgroundColor,
-      crumbPosition: getComputedStyle(document.querySelector('.topbar')).position,
+      topbarBackground: getComputedStyle(document.querySelector('.topbar')).backgroundColor,
+      topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
       confidenceSelected: (() => {
         const b=document.createElement('button');
-        b.className='selected';
+        b.setAttribute('aria-pressed','true');
         b.textContent='selected';
         document.querySelector('.live-confidence')?.append(b);
         const s=getComputedStyle(b);
@@ -49,10 +49,10 @@ with sync_playwright() as p:
         return v;
       })()
     })""")
-    assert surface["crumbPosition"] == "relative", f"Legacy dark sticky bar remains: {surface}"
-    assert "247, 247, 248" in surface["crumbBackground"], f"Breadcrumb surface is not light: {surface}"
-    assert surface["confidenceSelected"]["color"] == "rgb(52, 54, 71)", f"Selected confidence label lacks contrast: {surface}"
-    assert surface["retryText"]["color"] == "rgb(85, 87, 101)", f"Retry explanation lacks contrast: {surface}"
+    assert surface["topbarPosition"] == "sticky", f"Expected the frosted signature topbar: {surface}"
+    assert "9, 9, 11" in surface["topbarBackground"], f"Topbar should remain ink, not revert to the light theme: {surface}"
+    assert surface["confidenceSelected"]["color"] == "rgb(232, 242, 222)", f"Selected confidence label lacks contrast: {surface}"
+    assert surface["retryText"]["color"] == "rgb(174, 176, 190)", f"Retry explanation lacks contrast: {surface}"
 
     # Review the actual home screen at desktop, tablet and phone widths.
     for width in (320, 375, 390, 768, 1024, 1440):
@@ -131,10 +131,15 @@ with sync_playwright() as p:
     expect(page.locator(".mobile-nav")).to_be_visible()
     page.locator('.mobile-nav button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
-    page.wait_for_timeout(400)  # Let the intentional view transition finish before capturing.
+    expect(page.locator(".mobile-nav")).to_be_hidden()
+    page.wait_for_timeout(400)  # Let the focused-view transition finish before capturing.
     page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
+    page.locator("#practice .back").click()
+    expect(page.locator("#home")).to_have_class("view active")
+    expect(page.locator(".mobile-nav")).to_be_visible()
     page.locator('.mobile-nav button[data-view="live"]').click()
     expect(page.locator("#live")).to_have_class("view active")
+    expect(page.locator(".mobile-nav")).to_be_hidden()
     page.wait_for_timeout(400)
     page.screenshot(path=str(OUT / "mobile-live-390.png"), full_page=True)
 
