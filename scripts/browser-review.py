@@ -25,6 +25,34 @@ with sync_playwright() as p:
     assert "Inter" in theme["bodyFont"], f"Expected the Fleed interface type: {theme}"
     assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
+    surface = page.evaluate("""() => ({
+      crumbBackground: getComputedStyle(document.querySelector('.topbar')).backgroundColor,
+      crumbPosition: getComputedStyle(document.querySelector('.topbar')).position,
+      confidenceSelected: (() => {
+        const b=document.createElement('button');
+        b.className='selected';
+        b.textContent='selected';
+        document.querySelector('.live-confidence')?.append(b);
+        const s=getComputedStyle(b);
+        const v={color:s.color,background:s.backgroundColor};
+        b.remove();
+        return v;
+      })(),
+      retryText: (() => {
+        const box=document.createElement('div');
+        box.className='feedback retry show';
+        box.innerHTML='<strong>Try again</strong><p>Method guidance</p>';
+        document.querySelector('#practice')?.append(box);
+        const s=getComputedStyle(box.querySelector('p'));
+        const v={color:s.color,background:getComputedStyle(box).backgroundColor};
+        box.remove();
+        return v;
+      })()
+    })""")
+    assert surface["crumbPosition"] == "relative", f"Legacy dark sticky bar remains: {surface}"
+    assert "247, 247, 248" in surface["crumbBackground"], f"Breadcrumb surface is not light: {surface}"
+    assert surface["confidenceSelected"]["color"] == "rgb(52, 54, 71)", f"Selected confidence label lacks contrast: {surface}"
+    assert surface["retryText"]["color"] == "rgb(85, 87, 101)", f"Retry explanation lacks contrast: {surface}"
 
     # Review the actual home screen at desktop, tablet and phone widths.
     for width in (320, 375, 390, 768, 1024, 1440):
