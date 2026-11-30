@@ -893,16 +893,16 @@ footer {
   .study-content { padding-bottom: 55px; }
   .view { padding: 35px 0 45px; }
   .overview-heading { align-items: flex-start; gap: 12px; margin-bottom: 23px; }
-  .overview-heading h1 { font-size: clamp(48px,11vw,62px); }
+  .overview-heading h1 { font-size: clamp(44px,11vw,56px); }
   .overview-heading p { max-width: 430px; font-size: 13px; }
   .overview-total { padding-top: 26px; }
   .overview-total strong { font-size: 29px; }
   .mixed-card { grid-template-columns: 1fr; gap: 23px; padding: 22px; margin-bottom: 31px; }
-  .mixed-card h2 { font-size: 34px; }
+  .mixed-card h2 { font-size: 31px; }
   .mixed-progress { padding: 18px 0 0; border-top: 1px solid var(--quiet-line); border-left: 0; }
   .unit-path { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-  .unit-step { min-height: 148px; padding: 13px 12px 12px; }
-  .unit-step > strong { font-size: 19px; }
+  .unit-step { min-height: 122px; padding: 12px 12px 11px; }
+  .unit-step > strong { min-height: 34px; margin: 14px 0 8px; font-size: 19px; }
   .activity-links { grid-template-columns: 1fr; gap: 7px; }
   .activity-link { min-height: 89px; padding: 12px 13px; }
   .activity-link strong { margin-top: 9px; }
@@ -939,7 +939,7 @@ footer {
     width: auto;
     max-width: 440px;
     margin: 0 auto;
-    padding: 7px;
+    padding: 5px;
     border: 1px solid rgba(247,247,248,.15);
     border-radius: 13px;
     background: rgba(19,19,23,.9);
@@ -951,7 +951,7 @@ footer {
   .mobile-nav button {
     display: flex;
     min-width: 0;
-    min-height: 47px;
+    min-height: 43px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -1007,3 +1007,17 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+/* Neutralise the legacy flashcard tint and the old decorative selected-state star. */
+.flash-actions .again {
+  color: var(--quiet-copy) !important;
+  border-color: var(--quiet-line-strong) !important;
+  background: rgba(247,247,248,.04) !important;
+}
+.flash-actions .again:hover {
+  color: var(--quiet-ink) !important;
+  border-color: rgba(247,247,248,.28) !important;
+  background: rgba(247,247,248,.075) !important;
+}
+.flashcard .cardmark svg { fill: none; stroke: currentColor; }
+.mobile-nav button::after { content: none !important; }
