@@ -26,9 +26,7 @@ body {
   max-width: none;
   min-height: 100vh;
   overflow: visible;
-  background:
-    radial-gradient(ellipse at 50% -18%, rgba(255,255,255,.035), transparent 42%),
-    #09090b;
+  background: #09090b;
 }
 .rail {
   position: fixed;
@@ -215,9 +213,7 @@ body {
   overflow: hidden;
   border: 1px solid rgba(245,245,247,.16);
   border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgba(255,255,255,.055), transparent 48%),
-    #111114;
+  background: #111114;
   box-shadow: 0 16px 45px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035);
   transition: transform .38s var(--quiet-spring), border-color .28s ease, box-shadow .32s ease;
 }
@@ -510,9 +506,7 @@ body {
 .feedback.good, .feedback.bad { border-color: rgba(245,245,247,.22); }
 .flashcard {
   border-radius: 17px;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.045), transparent 52%),
-    #111114;
+  background: #111114;
   transition: transform .34s var(--quiet-spring), border-color .25s ease, background .25s ease, box-shadow .3s ease;
 }
 .flashcard:hover {
