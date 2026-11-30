@@ -159,7 +159,7 @@ function rateCard(known: boolean): void {
  cardIndex=(cardIndex+1)%cards.length;revealed=false;renderCard();
 }
 $("known").addEventListener("click",()=>rateCard(true));$("again").addEventListener("click",()=>rateCard(false));
-$("today").textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+const todayLabel=$("today");if(todayLabel)todayLabel.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 
 // Year 10 exam-prep interactions; progress remains local like the rest of Studeed.
 const examPrepKey = "studeed-exam-prep-v1";
