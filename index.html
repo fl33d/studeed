@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11120f">
+<meta name="theme-color" content="#f0f0f2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Studeed</title>
 <meta name="description" content="Higher-tier GCSE maths practice, worked solutions, foundations flashcards and Year 10 exam preparation.">
@@ -215,6 +215,10 @@ footer{padding:19px 0 25px}
 
 </style>
   <link rel="stylesheet" href="/signature.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fleed-2026.css">
 </head>
 <body>
 <div class="app">
@@ -223,11 +227,11 @@ footer{padding:19px 0 25px}
   <div class="rail-navigation">
     <p class="rail-label">YOUR SPACE</p>
     <nav class="nav" aria-label="Main navigation">
-      <button class="active" data-view="home" aria-current="page"><span class="ico" aria-hidden="true">⌂</span><span>Overview</span></button>
-      <button data-view="practice"><span class="ico" aria-hidden="true">∑</span><span>Practice</span></button>
-      <button data-view="flashcards"><span class="ico" aria-hidden="true">▤</span><span>Flashcards</span></button>
-      <button data-view="exam-prep"><span class="ico" aria-hidden="true">▧</span><span>Study resources</span></button>
-      <button data-view="live"><span class="ico" aria-hidden="true">◉</span><span>Live Study</span></button>
+      <button class="active" data-view="home" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><span>Overview</span></button>
+      <button data-view="practice"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><span>Practice</span></button>
+      <button data-view="flashcards"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><span>Flashcards</span></button>
+      <button data-view="exam-prep"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><span>Study resources</span></button>
+      <button data-view="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Live Study</span></button>
     </nav>
   </div>
   <div class="rail-bottom">
@@ -314,11 +318,11 @@ footer{padding:19px 0 25px}
         <span class="subject-title">English</span><span class="subject-description">Language and literature resources</span><span class="subject-arrow" aria-hidden="true">↗</span>
       </button>
       <button class="subject" data-subject="biology">
-        <span class="subject-topline"><span>03</span><span class="subject-status">In progress</span></span>
+        <span class="subject-topline"><span>03</span><span class="subject-status">Starter resources</span></span>
         <span class="subject-title">Biology</span><span class="subject-description">Starter topic resources</span><span class="subject-arrow" aria-hidden="true">↗</span>
       </button>
       <button class="subject" data-subject="chemistry">
-        <span class="subject-topline"><span>04</span><span class="subject-status">In progress</span></span>
+        <span class="subject-topline"><span>04</span><span class="subject-status">Starter resources</span></span>
         <span class="subject-title">Chemistry</span><span class="subject-description">Starter topic resources</span><span class="subject-arrow" aria-hidden="true">↗</span>
       </button>
     </div>
@@ -352,7 +356,7 @@ footer{padding:19px 0 25px}
   <div class="flash-head"><div><div class="eyebrow">flashcards</div><h1>flashcards</h1><p>Maths Foundations flashcards for Higher Tier Units U01H–U04H.</p></div><div class="deck-info"><span>deck</span><b>maths foundations · higher tier</b><span>·</span><span id="deckcount">16 cards</span></div></div>
   <div class="flash-layout"><div class="flash-main">
     <div class="flash-progress"><span id="cardtopic">index laws</span><span id="cardposition">1 / 12</span></div><div class="track"><div class="fill" id="cardfill"></div></div>
-    <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark">✳</span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
+    <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8 12 2.5Z"/></svg></span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
     <div class="flash-actions"><button class="secondary again" id="again">↺ review again</button><button class="secondary" id="flip">reveal answer</button><button class="secondary known" id="known">✓ got it</button></div>
   </div><aside class="flash-side"><h3>your recall</h3><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div><p>Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p></aside></div>
 </section>
@@ -529,11 +533,11 @@ footer{padding:19px 0 25px}
 <footer><span>Studeed</span><span>Made for thoughtful practice.</span></footer>
 </div>
 <nav class="mobile-nav" aria-label="Main navigation">
-  <button class="active" data-view="home" aria-current="page"><span aria-hidden="true">⌂</span><small>Home</small></button>
-  <button data-view="practice"><span aria-hidden="true">∑</span><small>Practice</small></button>
-  <button data-view="flashcards"><span aria-hidden="true">▤</span><small>Cards</small></button>
-  <button data-view="exam-prep"><span aria-hidden="true">▧</span><small>Resources</small></button>
-  <button data-view="live"><span aria-hidden="true">◉</span><small>Live</small></button>
+  <button class="active" data-view="home" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><small>Home</small></button>
+  <button data-view="practice"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><small>Practice</small></button>
+  <button data-view="flashcards"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><small>Cards</small></button>
+  <button data-view="exam-prep"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><small>Resources</small></button>
+  <button data-view="live"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><small>Live</small></button>
 </nav>
 </div>
 <script src="/app.js"></script>

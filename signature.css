@@ -1123,3 +1123,94 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .unit-path-section, .exam-section { scroll-margin-top: 64px; }
 }
+
+
+/* Navigation refinement: real SVG icons and a legible signature star at every size. */
+.brand-star {
+  width: 11px;
+  height: 11px;
+  transition: transform .38s var(--spring), clip-path .38s var(--ease);
+}
+.brand:hover .brand-star {
+  transform: rotate(45deg);
+  clip-path: polygon(50% 5%,79% 21%,95% 50%,79% 79%,50% 95%,21% 79%,5% 50%,21% 21%);
+}
+.nav .ico {
+  font-size: 0;
+}
+.nav .ico svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.mobile-nav button > span:first-child {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+}
+.mobile-nav button > span:first-child svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.nav button::after {
+  width: 9px;
+  height: 9px;
+  filter: drop-shadow(0 0 4px rgba(167,171,194,.45));
+}
+@media (max-width: 650px) {
+  .mobile-nav button.active::after {
+    width: 8px;
+    height: 8px;
+    filter: drop-shadow(0 0 4px rgba(167,171,194,.45));
+  }
+}
+
+
+/* Fluid interaction pass — every control responds, while learning remains calm. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+}
+body { -webkit-tap-highlight-color: transparent; }
+button, a, select, input, textarea { touch-action: manipulation; }
+.primary,
+.secondary,
+.quick,
+.subject,
+.unit-step,
+.choice,
+.flashcard,
+.padkey,
+.live-confidence button,
+.mobile-nav button {
+  transition-timing-function: var(--ease);
+}
+button:not(:disabled):active {
+  transform: scale(.985);
+  transition-duration: .08s;
+}
+.quick:active,
+.subject:active,
+.unit-step:active,
+.flashcard:active {
+  transform: scale(.992);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .primary:hover:not(:disabled),
+  .secondary:hover:not(:disabled),
+  .quick:hover,
+  .unit-step:hover,
+  .choice:hover,
+  .padkey:hover:not(:disabled) {
+    transition-duration: .18s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
