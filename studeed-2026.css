@@ -575,3 +575,25 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; t
 }
 .feedback.retry > strong { color: #e2e3ec !important; }
 .feedback.retry p { color: #aeb0be !important; }
+
+/* Final dark-state overrides for components still referenced by the shared legacy layer. */
+.practice-wrap > .section-title h2 { color: var(--study-paper) !important; }
+.live-feedback.wrong {
+  border-color: rgba(202,156,143,.28) !important;
+  border-left: 2px solid #bd8a62 !important;
+  color: #c8c8d0 !important;
+  background: #19191d !important;
+}
+.live-feedback.wrong > strong { color: #f2f2f5 !important; }
+.live-feedback.wrong p { color: #b0b0ba !important; }
+
+@media (max-width: 760px) {
+  /* Focused study views keep the floating navigation clear of answer controls. */
+  body:has(#practice.view.active) .mobile-nav,
+  body:has(#live.view.active) .mobile-nav {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px);
+  }
+}
