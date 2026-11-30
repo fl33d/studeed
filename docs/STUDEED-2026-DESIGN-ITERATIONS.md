@@ -73,3 +73,31 @@ Use actual browser screenshots at 320, 375, 390, 768, 1024, 1440 and wide deskto
 - [ ] Study Coach: ready/offline/failure states; explicit opt-in only
 - [ ] Reduced motion, reduced transparency, keyboard focus and touch target checks
 - [ ] Actual screenshot review and production deployment verification
+
+
+## Latest iteration — quiet editorial workspace
+
+The follow-up pass replaces the earlier dark study-room styling instead of layering more decoration onto it.
+
+### Visual direction
+- Keep the canvas flat and monochrome: ink, graphite, off-white and neutral slate only.
+- Use Instrument Serif for expressive page and card headings, with Instrument Sans for interface copy and controls.
+- Keep the desktop left rail and sticky top bar practical and restrained, taking navigation cues from Cloudflare's dense but calm dashboard structure.
+- Keep glass restricted to the navigation surfaces where it improves continuity; the learning content itself remains opaque and crisp.
+- Use layout grids for grouping real destinations and actions. Do not add a patterned grid background, ambient glow, grain, cursor-follow treatment, parallax or decorative colour.
+- Use transitions for page changes, focus, hover, pressed states and progress updates. Motion must be brief, predictable, and disabled under reduced-motion preferences.
+
+### Overview hierarchy
+1. Maths practice heading and exact scope: 35 Higher Tier questions across Number, Algebra, Surds and Equations.
+2. One primary mixed-practice action with real question completion progress.
+3. Four direct unit destinations with question counts and unit progress.
+4. Three secondary destinations: Flashcards, Study resources and Live Study.
+
+Remove the slogan/date decoration, duplicated activity metrics, subject catalogue and redundant quick-link section from the overview. Those elements do not improve the first navigation decision.
+
+### UX invariants
+- Every card and button shown as interactive has a real destination or action.
+- The main navigation stays consistent between Overview, Practice, Flashcards, Study resources and Live Study.
+- Page changes return the learner to the top and use a brief transition; smooth scrolling respects reduced-motion settings.
+- Progress comes from the existing browser-local question IDs. Counts and completion bars must remain truthful.
+- No learning content, question validation, flashcard data, local storage schemas, Worker routes or privacy behaviour is changed.
