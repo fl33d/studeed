@@ -931,7 +931,7 @@ footer {
     position: fixed;
     z-index: 80;
     right: 12px;
-    bottom: 12px;
+    bottom: 8px;
     left: 12px;
     display: grid;
     grid-template-columns: repeat(5,minmax(0,1fr));
@@ -981,13 +981,15 @@ footer {
   .main { padding-inline: 16px; }
   .topbar { margin-inline: -16px; padding-inline: 16px; }
   .view { padding-top: 30px; }
-  .overview-heading { gap: 8px; }
+  .overview-heading { gap: 8px; margin-bottom: 17px; }
   .overview-total { padding-top: 23px; }
   .overview-total strong { font-size: 25px; }
   .overview-total span { font-size: 8px; }
-  .mixed-card { padding: 18px; }
+  .mixed-card { padding: 18px; gap: 16px; margin-bottom: 25px; }
+  .mixed-progress { padding-top: 14px; }
+  .mixed-progress .track { margin: 10px 0 7px; }
   .unit-path { gap: 7px; }
-  .unit-step { padding: 11px 10px; min-height: 144px; }
+  .unit-step { padding: 10px 10px; min-height: 120px; }
   .unit-step > strong { font-size: 18px; }
   .section-title h2 { font-size: 24px; }
   .stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
