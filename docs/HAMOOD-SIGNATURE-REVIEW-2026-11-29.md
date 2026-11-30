@@ -244,3 +244,8 @@ The build workflow passed type-check, production build, generated `app.js` synch
 - Re-run the full workflow on the exact current PR head after documentation updates.
 - Verify the actual Cloudflare deployment after merge. A successful Worker dry-run is not a live deployment.
 - Preserve the current Worker AI binding, same-origin Study Coach endpoint, local progress keys, and question/flashcard content.
+
+
+## Visual interaction polish — tap and scroll behaviour
+
+Use natural document scrolling and short, restrained state transitions. Buttons and cards should provide immediate tactile feedback, navigation should settle without bouncing, and question content should remain the focus. All motion must respect reduced-motion preferences; never delay answer submission, hide hints behind animation, or animate progress as if it were a performance score.
