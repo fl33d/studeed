@@ -53,7 +53,7 @@ function renderStats(): void {
  if(accuracy)accuracy.textContent=state.answered?Math.round(state.correct/state.answered*100)+"%":"—";
  $("topiccount").textContent=completed+" / "+bank.length;
  $("progressfill").style.width=Math.min(completed/bank.length*100,100)+"%";
- $("progressnote").textContent=completed>=bank.length?"All Higher Tier questions completed. Revisit a unit to keep practising.":completed?completed+" of "+bank.length+" Higher Tier questions completed.":"Start a Higher Tier session to build your progress.";
+ $("progressnote").textContent=completed>=bank.length?"All 35 questions completed.":completed?completed+" of "+bank.length+" questions completed.":"0 of 35 questions completed.";
  const totals: Record<UnitId, number> = {U01H:10,U02H:9,U03H:8,U04H:8};
  (Object.keys(totals) as UnitId[]).forEach(unit=>{
   const done=bank.filter(q=>q.unit===unit&&state.done.includes(q.id)).length;
