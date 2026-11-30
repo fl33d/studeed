@@ -1005,3 +1005,93 @@ button:not(:disabled):active { transform: scale(.985); transition-duration: .08s
 }
 .feedback.retry > strong { color: #282a37 !important; font-weight: 650; }
 .feedback.retry p { color: #555765 !important; }
+
+
+
+/* Fleed 2026 — learning interaction finish. Motion supports feedback and hierarchy. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .rail, .mobile-nav {
+    -webkit-backdrop-filter: blur(34px) saturate(1.42);
+    backdrop-filter: blur(34px) saturate(1.42);
+    transition: background .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  .focus-card {
+    transition: transform .42s cubic-bezier(.2,1.12,.32,1), box-shadow .32s ease,
+      border-color .28s ease, background .28s ease;
+  }
+  .focus-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(133,137,163,.24);
+    box-shadow: 0 22px 58px rgba(28,28,42,.09), inset 0 1px rgba(255,255,255,.98);
+  }
+  .unit-step, .subject, .quick, .stat, .exam-card, .exam-session, .live-topic,
+  .live-metric, .live-summary-stat, .flash-side, .question-card, .live-card {
+    transition: transform .34s cubic-bezier(.2,1.12,.32,1), box-shadow .28s ease,
+      border-color .24s ease, background .24s ease;
+  }
+  .unit-step:hover, .subject:hover, .quick:hover, .exam-card:hover,
+  .exam-session:hover, .live-topic:hover, .live-metric:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(23,23,35,.075), inset 0 1px rgba(255,255,255,.8);
+  }
+  .question-card:focus-within, .live-card:focus-within {
+    border-color: rgba(133,137,163,.38);
+    box-shadow: 0 16px 44px rgba(23,23,35,.075), 0 0 0 3px rgba(133,137,163,.075);
+  }
+  .flashcard {
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2,1,.28,1), border-color .24s ease,
+      box-shadow .3s ease, background .24s ease;
+  }
+  .flashcard:hover { transform: translateY(-3px) rotateX(1deg); }
+  .flash-actions button, .primary, .secondary, .focus-secondary,
+  .live-confidence button, .padkey, .exam-reveal, .exam-unit-action {
+    transition: transform .28s cubic-bezier(.2,1.12,.32,1), color .2s ease,
+      background .22s ease, border-color .22s ease, box-shadow .24s ease;
+  }
+  .primary:hover:not(:disabled), .secondary:hover:not(:disabled),
+  .flash-actions button:hover:not(:disabled), .live-confidence button:hover,
+  .padkey:hover:not(:disabled), .exam-reveal:hover, .exam-unit-action:hover {
+    transform: translateY(-1.5px);
+  }
+  .primary:active:not(:disabled), .secondary:active:not(:disabled),
+  .flash-actions button:active:not(:disabled), .live-confidence button:active,
+  .padkey:active:not(:disabled) { transform: scale(.975); transition-duration: .09s; }
+  .nav button, .mobile-nav button {
+    transition: color .22s ease, background .22s ease, border-color .22s ease,
+      box-shadow .24s ease, transform .3s cubic-bezier(.2,1.12,.32,1);
+  }
+  .nav button:hover, .mobile-nav button:hover { transform: translateY(-1px); }
+  .unit-step-track i, .track .fill, .live-progress > span { position: relative; overflow: hidden; }
+  .unit-step-track i::after, .track .fill::after, .live-progress > span::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg,transparent 20%,rgba(255,255,255,.34) 48%,transparent 76%);
+    transform: translateX(-120%); animation: fleed-progress-glint 2.8s ease-in-out infinite;
+  }
+  .view.active > .hero, .view.active > .focus-card, .view.active > .section-title,
+  .view.active > .unit-path-section, .view.active > .home-subjects,
+  .view.active > .home-lower, .view.active > .quick-section {
+    animation: fleed-content-arrive .48s cubic-bezier(.2,1,.28,1) both;
+  }
+  .view.active > :nth-child(2) { animation-delay: .035s; }
+  .view.active > :nth-child(3) { animation-delay: .07s; }
+  .view.active > :nth-child(4) { animation-delay: .105s; }
+}
+@keyframes fleed-content-arrive {
+  from { opacity: 0; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fleed-progress-glint {
+  0%, 38% { transform: translateX(-120%); }
+  72%, 100% { transform: translateX(120%); }
+}
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { scroll-margin-block: 110px; }
+@media (prefers-reduced-transparency: reduce) {
+  .rail, .mobile-nav { -webkit-backdrop-filter:none; backdrop-filter:none; background: #f0f0f2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view.active > *, .unit-step-track i::after, .track .fill::after, .live-progress > span::after {
+    animation: none !important;
+  }
+}
