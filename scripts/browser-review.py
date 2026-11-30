@@ -131,9 +131,11 @@ with sync_playwright() as p:
     expect(page.locator(".mobile-nav")).to_be_visible()
     page.locator('.mobile-nav button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
+    page.wait_for_timeout(400)  # Let the intentional view transition finish before capturing.
     page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
     page.locator('.mobile-nav button[data-view="live"]').click()
     expect(page.locator("#live")).to_have_class("view active")
+    page.wait_for_timeout(400)
     page.screenshot(path=str(OUT / "mobile-live-390.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
