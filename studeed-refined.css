@@ -22,6 +22,22 @@
   --quiet-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   --quiet-ease: cubic-bezier(.22,.72,.2,1);
   --quiet-spring: cubic-bezier(.2,1.12,.32,1);
+  /* Map legacy component tokens to the same neutral system. */
+  --serif: var(--quiet-serif);
+  --sans: var(--quiet-sans);
+  --accent: #b8bac8;
+  --accent-ink: #101013;
+  --study-sage: #b8bac8;
+  --study-sage-ink: #101013;
+  --study-slate: #b8bac8;
+  --study-ink: var(--quiet-bg);
+  --study-paper: var(--quiet-ink);
+  --study-copy: var(--quiet-copy);
+  --study-muted: var(--quiet-muted);
+  --study-quiet: var(--quiet-subtle);
+  --study-panel: var(--quiet-panel);
+  --study-panel-raised: var(--quiet-panel-raised);
+  --study-hairline: var(--quiet-line);
 }
 html {
   min-width: 320px;
