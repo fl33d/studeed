@@ -1170,3 +1170,47 @@ footer {
     filter: drop-shadow(0 0 4px rgba(167,171,194,.45));
   }
 }
+
+
+/* Fluid interaction pass — every control responds, while learning remains calm. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+}
+body { -webkit-tap-highlight-color: transparent; }
+button, a, select, input, textarea { touch-action: manipulation; }
+.primary,
+.secondary,
+.quick,
+.subject,
+.unit-step,
+.choice,
+.flashcard,
+.padkey,
+.live-confidence button,
+.mobile-nav button {
+  transition-timing-function: var(--ease);
+}
+button:not(:disabled):active {
+  transform: scale(.985);
+  transition-duration: .08s;
+}
+.quick:active,
+.subject:active,
+.unit-step:active,
+.flashcard:active {
+  transform: scale(.992);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .primary:hover:not(:disabled),
+  .secondary:hover:not(:disabled),
+  .quick:hover,
+  .unit-step:hover,
+  .choice:hover,
+  .padkey:hover:not(:disabled) {
+    transition-duration: .18s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
