@@ -47,8 +47,10 @@ let queue: number[] = [], index = 0, locked = false, attemptsForQuestion = 0, ca
 function save(): void {state.version=2;localStorage.setItem("studeed-progress",JSON.stringify(state));renderStats()}
 function renderStats(): void {
  const completed=bank.filter(q=>state.done.includes(q.id)).length;
- $("answered").textContent=state.answered;$("correct").textContent=state.correct;
- $("accuracy").textContent=state.answered?Math.round(state.correct/state.answered*100)+"%":"—";
+ const answered=$("answered"),correct=$("correct"),accuracy=$("accuracy");
+ if(answered)answered.textContent=String(state.answered);
+ if(correct)correct.textContent=String(state.correct);
+ if(accuracy)accuracy.textContent=state.answered?Math.round(state.correct/state.answered*100)+"%":"—";
  $("topiccount").textContent=completed+" / "+bank.length;
  $("progressfill").style.width=Math.min(completed/bank.length*100,100)+"%";
  $("progressnote").textContent=completed>=bank.length?"All Higher Tier questions completed. Revisit a unit to keep practising.":completed?completed+" of "+bank.length+" Higher Tier questions completed.":"Start a Higher Tier session to build your progress.";
@@ -63,7 +65,7 @@ function renderStats(): void {
   if(label)label.innerHTML=done===totals[unit]?"Completed <span aria-hidden='true'>✓</span>":done?"Continue unit <span aria-hidden='true'>↗</span>":"Begin unit <span aria-hidden='true'>↗</span>";
  });
 }
-function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"overview":name==="practice"?"practice":name==="exam-prep"?"study resources":name==="live"?"live study":"flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding()}
+function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"Overview":name==="practice"?"Practice":name==="exam-prep"?"Study resources":name==="live"?"Live Study":"Flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{
