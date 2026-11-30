@@ -958,3 +958,10 @@ button:not(:disabled):active { transform: scale(.985); transition-duration: .08s
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .rail, .mobile-nav { background: rgba(247,247,248,.98); }
 }
+
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .rail { grid-template-columns: auto minmax(0,1fr); padding-inline: 24px; }
+  .rail-navigation { justify-self: end; }
+  .rail-bottom { display: none; }
+}
