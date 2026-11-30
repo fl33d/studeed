@@ -131,7 +131,8 @@ with sync_playwright() as p:
     expect(page.locator(".mobile-nav")).to_be_visible()
     dock_height = page.locator(".mobile-nav").evaluate("el => el.getBoundingClientRect().height")
     assert dock_height <= 60, f"Mobile navigation is too tall: {dock_height}px"
-    expect(page.locator(".mobile-nav button.active::after")).to_have_count(0)
+    active_marker = page.locator(".mobile-nav button.active").evaluate("el => getComputedStyle(el, \"::after\").content")
+    assert active_marker == "none", f"Mobile selected state should not add a decorative marker: {active_marker}"
     page.locator('.mobile-nav button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
     expect(page.locator(".mobile-nav")).to_be_hidden()
