@@ -247,7 +247,9 @@ function rateCard(known) {
 }
 $("known").addEventListener("click", () => rateCard(true));
 $("again").addEventListener("click", () => rateCard(false));
-$("today").textContent = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+const todayLabel = $("today");
+if (todayLabel)
+    todayLabel.textContent = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 // Year 10 exam-prep interactions; progress remains local like the rest of Studeed.
 const examPrepKey = "studeed-exam-prep-v1";
 let examPrepState = read(examPrepKey, {});
