@@ -15,6 +15,16 @@ with sync_playwright() as p:
     response = page.goto(BASE, wait_until="networkidle")
     assert response and response.status == 200, "Studeed did not return HTTP 200"
     expect(page.locator("#home")).to_have_class("view active")
+    theme = page.evaluate("""() => ({
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      railBlur: getComputedStyle(document.querySelector('.rail')).backdropFilter,
+      railPosition: getComputedStyle(document.querySelector('.rail')).position
+    })""")
+    assert theme["colorScheme"] == "light", f"Expected the 2026 Fleed light surface: {theme}"
+    assert "Inter" in theme["bodyFont"], f"Expected the Fleed interface type: {theme}"
+    assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
+    assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
 
     # Review the actual home screen at desktop, tablet and phone widths.
     for width in (320, 375, 390, 768, 1024, 1440):
