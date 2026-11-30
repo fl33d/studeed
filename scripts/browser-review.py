@@ -70,6 +70,7 @@ with sync_playwright() as p:
     expect(page.locator(".mixed-card")).to_be_visible()
     expect(page.locator(".unit-step")).to_have_count(4)
     expect(page.locator(".activity-link")).to_have_count(3)
+    expect(page.locator(".overview-total")).to_have_count(0)
     page.locator('button[data-goto="flashcards"]').click()
     expect(page.locator("#flashcards")).to_have_class("view active")
     page.locator('button[data-view="home"]').first.click()
@@ -128,6 +129,9 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE, wait_until="networkidle")
     expect(page.locator(".mobile-nav")).to_be_visible()
+    dock_height = page.locator(".mobile-nav").evaluate("el => el.getBoundingClientRect().height")
+    assert dock_height <= 60, f"Mobile navigation is too tall: {dock_height}px"
+    expect(page.locator(".mobile-nav button.active::after")).to_have_count(0)
     page.locator('.mobile-nav button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
     expect(page.locator(".mobile-nav")).to_be_hidden()
