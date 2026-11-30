@@ -558,3 +558,20 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; t
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Studeed overrides for legacy light-theme component rules that use !important. */
+.live-confidence button.selected,
+.live-confidence button[aria-pressed=true] {
+  color: #e8f2de !important;
+  border-color: rgba(199,230,166,.5) !important;
+  background: rgba(199,230,166,.1) !important;
+  box-shadow: none !important;
+}
+.feedback.retry {
+  border-color: rgba(167,171,194,.26) !important;
+  border-left: 2px solid #a7abc2 !important;
+  color: #c8c8d0 !important;
+  background: rgba(167,171,194,.055) !important;
+}
+.feedback.retry > strong { color: #e2e3ec !important; }
+.feedback.retry p { color: #aeb0be !important; }
