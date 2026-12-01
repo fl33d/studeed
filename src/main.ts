@@ -87,13 +87,14 @@ function setDrawerOpen(open: boolean): void {
  const drawer=$("workspaceDrawer") as HTMLElement;
  const toggle=$("drawerToggle") as HTMLButtonElement;
  const scrim=$("drawerScrim") as HTMLButtonElement;
+ const returnFocus=drawer.contains(document.activeElement);
  app.classList.toggle("drawer-open",open);
  drawer.setAttribute("aria-hidden",String(!open));
  toggle.setAttribute("aria-expanded",String(open));
  toggle.setAttribute("aria-label",open?"Close study context":"Open study context");
  scrim.hidden=!open;
  if(open)($("drawerClose") as HTMLButtonElement).focus();
- else toggle.focus();
+ else if(returnFocus)toggle.focus();
 }
 function syncDrawerPanel(name: string): void {
  const titles: Record<string,string>={home:"Your progress",practice:"Practice options",flashcards:"Your recall", "exam-prep":"Study resources",live:"Tutoring"};
@@ -498,11 +499,11 @@ async function requestTutor(payload: TutorRequest, replyBoxId: string, replyText
  try {
   const response=await fetch("/api/tutor",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
   const result=await response.json() as {reply?:string;error?:string};
-  if(!response.ok) throw new Error(result.error || "The study coach is not available right now.");
+  if(!response.ok) throw new Error(result.error || "Your tutor is not available right now.");
   renderTutorMarkdown(out, String(result.reply || "I could not produce a response. Try asking in a different way."));
   box.querySelector("strong")!.textContent=title;
  } catch(error) {
-  out.textContent=error instanceof Error?error.message:"The study coach could not connect. Your saved work is safe.";
+  out.textContent=error instanceof Error?error.message:"Your tutor could not connect. Your saved work is safe.";
   box.querySelector("strong")!.textContent="Connection issue";
  } finally {
   if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask your tutor →";}
