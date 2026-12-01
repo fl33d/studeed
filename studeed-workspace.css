@@ -60,7 +60,7 @@ svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-wi
 .drawer-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:11px;color:var(--copy);background:rgba(255,255,255,.04);font-size:13px;transition:border-color var(--motion),background var(--motion),color var(--motion)}
 .drawer-toggle:hover,.app.drawer-open .drawer-toggle{color:var(--ink);border-color:rgba(199,230,166,.32);background:rgba(199,230,166,.08)}
 .drawer-toggle svg{width:17px;height:17px}
-.workspace-drawer{position:fixed;z-index:60;top:72px;right:0;bottom:0;width:min(390px,calc(100vw - 92px));overflow:auto;padding:24px 25px 36px;border-left:1px solid rgba(241,240,232,.15);color:var(--copy);background:rgba(27,29,24,.91);box-shadow:-20px 0 60px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(32px) saturate(1.2);backdrop-filter:blur(32px) saturate(1.2);visibility:hidden;opacity:0;pointer-events:none;transform:translateX(18px);transition:transform 280ms var(--ease),opacity 180ms ease,visibility 280ms}
+.workspace-drawer{position:fixed;z-index:60;top:72px;right:0;bottom:0;width:min(390px,calc(100vw - 92px));overflow:auto;padding:24px 25px 36px;border-left:1px solid rgba(241,240,232,.15);color:var(--copy);background:rgba(27,29,24,.91);box-shadow:-20px 0 60px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(32px) saturate(1.2);backdrop-filter:blur(32px) saturate(1.2);visibility:hidden;opacity:0;pointer-events:none;transform:translateX(0);transition:opacity 180ms ease,visibility 280ms}
 .app.drawer-open .workspace-drawer{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0)}
 .drawer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .drawer-kicker{margin:0 0 5px;color:var(--quiet);font-size:12px}
@@ -278,7 +278,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .frac .frac-line{height:1px;background:currentColor;min-width:100%}
 .frac .frac-top,.frac .frac-bottom{padding:0 .12em}
 @media(max-width:980px){
-  .main{padding-inline:25px}.app.dock-expanded .main{margin-left:270px}.view{padding-top:43px}
+  .main{padding-inline:25px}.topbar{margin-inline:-25px;padding-inline:25px}.app.dock-expanded .main{margin-left:270px}.view{padding-top:43px}
   .mixed-card{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:25px}
 }
 @media(max-width:760px){
