@@ -77,6 +77,7 @@ function setDrawerOpen(open) {
     const drawer = $("workspaceDrawer");
     const toggle = $("drawerToggle");
     const scrim = $("drawerScrim");
+    const returnFocus = drawer.contains(document.activeElement);
     app.classList.toggle("drawer-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
     toggle.setAttribute("aria-expanded", String(open));
@@ -84,7 +85,7 @@ function setDrawerOpen(open) {
     scrim.hidden = !open;
     if (open)
         $("drawerClose").focus();
-    else
+    else if (returnFocus)
         toggle.focus();
 }
 function syncDrawerPanel(name) {
@@ -709,12 +710,12 @@ async function requestTutor(payload, replyBoxId, replyTextId, title) {
         const response = await fetch("/api/tutor", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
         const result = await response.json();
         if (!response.ok)
-            throw new Error(result.error || "The study coach is not available right now.");
+            throw new Error(result.error || "Your tutor is not available right now.");
         renderTutorMarkdown(out, String(result.reply || "I could not produce a response. Try asking in a different way."));
         box.querySelector("strong").textContent = title;
     }
     catch (error) {
-        out.textContent = error instanceof Error ? error.message : "The study coach could not connect. Your saved work is safe.";
+        out.textContent = error instanceof Error ? error.message : "Your tutor could not connect. Your saved work is safe.";
         box.querySelector("strong").textContent = "Connection issue";
     }
     finally {
