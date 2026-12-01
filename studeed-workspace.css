@@ -37,8 +37,8 @@ svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-wi
 .dock-bottom{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:auto;min-height:38px;border-top:1px solid var(--line);padding-top:10px;color:var(--quiet);white-space:nowrap;font-size:12px}
 .dock-presence{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(199,230,166,.09)}
 .dock-bottom-label{display:none}
-.dock-scrim,.drawer-scrim{position:fixed;z-index:70;inset:0;border:0;padding:0;background:rgba(4,5,3,.5);opacity:0;animation:scrim-in 180ms ease forwards}
-.drawer-scrim{z-index:59;background:rgba(4,5,3,.22)}
+.dock-scrim{display:none;position:fixed;z-index:70;inset:0;border:0;padding:0;background:rgba(4,5,3,.5);opacity:0;animation:scrim-in 180ms ease forwards}
+.drawer-scrim{position:fixed;z-index:59;inset:0;border:0;padding:0;background:rgba(4,5,3,.22);opacity:0;animation:scrim-in 180ms ease forwards}
 @keyframes scrim-in{to{opacity:1}}
 .app.dock-expanded .rail{width:242px}
 .app.dock-expanded .brand{justify-content:flex-start;padding-left:10px}
@@ -282,6 +282,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
   .mixed-card{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:25px}
 }
 @media(max-width:760px){
+  .dock-scrim:not([hidden]){display:block}
   .rail{inset:9px auto 9px 8px;width:54px;gap:12px;padding:9px 5px;border-radius:15px}
   .brand{min-height:35px}.brand-word{font-size:15px}.dock-toggle{width:42px;height:42px}
   .nav button{width:42px;min-height:44px}
@@ -341,3 +342,9 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .live-actions-end{justify-content:flex-end;margin-top:18px}
 .live-summary-title{margin:0;font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px}
 .live-summary-subtitle{font:400 23px var(--serif)}
+
+/* Keep tablet width accounting explicit: the dock occupies its own 92px gutter. */
+@media (min-width:761px) and (max-width:980px) {
+  .main { width:calc(100% - 92px); margin-left:92px; }
+  .app.dock-expanded .main { width:calc(100% - 270px); margin-left:270px; }
+}
