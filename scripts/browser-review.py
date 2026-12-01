@@ -161,10 +161,16 @@ with sync_playwright() as p:
     page.locator("#drawerClose").click()
     page.locator('button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
+    page.wait_for_timeout(300)
+    expect(page.locator("#drawerScrim")).to_be_hidden()
+    expect(page.locator("#dockScrim")).to_be_hidden()
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), "Mobile practice horizontal overflow"
     page.screenshot(path=str(OUT / "mobile-practice.png"), full_page=True)
     page.locator('button[data-view="live"]').click()
     expect(page.locator("#live")).to_have_class("view active")
+    page.wait_for_timeout(300)
+    expect(page.locator("#drawerScrim")).to_be_hidden()
+    expect(page.locator("#dockScrim")).to_be_hidden()
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), "Mobile Tutoring horizontal overflow"
     page.screenshot(path=str(OUT / "mobile-tutoring.png"), full_page=True)
 
