@@ -249,3 +249,14 @@ The build workflow passed type-check, production build, generated `app.js` synch
 ## Visual interaction polish — tap and scroll behaviour
 
 Use natural document scrolling and short, restrained state transitions. Buttons and cards should provide immediate tactile feedback, navigation should settle without bouncing, and question content should remain the focus. All motion must respect reduced-motion preferences; never delay answer submission, hide hints behind animation, or animate progress as if it were a performance score.
+
+ 
+## December 2026 — unified workspace and Tutoring
+
+The user-facing **Live Study** area is now named **Tutoring**. The internal `live` view identifier and `studeed-live-session-v1` local-storage key remain unchanged so existing saved sessions continue to load.
+
+The refreshed shell uses one expandable side dock on desktop and mobile, a full-width learning canvas, and an optional right-hand context drawer. The drawer shows real local question/unit progress, moves practice-set selection out of the question canvas, and hosts flashcard recall context. The mobile bottom navigation is removed so navigation has one consistent interaction model.
+
+Motion is deliberately restrained: the dock expands, the context drawer slides, and view transitions settle quickly. Reduced-motion preferences disable those transitions. The existing question bank, answer validation, retry behaviour, worked explanations, flashcard recall state, exam-preparation checklist, tutoring session state and explicit same-origin tutor request are preserved.
+
+No Worker binding, secret, DNS setting or deployment target is changed by this design branch.
