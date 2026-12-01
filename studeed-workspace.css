@@ -943,3 +943,67 @@ input:focus, select:focus, textarea:focus { border-color: rgba(183,189,210,.55);
 @media (prefers-reduced-transparency: reduce) {
   .rail, .topbar, .workspace-drawer { background: #111115 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
+
+/* Explicitly neutralise the previous floating-dock rules before applying the universal dock. */
+.rail {
+  display: flex !important;
+  top: 14px !important;
+  right: auto !important;
+  bottom: 14px !important;
+  left: 14px !important;
+  width: 62px !important;
+  min-width: 62px !important;
+  height: calc(100svh - 28px) !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  align-items: stretch !important;
+  transform: none !important;
+}
+.dock-top, .rail-navigation, .nav { display: flex !important; visibility: visible !important; opacity: 1 !important; }
+.dock-top { flex-direction: column !important; align-items: stretch !important; }
+.rail-navigation { display: block !important; width: 100% !important; }
+.nav { display: grid !important; width: 100% !important; }
+.nav button, .dock-toggle { display: flex !important; visibility: visible !important; opacity: 1 !important; }
+.nav button .ico, .nav button .ico svg, .dock-toggle svg { display: grid !important; visibility: visible !important; opacity: 1 !important; }
+.app.dock-expanded .rail {
+  width: 226px !important;
+  min-width: 226px !important;
+  height: calc(100svh - 28px) !important;
+  transform: none !important;
+}
+.app.dock-expanded .dock-toggle { justify-content: flex-start !important; }
+.app.dock-expanded .nav button { width: 100% !important; justify-content: flex-start !important; }
+.app.dock-expanded .nav button > span:last-child { display: inline !important; }
+.app.dock-expanded .brand { display: block !important; }
+.workspace-drawer { display: flex !important; }
+.app.drawer-open .workspace-drawer {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+@media (max-width:760px) {
+  .rail {
+    display: flex !important;
+    top: 9px !important;
+    right: auto !important;
+    bottom: 9px !important;
+    left: 7px !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    height: calc(100svh - 18px) !important;
+    max-height: none !important;
+    transform: none !important;
+  }
+  .app.dock-expanded .rail {
+    display: flex !important;
+    width: min(222px,calc(100vw - 28px)) !important;
+    min-width: min(222px,calc(100vw - 28px)) !important;
+    height: calc(100svh - 18px) !important;
+    transform: none !important;
+  }
+  .main, .app.dock-expanded .main { margin-left: 65px !important; }
+  .app.dock-expanded .dock-scrim { display: block !important; }
+  .app.drawer-open .workspace-drawer { top: 53px; }
+}
