@@ -37,28 +37,105 @@ function renderStats() {
     $("topiccount").textContent = completed + " / " + bank.length;
     $("progressfill").style.width = Math.min(completed / bank.length * 100, 100) + "%";
     $("progressnote").textContent = completed >= bank.length ? "All 35 questions completed." : completed ? completed + " of " + bank.length + " questions completed." : "0 of 35 questions completed.";
+    const drawerCompleted = $("drawerCompleted"), drawerProgressFill = $("drawerProgressFill");
+    if (drawerCompleted)
+        drawerCompleted.textContent = completed + " / " + bank.length;
+    if (drawerProgressFill)
+        drawerProgressFill.style.width = (completed / bank.length * 100) + "%";
     const totals = { U01H: 10, U02H: 9, U03H: 8, U04H: 8 };
     Object.keys(totals).forEach(unit => {
         const done = bank.filter(q => q.unit === unit && state.done.includes(q.id)).length;
         const count = document.querySelector(`[data-unit-count="${unit}"]`);
         const fill = document.querySelector(`[data-unit-fill="${unit}"]`);
         const label = document.querySelector(`[data-unit-label="${unit}"]`);
+        const drawerCount = $("drawer" + unit), drawerFill = $("drawer" + unit + "Fill");
         if (count)
             count.textContent = done + " / " + totals[unit];
         if (fill)
             fill.style.width = (done / totals[unit] * 100) + "%";
         if (label)
             label.innerHTML = done === totals[unit] ? "Completed <span aria-hidden='true'>✓</span>" : done ? "Continue unit <span aria-hidden='true'>↗</span>" : "Begin unit <span aria-hidden='true'>↗</span>";
+        if (drawerCount)
+            drawerCount.textContent = done + " / " + totals[unit];
+        if (drawerFill)
+            drawerFill.style.width = (done / totals[unit] * 100) + "%";
     });
 }
-function showView(name) { document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name)); document.querySelectorAll("button[data-view]").forEach(b => { const active = b.dataset.view === name; b.classList.toggle("active", active); if (active)
-    b.setAttribute("aria-current", "page");
-else
-    b.removeAttribute("aria-current"); }); $("crumb").textContent = name === "home" ? "Overview" : name === "practice" ? "Practice" : name === "exam-prep" ? "Study resources" : name === "live" ? "Live Study" : "Flashcards"; if (name === "flashcards")
-    renderCard(); if (name === "live")
-    renderLiveLanding(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function setDockExpanded(expanded) {
+    const app = $("studeedApp");
+    const toggle = $("dockToggle");
+    const scrim = $("dockScrim");
+    app.classList.toggle("dock-expanded", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.setAttribute("aria-label", expanded ? "Collapse navigation" : "Expand navigation");
+    toggle.title = expanded ? "Collapse navigation" : "Expand navigation";
+    const mobile = window.matchMedia("(max-width: 760px)").matches;
+    scrim.hidden = !(expanded && mobile);
+}
+function setDrawerOpen(open) {
+    const app = $("studeedApp");
+    const drawer = $("workspaceDrawer");
+    const toggle = $("drawerToggle");
+    const scrim = $("drawerScrim");
+    app.classList.toggle("drawer-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close study context" : "Open study context");
+    scrim.hidden = !open;
+    if (open)
+        $("drawerClose").focus();
+    else
+        toggle.focus();
+}
+function syncDrawerPanel(name) {
+    const titles = { home: "Your progress", practice: "Practice options", flashcards: "Your recall", "exam-prep": "Study resources", live: "Tutoring" };
+    const title = $("drawerTitle");
+    if (title)
+        title.textContent = titles[name] || "Study context";
+    document.querySelectorAll("[data-drawer-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.drawerPanel !== name;
+    });
+}
+function showView(name) {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name));
+    document.querySelectorAll("button[data-view]").forEach(b => {
+        const active = b.dataset.view === name;
+        b.classList.toggle("active", active);
+        if (active)
+            b.setAttribute("aria-current", "page");
+        else
+            b.removeAttribute("aria-current");
+    });
+    const labels = { home: "Overview", practice: "Practice", "exam-prep": "Study resources", live: "Tutoring", flashcards: "Flashcards" };
+    $("crumb").textContent = labels[name] || "Studeed";
+    syncDrawerPanel(name);
+    setDrawerOpen(false);
+    if (window.matchMedia("(max-width: 760px)").matches)
+        setDockExpanded(false);
+    if (name === "flashcards")
+        renderCard();
+    if (name === "live")
+        renderLiveLanding();
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+$("dockToggle").addEventListener("click", () => setDockExpanded(!$("studeedApp").classList.contains("dock-expanded")));
+$("dockScrim").addEventListener("click", () => setDockExpanded(false));
+$("drawerToggle").addEventListener("click", () => setDrawerOpen(!$("studeedApp").classList.contains("drawer-open")));
+$("drawerClose").addEventListener("click", () => setDrawerOpen(false));
+$("drawerScrim").addEventListener("click", () => setDrawerOpen(false));
+$("openPracticeOptions").addEventListener("click", () => setDrawerOpen(true));
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        if ($("studeedApp").classList.contains("drawer-open"))
+            setDrawerOpen(false);
+        if ($("studeedApp").classList.contains("dock-expanded"))
+            setDockExpanded(false);
+    }
+});
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showView(b.dataset.goto)));
+syncDrawerPanel("home");
+renderStats();
 document.querySelectorAll(".subject").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
@@ -507,12 +584,14 @@ async function checkTutorStatus() {
         const data = await response.json();
         if (!data.ok || data.aiBindingConfigured !== true)
             throw new Error("not ready");
-        $("liveAiStatus").textContent = "AI coach ready";
+        $("liveAiStatus").textContent = "Tutor available";
         $("liveAiStatus").className = "live-ai-status ready";
+        $("drawerTutorStatus").textContent = "Available";
     }
     catch {
-        $("liveAiStatus").textContent = "AI setup pending";
+        $("liveAiStatus").textContent = "Tutor unavailable";
         $("liveAiStatus").className = "live-ai-status offline";
+        $("drawerTutorStatus").textContent = "Unavailable";
     }
 }
 function appendTutorInline(parent, raw) {
@@ -641,11 +720,11 @@ async function requestTutor(payload, replyBoxId, replyTextId, title) {
     finally {
         if (button && replyBoxId === "liveTutorReply") {
             button.disabled = false;
-            button.textContent = "Ask study coach →";
+            button.textContent = "Ask your tutor →";
         }
         if (askButton && replyBoxId === "liveQuestionTutorReply") {
             askButton.disabled = false;
-            askButton.textContent = "Ask tutor for a hint about this question";
+            askButton.textContent = "Ask your tutor for a hint about this question";
         }
     }
 }
@@ -655,7 +734,7 @@ $("liveTutorAsk").addEventListener("click", () => {
         $("liveTutorQuestion").focus();
         return;
     }
-    requestTutor({ subject: String($("liveTutorSubject").value), topic: String($("liveTutorTopic").value || "").trim(), question, answer: "", working: String($("liveTutorAttempt").value || "").trim(), action: "coach" }, "liveTutorReply", "liveTutorReplyText", "Study coach");
+    requestTutor({ subject: String($("liveTutorSubject").value), topic: String($("liveTutorTopic").value || "").trim(), question, answer: "", working: String($("liveTutorAttempt").value || "").trim(), action: "coach" }, "liveTutorReply", "liveTutorReplyText", "Your tutor");
 });
 $("liveAskAboutQuestion").addEventListener("click", () => {
     if (!liveState)
@@ -664,7 +743,7 @@ $("liveAskAboutQuestion").addEventListener("click", () => {
     if (!question)
         return;
     const record = liveRecord(question);
-    requestTutor({ subject: "Maths", topic: question.topic, question: question.prompt, answer: record.answer, working: record.working, action: "hint" }, "liveQuestionTutorReply", "liveQuestionTutorText", "Study coach");
+    requestTutor({ subject: "Maths", topic: question.topic, question: question.prompt, answer: record.answer, working: record.working, action: "hint" }, "liveQuestionTutorReply", "liveQuestionTutorText", "Your tutor");
 });
 checkTutorStatus();
 $("liveNext").addEventListener("click", nextLiveQuestion);
