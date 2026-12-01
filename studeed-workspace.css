@@ -1007,3 +1007,25 @@ input:focus, select:focus, textarea:focus { border-color: rgba(183,189,210,.55);
   .app.dock-expanded .dock-scrim { display: block !important; }
   .app.drawer-open .workspace-drawer { top: 53px; }
 }
+
+/* Expanded navigation becomes a conventional icon-and-label list. */
+.app.dock-expanded .nav button {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 40px !important;
+  padding-inline: 11px !important;
+}
+.app.dock-expanded .nav button > span:last-child {
+  display: inline !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rail { justify-content: flex-start !important; }
+.dock-top { flex: 0 0 auto !important; }
+.rail-navigation { flex: 0 0 auto !important; margin-top: 8px !important; }
+.nav { margin-top: 0 !important; align-content: start !important; }
+@media (max-width:760px) {
+  .rail { justify-content: flex-start !important; }
+  .rail-navigation { margin-top: 7px !important; }
+}
