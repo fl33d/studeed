@@ -8,57 +8,50 @@ OUT.mkdir(exist_ok=True)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+    page = browser.new_page(viewport={"width": 1440, "height": 980}, device_scale_factor=1)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
-
     response = page.goto(BASE, wait_until="networkidle")
     assert response and response.status == 200, "Studeed did not return HTTP 200"
     expect(page.locator("#home")).to_have_class("view active")
+    expect(page.locator(".rail")).to_be_visible()
+    expect(page.locator("#dockToggle")).to_be_visible()
+    assert page.locator(".mobile-nav").count() == 0, "The duplicate mobile navigation must be removed"
+
     theme = page.evaluate("""() => ({
       colorScheme: getComputedStyle(document.documentElement).colorScheme,
       bodyFont: getComputedStyle(document.body).fontFamily,
       railBlur: getComputedStyle(document.querySelector('.rail')).backdropFilter,
-      railPosition: getComputedStyle(document.querySelector('.rail')).position
-    })""")
-    assert theme["colorScheme"] == "dark", f"Expected the Studeed monochrome ink surface: {theme}"
-    assert "Instrument Sans" in theme["bodyFont"], f"Expected the Studeed interface type: {theme}"
-    assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
-    assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
-    surface = page.evaluate("""() => ({
-      topbarBackground: getComputedStyle(document.querySelector('.topbar')).backgroundColor,
+      railPosition: getComputedStyle(document.querySelector('.rail')).position,
       topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
-      confidenceSelected: (() => {
-        const b=document.createElement('button');
-        b.setAttribute('aria-pressed','true');
-        b.textContent='selected';
-        document.querySelector('.live-confidence')?.append(b);
-        const s=getComputedStyle(b);
-        const v={color:s.color,background:s.backgroundColor};
-        b.remove();
-        return v;
-      })(),
-      retryText: (() => {
-        const box=document.createElement('div');
-        box.className='feedback retry show';
-        box.innerHTML='<strong>Try again</strong><p>Method guidance</p>';
-        document.querySelector('#practice')?.append(box);
-        const s=getComputedStyle(box.querySelector('p'));
-        const v={color:s.color,background:getComputedStyle(box).backgroundColor};
-        box.remove();
-        return v;
-      })()
+      accent: getComputedStyle(document.documentElement).getPropertyValue('--sage').trim()
     })""")
-    assert surface["topbarPosition"] == "sticky", f"Expected the clean sticky topbar: {surface}"
-    assert "9, 9, 11" in surface["topbarBackground"], f"Topbar should remain neutral ink: {surface}"
-    assert surface["confidenceSelected"]["color"] == "rgb(232, 232, 238)", f"Selected confidence label lacks contrast: {surface}"
-    assert surface["retryText"]["color"] == "rgb(174, 176, 190)", f"Retry explanation lacks contrast: {surface}"
+    assert theme["colorScheme"] == "dark", f"Expected graphite surfaces: {theme}"
+    assert "Instrument Sans" in theme["bodyFont"], f"Expected Instrument Sans: {theme}"
+    assert "blur" in theme["railBlur"], f"Expected frosted navigation dock: {theme}"
+    assert theme["railPosition"] == "fixed", f"Expected the universal fixed dock: {theme}"
+    assert theme["topbarPosition"] == "sticky", f"Expected a sticky frosted topbar: {theme}"
+    assert theme["accent"] == "#c7e6a6", f"Expected the existing sage accent: {theme}"
 
-    # Review the actual home screen at desktop, tablet and phone widths.
+    # The contextual drawer is closed until deliberately opened.
+    expect(page.locator("#workspaceDrawer")).to_be_hidden()
+    page.locator("#drawerToggle").click()
+    expect(page.locator("#workspaceDrawer")).to_be_visible()
+    expect(page.locator("#drawerHome")).to_be_visible()
+    page.locator("#drawerClose").click()
+    expect(page.locator("#workspaceDrawer")).to_be_hidden()
+
+    # The same compact dock expands; it does not reserve a second content column.
+    page.locator("#dockToggle").click()
+    expect(page.locator("#workspaceDock")).to_have_class("rail dock-expanded")
+    page.screenshot(path=str(OUT / "dock-expanded.png"), full_page=True)
+    page.locator("#dockToggle").click()
+
+    # Layout widths and horizontal overflow.
     for width in (320, 375, 390, 768, 1024, 1440):
-        page.set_viewport_size({"width": width, "height": 1000})
+        page.set_viewport_size({"width": width, "height": 980})
         page.goto(BASE, wait_until="networkidle")
-        page.screenshot(path=str(OUT / f"home-{width}.png"), full_page=True)
+        page.screenshot(path=str(OUT / f"overview-{width}.png"), full_page=True)
         metrics = page.evaluate("""() => ({
           viewport: document.documentElement.clientWidth,
           body: document.body.scrollWidth,
@@ -66,87 +59,94 @@ with sync_playwright() as p:
         })""")
         assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
 
-    # Overview is a concise route into mixed practice, four focused units and secondary study modes.
-    expect(page.locator(".mixed-card")).to_be_visible()
+    page.set_viewport_size({"width": 1440, "height": 980})
+    page.goto(BASE, wait_until="networkidle")
     expect(page.locator(".unit-step")).to_have_count(4)
     expect(page.locator(".activity-link")).to_have_count(3)
-    expect(page.locator(".overview-total")).to_have_count(0)
-    page.locator('button[data-goto="flashcards"]').click()
-    expect(page.locator("#flashcards")).to_have_class("view active")
-    page.locator('button[data-view="home"]').first.click()
-    expect(page.locator("#home")).to_have_class("view active")
+    expect(page.locator(".mixed-card")).to_be_visible()
 
-    # Practice: direct correct and the guided retry path.
-    page.set_viewport_size({"width": 1440, "height": 1000})
-    page.goto(BASE, wait_until="networkidle")
-    page.locator("#start").click()
+    # Practice: set selection lives in the drawer; retry and explanation remain.
+    page.locator('button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
-    page.locator("#answer").fill("definitely-not-an-answer")
+    page.locator("#drawerToggle").click()
+    expect(page.locator("#drawerPractice")).to_be_visible()
+    expect(page.locator("#practiceOptionsMount #unitfilter")).to_be_visible()
+    page.locator("#unitfilter").select_option("U03H")
+    page.locator("#startfiltered").click()
+    expect(page.locator("#qcode")).to_contain_text("U03H")
+    page.locator("#answer").fill("not-an-answer")
     page.locator('#answerform button[type="submit"]').click()
     expect(page.locator("#feedback.retry")).to_be_visible()
-    expect(page.locator('#answerform button[type="submit"]')).to_have_text("Try again")
-    page.screenshot(path=str(OUT / "practice-retry.png"), full_page=True)
     page.locator("#answer").fill("still-wrong")
     page.locator('#answerform button[type="submit"]').click()
     expect(page.locator("#feedback.bad")).to_be_visible()
     expect(page.locator(".worked-solution")).not_to_be_empty()
-    page.locator("#next").click()
+    page.screenshot(path=str(OUT / "practice.png"), full_page=True)
 
-    # Unit pathway must launch the selected unit and update from local question IDs.
-    page.goto(BASE, wait_until="networkidle")
-    page.locator('.unit-step[data-start-unit="U01H"]').click()
-    expect(page.locator("#sessionlabel")).to_contain_text("U01H")
-    expect(page.locator("#qcode")).to_contain_text("U01H")
-
-    # Flashcards: reveal, rate recall and persist the existing key.
-    page.locator('button[data-view="flashcards"]').first.click()
+    # Flashcards: retain reveal, recall and local persistence.
+    page.locator('button[data-view="flashcards"]').click()
     expect(page.locator("#flashcards")).to_have_class("view active")
+    page.locator("#drawerToggle").click()
+    expect(page.locator("#drawerFlashcards")).to_be_visible()
+    expect(page.locator("#flashcardStatsMount #stilllearning")).to_be_visible()
+    page.locator("#drawerClose").click()
     page.locator("#flip").click()
     expect(page.locator("#cardlabel")).to_contain_text("answer")
     page.locator("#known").click()
     assert page.evaluate("localStorage.getItem('studeed-flashcards')"), "Flashcard state was not saved"
     page.screenshot(path=str(OUT / "flashcards.png"), full_page=True)
 
-    # Study resources: answer reveal and checklist persistence.
-    page.locator('button[data-view="exam-prep"]').first.click()
+    # Study resources: worked examples and checklist persistence.
+    page.locator('button[data-view="exam-prep"]').click()
     expect(page.locator("#exam-prep")).to_have_class("view active")
     page.locator('[data-reveal="u01-exam-answer"]').click()
     expect(page.locator("#u01-exam-answer")).to_have_class("exam-answer show")
     page.locator('[data-exam-task="maths"]').check()
-    assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
+    assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Checklist state was not saved"
+    page.screenshot(path=str(OUT / "resources.png"), full_page=True)
 
-    # Live Study: create a session, save an answer, show feedback.
-    page.locator('button[data-view="live"]').first.click()
+    # Tutoring keeps guided practice and explicit tutor requests distinct.
+    page.locator('button[data-view="live"]').click()
+    expect(page.locator("#live")).to_have_class("view active")
+    expect(page.locator("#liveEmpty h1")).to_contain_text("Tutoring")
+    expect(page.locator("#liveTutorPanel")).to_be_visible()
+    page.locator("#drawerToggle").click()
+    expect(page.locator("#drawerTutoring")).to_be_visible()
+    expect(page.locator("#tutorSettingsMount #liveTutorSubject")).to_be_visible()
+    page.locator("#drawerClose").click()
     page.locator("#liveStart").click()
     expect(page.locator("#liveActive")).to_be_visible()
     page.locator("#liveAnswer").fill("0")
     page.locator("#liveCheck").click()
     expect(page.locator("#liveFeedback")).to_be_visible()
-    assert page.evaluate("localStorage.getItem('studeed-live-session-v1')"), "Live Study state was not saved"
-    page.screenshot(path=str(OUT / "live-study.png"), full_page=True)
+    assert page.evaluate("localStorage.getItem('studeed-live-session-v1')"), "Tutoring progress was not saved"
+    page.screenshot(path=str(OUT / "tutoring.png"), full_page=True)
 
-    # Mobile nav remains usable and reachable; no width overflow in a real phone layout.
+    # Mobile: same dock and drawer, no second navigation bar.
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE, wait_until="networkidle")
-    expect(page.locator(".mobile-nav")).to_be_visible()
-    dock_height = page.locator(".mobile-nav").evaluate("el => el.getBoundingClientRect().height")
-    assert dock_height <= 60, f"Mobile navigation is too tall: {dock_height}px"
-    active_marker = page.locator(".mobile-nav button.active").evaluate("el => getComputedStyle(el, \"::after\").content")
-    assert active_marker == "none", f"Mobile selected state should not add a decorative marker: {active_marker}"
-    page.locator('.mobile-nav button[data-view="practice"]').click()
+    expect(page.locator(".rail")).to_be_visible()
+    expect(page.locator(".mobile-nav")).to_have_count(0)
+    page.locator("#dockToggle").click()
+    expect(page.locator("#dockScrim")).to_be_visible()
+    page.screenshot(path=str(OUT / "mobile-dock-expanded.png"), full_page=True)
+    page.locator("#dockScrim").click()
+    expect(page.locator("#dockScrim")).to_be_hidden()
+    page.locator("#drawerToggle").click()
+    expect(page.locator("#workspaceDrawer")).to_be_visible()
+    page.locator("#drawerClose").click()
+    page.locator('button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
-    expect(page.locator(".mobile-nav")).to_be_hidden()
-    page.wait_for_timeout(400)  # Let the focused-view transition finish before capturing.
-    page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
-    page.locator("#practice .back").click()
-    expect(page.locator("#home")).to_have_class("view active")
-    expect(page.locator(".mobile-nav")).to_be_visible()
-    page.locator('.mobile-nav button[data-view="live"]').click()
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), "Mobile practice horizontal overflow"
+    page.screenshot(path=str(OUT / "mobile-practice.png"), full_page=True)
+    page.locator('button[data-view="live"]').click()
     expect(page.locator("#live")).to_have_class("view active")
-    expect(page.locator(".mobile-nav")).to_be_hidden()
-    page.wait_for_timeout(400)
-    page.screenshot(path=str(OUT / "mobile-live-390.png"), full_page=True)
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1"), "Mobile Tutoring horizontal overflow"
+    page.screenshot(path=str(OUT / "mobile-tutoring.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    (OUT / "results.txt").write_text("PASS: layout, practice retry, unit selection, flashcards, resource reveal, Live Study persistence, mobile navigation.\n")
+    (OUT / "results.txt").write_text(
+        "PASS: universal dock, contextual drawer, responsive screens, practice retry, "
+        "unit selection, flashcard recall, checklist and Tutoring persistence.\n"
+    )
     browser.close()

@@ -65,7 +65,7 @@ function renderStats(): void {
   if(label)label.innerHTML=done===totals[unit]?"Completed <span aria-hidden='true'>✓</span>":done?"Continue unit <span aria-hidden='true'>↗</span>":"Begin unit <span aria-hidden='true'>↗</span>";
  });
 }
-function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"Overview":name==="practice"?"Practice":name==="exam-prep"?"Study resources":name==="live"?"Live Study":"Flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding();window.scrollTo({top:0,behavior:"smooth"})}
+function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"Overview":name==="practice"?"Practice":name==="exam-prep"?"Study resources":name==="live"?"Tutoring":"Flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{
@@ -369,10 +369,10 @@ async function checkTutorStatus(): Promise<void> {
   if (!response.ok) throw new Error("not available");
   const data = await response.json() as {ok?:boolean;aiBindingConfigured?:boolean};
   if (!data.ok || data.aiBindingConfigured !== true) throw new Error("not ready");
-  $("liveAiStatus").textContent = "AI coach ready";
+  $("liveAiStatus").textContent = "Tutor available";
   $("liveAiStatus").className = "live-ai-status ready";
  } catch {
-  $("liveAiStatus").textContent = "AI setup pending";
+  $("liveAiStatus").textContent = "Tutor unavailable";
   $("liveAiStatus").className = "live-ai-status offline";
  }
 }
@@ -436,21 +436,21 @@ async function requestTutor(payload: TutorRequest, replyBoxId: string, replyText
   out.textContent=error instanceof Error?error.message:"The study coach could not connect. Your saved work is safe.";
   box.querySelector("strong")!.textContent="Connection issue";
  } finally {
-  if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask study coach →";}
+  if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask tutor →";}
   if(askButton && replyBoxId === "liveQuestionTutorReply"){askButton.disabled=false;askButton.textContent="Ask tutor for a hint about this question";}
  }
 }
 $("liveTutorAsk").addEventListener("click",()=>{
  const question=String($("liveTutorQuestion").value||"").trim();
  if(!question){$("liveTutorQuestion").focus();return;}
- requestTutor({subject:String($("liveTutorSubject").value),topic:String($("liveTutorTopic").value||"").trim(),question,answer:"",working:String($("liveTutorAttempt").value||"").trim(),action:"coach"},"liveTutorReply","liveTutorReplyText","Study coach");
+ requestTutor({subject:String($("liveTutorSubject").value),topic:String($("liveTutorTopic").value||"").trim(),question,answer:"",working:String($("liveTutorAttempt").value||"").trim(),action:"coach"},"liveTutorReply","liveTutorReplyText","Your tutor");
 });
 $("liveAskAboutQuestion").addEventListener("click",()=>{
  if(!liveState)return;
  const question=liveQuestions.find(item=>item.id===liveState?.order[liveState.index]);
  if(!question)return;
  const record=liveRecord(question);
- requestTutor({subject:"Maths",topic:question.topic,question:question.prompt,answer:record.answer,working:record.working,action:"hint"},"liveQuestionTutorReply","liveQuestionTutorText","Study coach");
+ requestTutor({subject:"Maths",topic:question.topic,question:question.prompt,answer:record.answer,working:record.working,action:"hint"},"liveQuestionTutorReply","liveQuestionTutorText","Your tutor");
 });
 
 checkTutorStatus();
