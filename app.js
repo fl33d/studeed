@@ -54,7 +54,7 @@ function renderStats() {
 function showView(name) { document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === name)); document.querySelectorAll("button[data-view]").forEach(b => { const active = b.dataset.view === name; b.classList.toggle("active", active); if (active)
     b.setAttribute("aria-current", "page");
 else
-    b.removeAttribute("aria-current"); }); $("crumb").textContent = name === "home" ? "Overview" : name === "practice" ? "Practice" : name === "exam-prep" ? "Study resources" : name === "live" ? "Live Study" : "Flashcards"; if (name === "flashcards")
+    b.removeAttribute("aria-current"); }); $("crumb").textContent = name === "home" ? "Overview" : name === "practice" ? "Practice" : name === "exam-prep" ? "Study resources" : name === "live" ? "Tutoring" : "Flashcards"; if (name === "flashcards")
     renderCard(); if (name === "live")
     renderLiveLanding(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
@@ -507,11 +507,11 @@ async function checkTutorStatus() {
         const data = await response.json();
         if (!data.ok || data.aiBindingConfigured !== true)
             throw new Error("not ready");
-        $("liveAiStatus").textContent = "AI coach ready";
+        $("liveAiStatus").textContent = "Tutor available";
         $("liveAiStatus").className = "live-ai-status ready";
     }
     catch {
-        $("liveAiStatus").textContent = "AI setup pending";
+        $("liveAiStatus").textContent = "Tutor unavailable";
         $("liveAiStatus").className = "live-ai-status offline";
     }
 }
@@ -641,7 +641,7 @@ async function requestTutor(payload, replyBoxId, replyTextId, title) {
     finally {
         if (button && replyBoxId === "liveTutorReply") {
             button.disabled = false;
-            button.textContent = "Ask study coach →";
+            button.textContent = "Ask tutor →";
         }
         if (askButton && replyBoxId === "liveQuestionTutorReply") {
             askButton.disabled = false;
@@ -655,7 +655,7 @@ $("liveTutorAsk").addEventListener("click", () => {
         $("liveTutorQuestion").focus();
         return;
     }
-    requestTutor({ subject: String($("liveTutorSubject").value), topic: String($("liveTutorTopic").value || "").trim(), question, answer: "", working: String($("liveTutorAttempt").value || "").trim(), action: "coach" }, "liveTutorReply", "liveTutorReplyText", "Study coach");
+    requestTutor({ subject: String($("liveTutorSubject").value), topic: String($("liveTutorTopic").value || "").trim(), question, answer: "", working: String($("liveTutorAttempt").value || "").trim(), action: "coach" }, "liveTutorReply", "liveTutorReplyText", "Your tutor");
 });
 $("liveAskAboutQuestion").addEventListener("click", () => {
     if (!liveState)
@@ -664,7 +664,7 @@ $("liveAskAboutQuestion").addEventListener("click", () => {
     if (!question)
         return;
     const record = liveRecord(question);
-    requestTutor({ subject: "Maths", topic: question.topic, question: question.prompt, answer: record.answer, working: record.working, action: "hint" }, "liveQuestionTutorReply", "liveQuestionTutorText", "Study coach");
+    requestTutor({ subject: "Maths", topic: question.topic, question: question.prompt, answer: record.answer, working: record.working, action: "hint" }, "liveQuestionTutorReply", "liveQuestionTutorText", "Your tutor");
 });
 checkTutorStatus();
 $("liveNext").addEventListener("click", nextLiveQuestion);
