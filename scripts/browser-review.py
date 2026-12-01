@@ -44,6 +44,9 @@ with sync_playwright() as p:
     # The same compact dock expands; it does not reserve a second content column.
     page.locator("#dockToggle").click()
     expect(page.locator(".app")).to_have_class("app dock-expanded")
+    page.wait_for_timeout(280)
+    dock_width = page.locator(".rail").evaluate("el => el.getBoundingClientRect().width")
+    assert dock_width >= 230, f"The expanded dock did not reach its intended width: {dock_width}"
     page.screenshot(path=str(OUT / "dock-expanded.png"), full_page=True)
     page.locator("#dockToggle").click()
 
@@ -52,11 +55,19 @@ with sync_playwright() as p:
         page.set_viewport_size({"width": width, "height": 980})
         page.goto(BASE, wait_until="networkidle")
         page.screenshot(path=str(OUT / f"overview-{width}.png"), full_page=True)
-        metrics = page.evaluate("""() => ({
-          viewport: document.documentElement.clientWidth,
-          body: document.body.scrollWidth,
-          doc: document.documentElement.scrollWidth
-        })""")
+        metrics = page.evaluate("""() => {
+          const width = document.documentElement.clientWidth;
+          return {
+            viewport: width,
+            body: document.body.scrollWidth,
+            doc: document.documentElement.scrollWidth,
+            overflowers: [...document.querySelectorAll("body *")].map(el => {
+              const r = el.getBoundingClientRect();
+              const s = getComputedStyle(el);
+              return {tag:el.tagName, id:el.id, className:typeof el.className === "string" ? el.className : "", left:Math.round(r.left), right:Math.round(r.right), width:Math.round(r.width), overflowX:s.overflowX, position:s.position};
+            }).filter(x => x.right > width + 1 || x.left < -1).sort((a,b)=>b.right-a.right).slice(0,12)
+          };
+        }""")
         assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
 
     page.set_viewport_size({"width": 1440, "height": 980})
