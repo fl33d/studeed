@@ -1043,3 +1043,46 @@ input:focus, select:focus, textarea:focus { border-color: rgba(183,189,210,.55);
 .live-ai-note { color: #94949e; font-size: 10px; line-height: 1.65; }
 .live-field label { color: #c3c3cc; font-size: 10px; }
 .live-muted { font-size: 12px; line-height: 1.7; }
+
+/* Mobile canvas must account for the dock width instead of extending behind the viewport edge. */
+@media (max-width:760px) {
+  .main, .app.dock-expanded .main {
+    width: calc(100% - 65px) !important;
+    max-width: calc(100% - 65px) !important;
+    min-width: 0 !important;
+  }
+  .study-content, .view {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .overview-heading, .overview-title {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .overview-heading p { max-width: 100%; overflow-wrap: anywhere; }
+  .mixed-card, .mixed-card > *, .mixed-progress, .unit-panel, .unit-path, .unit-step, .activity-links, .activity-link {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .unit-path { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .unit-step { min-height: 124px; }
+  .activity-links { grid-template-columns: 1fr; }
+  .flash-head, .flash-main, .flash-layout { width: 100%; min-width: 0; }
+  .tutoring-home { width: 100%; min-width: 0; grid-template-columns: minmax(0,1fr); }
+  #liveEmpty, #liveTutorPanel, #liveActive, #liveSummary, .live-empty, .live-card, .live-field {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .live-field input, .live-field textarea, .live-field select { width: 100%; max-width: 100%; }
+  .exam-intro, .exam-section, .exam-grid, .exam-card, .exam-sessions { width: 100%; min-width: 0; }
+}
+@media (max-width:430px) {
+  .main, .app.dock-expanded .main {
+    width: calc(100% - 61px) !important;
+    max-width: calc(100% - 61px) !important;
+  }
+}
