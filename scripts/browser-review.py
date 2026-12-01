@@ -149,7 +149,7 @@ with sync_playwright() as p:
     page.locator("#dockToggle").click()
     expect(page.locator("#dockScrim")).to_be_visible()
     page.screenshot(path=str(OUT / "mobile-dock-expanded.png"), full_page=True)
-    page.locator("#dockScrim").click()
+    page.mouse.click(330, 700)
     expect(page.locator("#dockScrim")).to_be_hidden()
     page.locator("#drawerToggle").click()
     expect(page.locator("#workspaceDrawer")).to_be_visible()
