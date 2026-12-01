@@ -148,11 +148,16 @@ with sync_playwright() as p:
     assert all(x["titleBottom"] <= x["trackTop"] and x["trackBottom"] <= x["footTop"] for x in unit_layout), f"Mobile unit title/progress overlap: {unit_layout}"
     page.locator("#dockToggle").click()
     expect(page.locator("#dockScrim")).to_be_visible()
+    page.wait_for_timeout(280)
+    mobile_dock_width = page.locator(".rail").evaluate("el => el.getBoundingClientRect().width")
+    assert mobile_dock_width >= 230, f"The mobile dock did not fully expand: {mobile_dock_width}"
     page.screenshot(path=str(OUT / "mobile-dock-expanded.png"), full_page=True)
     page.mouse.click(330, 700)
     expect(page.locator("#dockScrim")).to_be_hidden()
     page.locator("#drawerToggle").click()
     expect(page.locator("#workspaceDrawer")).to_be_visible()
+    page.wait_for_timeout(280)
+    page.screenshot(path=str(OUT / "mobile-drawer.png"), full_page=True)
     page.locator("#drawerClose").click()
     page.locator('button[data-view="practice"]').click()
     expect(page.locator("#practice")).to_have_class("view active")
