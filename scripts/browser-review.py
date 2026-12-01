@@ -44,6 +44,7 @@ with sync_playwright() as p:
     # The same compact dock expands; it does not reserve a second content column.
     page.locator("#dockToggle").click()
     expect(page.locator(".app")).to_have_class("app dock-expanded")
+    expect(page.locator("#dockScrim")).to_be_hidden()
     page.wait_for_timeout(280)
     dock_width = page.locator(".rail").evaluate("el => el.getBoundingClientRect().width")
     assert dock_width >= 230, f"The expanded dock did not reach its intended width: {dock_width}"
@@ -138,6 +139,13 @@ with sync_playwright() as p:
     page.goto(BASE, wait_until="networkidle")
     expect(page.locator(".rail")).to_be_visible()
     expect(page.locator(".mobile-nav")).to_have_count(0)
+    const unitLayout = await page.locator(".unit-step").evaluateAll(rows => rows.map(row => {
+        const title = row.querySelector(":scope > strong").getBoundingClientRect();
+        const track = row.querySelector(".unit-step-track").getBoundingClientRect();
+        const foot = row.querySelector(".unit-step-foot").getBoundingClientRect();
+        return {titleBottom:Math.round(title.bottom), trackTop:Math.round(track.top), trackBottom:Math.round(track.bottom), footTop:Math.round(foot.top)};
+    }))
+    assert unitLayout.every(x => x.titleBottom <= x.trackTop && x.trackBottom <= x.footTop), f"Mobile unit title/progress overlap: {unitLayout}"
     page.locator("#dockToggle").click()
     expect(page.locator("#dockScrim")).to_be_visible()
     page.screenshot(path=str(OUT / "mobile-dock-expanded.png"), full_page=True)
