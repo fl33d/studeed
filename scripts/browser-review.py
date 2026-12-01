@@ -43,7 +43,7 @@ with sync_playwright() as p:
 
     # The same compact dock expands; it does not reserve a second content column.
     page.locator("#dockToggle").click()
-    expect(page.locator("#workspaceDock")).to_have_class("rail dock-expanded")
+    expect(page.locator(".app")).to_have_class("app dock-expanded")
     page.screenshot(path=str(OUT / "dock-expanded.png"), full_page=True)
     page.locator("#dockToggle").click()
 
