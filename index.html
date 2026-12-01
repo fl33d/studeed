@@ -136,7 +136,7 @@ footer{padding:19px 0 25px}
 .exam-unit .exam-answer{width:100%}
 @media(max-width:650px){.practice-controls{align-items:stretch}.unit-filter{min-width:100%}.exam-unit-grid{grid-template-columns:1fr}.exam-unit-action,#startfiltered{width:100%}}
 
-/* Live Study */
+/* Tutoring */
 .live-wrap{max-width:900px;margin:0 auto}
 .live-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:14px 0 25px}
 .live-hero h1{font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px;margin:10px 0}
@@ -222,11 +222,15 @@ footer{padding:19px 0 25px}
   <link rel="stylesheet" href="/studeed-2026.css">
   <link rel="stylesheet" href="/studeed-refined.css">
 <link rel="stylesheet" href="/studeed-dock.css">
+<link rel="stylesheet" href="/studeed-workspace.css">
 </head>
 <body>
-<div class="app">
-<aside class="rail">
-  <a class="brand" href="#home" data-goto="home" aria-label="Studeed home"><span class="brand-word">studeed</span><span class="brand-star" aria-hidden="true"></span></a>
+<div class="app" id="studeedApp">
+<aside class="rail" id="workspaceDock" aria-label="Main navigation">
+  <div class="dock-top">
+    <button type="button" class="dock-toggle" id="dockToggle" aria-label="Expand navigation" aria-expanded="false" title="Expand navigation"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M14 9h3M14 12h3M14 15h2"/></svg><span>Navigation</span></button>
+    <a class="brand" href="#home" data-goto="home" aria-label="Studeed home"><span class="brand-word">studeed</span></a>
+  </div>
   <div class="rail-navigation">
     <p class="rail-label">WORKSPACE</p>
     <nav class="nav" aria-label="Main navigation">
@@ -234,11 +238,16 @@ footer{padding:19px 0 25px}
       <button data-view="practice"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><span>Practice</span></button>
       <button data-view="flashcards"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><span>Flashcards</span></button>
       <button data-view="exam-prep"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><span>Study resources</span></button>
-      <button data-view="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Live Study</span></button>
+      <button data-view="live" title="Tutoring" aria-label="Tutoring"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h6"/></svg></span><span>Tutoring</span></button>
     </nav>
   </div>
 </aside>
+<button type="button" class="dock-scrim" id="dockScrim" aria-label="Close navigation" hidden></button>
 <div class="main">
+<header class="topbar">
+  <div class="topbar-left"><span class="topbar-context">STUDEED</span><span class="crumb-slash" aria-hidden="true">/</span><strong class="crumb" id="crumb">Overview</strong></div>
+  <div class="topbar-right"><span class="local-pill"><span class="local-dot" aria-hidden="true"></span>Saved on this device</span><button type="button" class="drawer-toggle" id="drawerToggle" aria-label="Open study context" aria-expanded="false" title="Study context"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16M7 9h4M7 12h4M7 15h3"/></svg></button></div>
+</header>
 <main class="study-content">
 <section class="view active" id="home">
   <header class="overview-heading">
@@ -322,7 +331,7 @@ footer{padding:19px 0 25px}
       </button>
       <button class="activity-link" data-goto="live">
         <span class="activity-link-top"><span>03</span><span aria-hidden="true">↗</span></span>
-        <strong>Live Study</strong>
+        <strong>Tutoring</strong>
         <span>Guided 10-question session</span>
       </button>
     </div>
@@ -330,7 +339,7 @@ footer{padding:19px 0 25px}
 </section>
 
 <section class="view" id="practice">
-  <div class="practice-wrap"><button class="back" data-goto="home">← back to overview</button><div class="eyebrow">MATHEMATICS · HIGHER TIER</div><div class="section-title practice-page-title" style="margin-top:9px"><h2>Practice questions</h2><span>35 questions</span></div><div class="practice-controls"><label class="unit-filter" for="unitfilter"><span>Practice set</span><select id="unitfilter"><option value="mixed">Mixed Higher Practice</option><option value="U01H">U01H · Number & indices</option><option value="U02H">U02H · Algebra</option><option value="U03H">U03H · Surds</option><option value="U04H">U04H · Equations & quadratics</option></select></label><button type="button" class="secondary" id="startfiltered">Start selected set</button></div><div class="practice-top"><span id="sessionlabel">higher tier · mixed practice</span><span id="qnumber">question 1</span></div><div class="track"><div class="fill" id="sessionfill"></div></div>
+  <div class="practice-wrap"><div class="eyebrow">MATHEMATICS · HIGHER TIER</div><div class="section-title practice-page-title"><div><h1>Practice</h1><p>35 questions · four focused units · mixed practice</p></div><button type="button" class="secondary practice-options-trigger" id="openPracticeOptions">Choose a set <span aria-hidden="true">↗</span></button></div><div class="practice-top"><span id="sessionlabel">higher tier · mixed practice</span><span id="qnumber">question 1</span></div><div class="track"><div class="fill" id="sessionfill"></div></div>
   <article class="question-card"><div class="question-heading"><div class="q-topic" id="qtopic">index laws</div><span class="q-code" id="qcode">U01H-01</span></div><h2 id="prompt">Simplify: x⁴ × x³</h2><div class="choices" id="choices" aria-label="Multiple choice answers"></div><form id="answerform"><div class="answer-tools"><div><input class="answer" id="answer" autocomplete="off" placeholder="type your answer…" aria-label="Your answer"><div class="actions"><button type="button" class="secondary" id="hintbtn">show a hint</button><button class="primary" type="submit">check answer</button></div></div><div class="numpad" id="numpad" aria-label="Maths keypad"><button type="button" class="padkey" data-key="7">7</button><button type="button" class="padkey" data-key="8">8</button><button type="button" class="padkey" data-key="9">9</button><button type="button" class="padkey function" data-key="x">x</button><button type="button" class="padkey" data-key="4">4</button><button type="button" class="padkey" data-key="5">5</button><button type="button" class="padkey" data-key="6">6</button><button type="button" class="padkey function" data-key="^">xⁿ</button><button type="button" class="padkey" data-key="1">1</button><button type="button" class="padkey" data-key="2">2</button><button type="button" class="padkey" data-key="3">3</button><button type="button" class="padkey function" data-key="/">÷</button><button type="button" class="padkey" data-key="0">0</button><button type="button" class="padkey" data-key=".">.</button><button type="button" class="padkey" data-key="-">−</button><button type="button" class="padkey function" data-key="()"> ( ) </button><button type="button" class="padkey function" data-key="*">×</button><button type="button" class="padkey" data-key="+">+</button><button type="button" class="padkey function" data-key="backspace">⌫</button><button type="button" class="padkey function" data-key="clear">clear</button></div></div></form><div class="hint" id="hint"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="nextrow"><button class="secondary" id="next" style="display:none">next question →</button></div></article><p class="tiny" style="margin-top:13px">Submit an answer to see the explanation.</p></div>
 </section>
 <section class="view" id="flashcards">
@@ -339,7 +348,7 @@ footer{padding:19px 0 25px}
     <div class="flash-progress"><span id="cardtopic">index laws</span><span id="cardposition">1 / 12</span></div><div class="track"><div class="fill" id="cardfill"></div></div>
     <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M4 17V6a2 2 0 0 1 2-2M10 8h7M10 12h7"/></svg></span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
     <div class="flash-actions"><button class="secondary again" id="again">↺ review again</button><button class="secondary" id="flip">reveal answer</button><button class="secondary known" id="known">✓ got it</button></div>
-  </div><aside class="flash-side"><h3>your recall</h3><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div><p>Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p></aside></div>
+  </div>
 </section>
 
 <section class="view" id="exam-prep">
@@ -429,11 +438,12 @@ footer{padding:19px 0 25px}
 
 <section class="view" id="live">
   <div class="live-wrap">
-    <button class="back" data-goto="home">← back to overview</button>
+    
+    <div class="tutoring-home">
     <div id="liveEmpty">
       <div class="live-empty">
-        <div class="eyebrow">guided practice · year 10</div>
-        <div class="live-hero"><div><h1>Live Study</h1><p>A focused Maths session across arithmetic, indices, algebra and graphs. Write your answer and working, then mark how confident you feel.</p></div></div>
+        <div class="eyebrow">GUIDED MATHS · YEAR 10</div>
+        <div class="live-hero"><div><h1>Tutoring</h1><p>Work through a guided Maths session, or ask your tutor for help with a question. Your work stays yours.</p></div></div>
         <div class="live-topic-list">
           <div class="live-topic"><strong>Arithmetic & place value</strong><span>Accuracy, rounding and significant figures</span></div>
           <div class="live-topic"><strong>Indices & roots</strong><span>Index laws and square roots</span></div>
@@ -441,14 +451,14 @@ footer{padding:19px 0 25px}
           <div class="live-topic"><strong>Algebra</strong><span>Simplifying expressions and substitution</span></div>
           <div class="live-topic"><strong>Tables, charts & graphs</strong><span>Interpreting scatter graphs and relationships</span></div>
         </div>
-        <div class="live-actions"><button class="primary" id="liveStart">Start 10-question session →</button><button class="secondary" id="liveResume" hidden>Resume saved session</button></div>
-        <div class="live-ai-note"><strong>Offline progress.</strong> Your session answers and working are autosaved in this browser. The AI coach sends only the question and work you choose to submit.</div>
+        <div class="live-actions tutoring-start-actions"><button class="primary" id="liveStart">Start guided session <span aria-hidden="true">→</span></button><button class="secondary" id="liveResume" hidden>Resume session</button></div>
+        <div class="live-ai-note"><strong>Saved locally.</strong> Your answers, working and confidence choices stay in this browser.</div>
 
 
       </div>
     </div>
-      <section class="live-card" id="liveTutorPanel">
-        <div class="live-topline"><div><div class="eyebrow">on-demand AI help</div><h2 style="font:400 26px var(--serif);margin:7px 0">Ask your study coach</h2></div><span class="live-ai-status" id="liveAiStatus">Checking AI connection…</span></div>
+      <section class="live-card tutoring-coach-card" id="liveTutorPanel">
+        <div class="live-topline"><div><div class="eyebrow">ON-DEMAND HELP</div><h2>Ask your tutor</h2></div><span class="live-ai-status" id="liveAiStatus">Checking AI connection…</span></div>
         <p class="live-muted">Ask about a topic, get a hint or check your reasoning. Nothing is sent until you press the button.</p>
         <div class="live-coach-grid">
           <div class="live-field"><label for="liveTutorSubject">Subject</label><select id="liveTutorSubject" class="live-select"><option value="Maths">Maths</option><option value="Biology">Biology</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option><option value="English Language">English Language</option><option value="English Literature">English Literature</option><option value="Christianity / RE">Christianity / RE</option><option value="Computer Science">Computer Science</option></select></div>
@@ -456,12 +466,13 @@ footer{padding:19px 0 25px}
         </div>
         <div class="live-field"><label for="liveTutorQuestion">What are you trying to understand?</label><textarea id="liveTutorQuestion" rows="3" maxlength="1200" placeholder="Write the question or describe what is confusing you…"></textarea></div>
         <div class="live-field"><label for="liveTutorAttempt">What have you tried? (optional)</label><textarea id="liveTutorAttempt" rows="3" maxlength="2500" placeholder="Your answer, working or ideas so far…"></textarea></div>
-        <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask study coach →</button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by Studeed's server.</span></div>
-        <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
+        <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask your tutor <span aria-hidden="true">→</span></button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by Studeed's server.</span></div>
+        <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Your tutor</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
         <p class="live-muted" style="font-size:11px">Use this for revision and learning, not for completing work where your teacher has prohibited AI use.</p>
       </section>
+    </div>
     <div id="liveActive" hidden>
-      <div class="live-hero"><div><div class="eyebrow">live session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
+      <div class="live-hero"><div><div class="eyebrow">TUTORING · MATHS</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
       <div class="live-topline"><span id="livePosition">Question 1 of 10</span><span id="liveTopicLabel">Arithmetic & place value</span></div>
       <div class="live-progress"><span id="liveProgressFill"></span></div>
       <div class="live-metrics" aria-label="Session progress">
@@ -482,8 +493,8 @@ footer{padding:19px 0 25px}
           <button type="button" data-live-confidence="help">I need help</button>
         </div>
         <div class="live-actions"><button type="button" class="secondary" id="liveHintToggle">Show a hint</button><button type="button" class="primary" id="liveCheck">Check answer</button><span class="live-save" id="liveSaveInline">Autosaves as you type</span></div>
-        <div class="live-actions"><button type="button" class="secondary" id="liveAskAboutQuestion">Ask tutor for a hint about this question</button></div>
-        <div class="live-feedback" id="liveQuestionTutorReply" hidden aria-live="polite"><strong>Study coach</strong><div class="tutor-markdown" id="liveQuestionTutorText"></div></div>
+        <div class="live-actions"><button type="button" class="secondary" id="liveAskAboutQuestion">Ask your tutor for a hint about this question</button></div>
+        <div class="live-feedback" id="liveQuestionTutorReply" hidden aria-live="polite"><strong>Your tutor</strong><div class="tutor-markdown" id="liveQuestionTutorText"></div></div>
 
         <div class="live-hint" id="liveHint" hidden></div>
         <div class="live-feedback" id="liveFeedback" hidden><strong id="liveResultTitle"></strong><p id="liveExplanation"></p><p id="liveCorrectAnswer"></p></div>
@@ -492,8 +503,8 @@ footer{padding:19px 0 25px}
     </div>
     <div id="liveSummary" hidden>
       <div class="live-empty">
-        <div class="eyebrow">session complete</div>
-        <h1 style="font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px">Your session report</h1>
+        <div class="eyebrow">TUTORING · COMPLETE</div>
+        <h1 class="tutoring-report-title">Your tutoring report</h1>
         <p class="live-muted" id="liveSummaryIntro">Here is what you marked as secure and what needs another look.</p>
         <div class="live-summary-grid">
           <div class="live-summary-stat"><strong id="liveSummarySecure">0</strong><span>Confident</span></div>
@@ -511,15 +522,43 @@ footer{padding:19px 0 25px}
 </section>
 
 </main>
-<footer><span>Studeed</span><span>Maths practice and study resources.</span></footer>
+<button type="button" class="drawer-scrim" id="drawerScrim" aria-label="Close study context" hidden></button>
+<aside class="workspace-drawer" id="workspaceDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head"><div><div class="eyebrow">STUDY CONTEXT</div><h2 id="drawerTitle">Your progress</h2></div><button type="button" class="drawer-close" id="drawerClose" aria-label="Close study context"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer-body">
+    <section class="drawer-panel" data-drawer-panel="home">
+      <div class="drawer-section"><div class="drawer-section-label">MATHEMATICS · HIGHER TIER</div><div class="drawer-progress-main"><strong id="drawerCompleted">0 / 35</strong><span>questions completed</span></div><div class="drawer-progress-track"><span id="drawerProgressFill"></span></div></div>
+      <div class="drawer-section drawer-unit-list"><div class="drawer-section-label">UNIT PROGRESS</div>
+        <div><span>Number &amp; indices</span><strong id="drawerU01H">0 / 10</strong></div><div class="drawer-mini-track"><i id="drawerU01HFill"></i></div>
+        <div><span>Algebra</span><strong id="drawerU02H">0 / 9</strong></div><div class="drawer-mini-track"><i id="drawerU02HFill"></i></div>
+        <div><span>Surds</span><strong id="drawerU03H">0 / 8</strong></div><div class="drawer-mini-track"><i id="drawerU03HFill"></i></div>
+        <div><span>Equations &amp; quadratics</span><strong id="drawerU04H">0 / 8</strong></div><div class="drawer-mini-track"><i id="drawerU04HFill"></i></div>
+      </div><p class="drawer-note">Progress is stored in this browser and does not sync between devices.</p>
+    </section>
+    <section class="drawer-panel" data-drawer-panel="practice" hidden>
+      <div class="drawer-section"><div class="drawer-section-label">PRACTICE SET</div><p class="drawer-copy">Choose a mixed Higher Tier set or focus on one unit.</p><div class="practice-controls">
+        <label class="unit-filter" for="unitfilter"><span>Choose a set</span><select id="unitfilter"><option value="mixed">Mixed Higher Practice</option><option value="U01H">U01H · Number &amp; indices</option><option value="U02H">U02H · Algebra</option><option value="U03H">U03H · Surds</option><option value="U04H">U04H · Equations &amp; quadratics</option></select></label>
+        <button type="button" class="primary drawer-start-practice" id="startfiltered">Start practice</button>
+      </div></div><p class="drawer-note">Hints, a guided retry and worked explanations are available throughout the question set.</p>
+    </section>
+    <section class="drawer-panel" data-drawer-panel="flashcards" hidden>
+      <div class="drawer-section"><div class="drawer-section-label">MATHS FOUNDATIONS</div><h3 class="drawer-subheading">Your recall</h3>
+        <div class="flash-side"><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">16</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div></div>
+      </div><p class="drawer-note">Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p>
+    </section>
+    <section class="drawer-panel" data-drawer-panel="exam-prep" hidden>
+      <div class="drawer-section"><div class="drawer-section-label">ASSESSMENT PREPARATION</div><h3 class="drawer-subheading">Your study checklist</h3><p class="drawer-copy">Use the checklist and subject resources in the main workspace. This material is a starter resource, not a confirmed assessment plan.</p></div><p class="drawer-note">Ticking a task saves its state in this browser.</p>
+    </section>
+    <section class="drawer-panel" data-drawer-panel="live" hidden>
+      <div class="drawer-section"><div class="drawer-section-label">TUTORING</div><h3 class="drawer-subheading">Your learning stays yours.</h3>
+        <div class="drawer-context-row"><span>Guided session</span><strong>10 Maths questions</strong></div><div class="drawer-context-row"><span>Progress</span><strong>Saved locally</strong></div><div class="drawer-context-row"><span>Tutor</span><strong id="drawerTutorStatus">Checking…</strong></div>
+      </div><p class="drawer-note">The tutor receives your question and any work you choose to submit only after you press Ask. It does not receive what you type automatically.</p>
+    </section>
+  </div>
+</aside>
+<footer><span>studeed</span><span>Learning, at your pace.</span></footer>
 </div>
-<nav class="mobile-nav" aria-label="Main navigation">
-  <button class="active" data-view="home" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><small>Home</small></button>
-  <button data-view="practice"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><small>Practice</small></button>
-  <button data-view="flashcards"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><small>Cards</small></button>
-  <button data-view="exam-prep"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><small>Resources</small></button>
-  <button data-view="live"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><small>Live</small></button>
-</nav>
+
 </div>
 <script src="/app.js"></script>
 </body>
