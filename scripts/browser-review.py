@@ -146,8 +146,24 @@ with sync_playwright() as p:
     page.locator('[data-exam-task="maths"]').check()
     assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
 
-    # Tutoring: create a session, save an answer, show feedback.
+    # Tutoring landing: concise topic list, one quiet coach help affordance, and optional fields.
     page.locator('button[data-view="live"]').first.click()
+    expect(page.locator("#live")).to_have_class("view active")
+    expect(page.locator("#liveEmpty .eyebrow")).to_have_count(0)
+    expect(page.locator(".live-topic")).to_have_count(5)
+    expect(page.locator(".live-topic span:not(.live-topic-index)")).to_have_count(0)
+    expect(page.locator(".live-ai-note")).to_have_count(0)
+    expect(page.locator("#liveTutorPanel .info-trigger")).to_have_count(1)
+    expect(page.locator("#liveTutorTopic")).to_be_hidden()
+    expect(page.locator("#liveTutorAttempt")).to_be_hidden()
+    page.locator('.info-trigger[aria-controls="info-coach-privacy"]').click()
+    expect(page.locator("#info-coach-privacy")).to_be_visible()
+    expect(page.locator("#info-coach-privacy")).to_contain_text("Nothing is sent until you press Ask coach")
+    page.keyboard.press("Escape")
+    expect(page.locator("#info-coach-privacy")).to_be_hidden()
+    page.screenshot(path=str(OUT / "tutoring-landing.png"), full_page=True)
+
+    # Tutoring session: create a session, save an answer, show feedback.
     page.locator("#liveStart").click()
     expect(page.locator("#liveActive")).to_be_visible()
     page.locator("#liveAnswer").fill("0")
@@ -187,5 +203,5 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "mobile-tutoring-390.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    (OUT / "results.txt").write_text("PASS: alignment, no navigation marker, practice retry, unit selection, flashcards, concise exam prep, contextual help and Escape dismissal, Tutoring persistence, mobile help bounds, mobile section selector.\n")
+    (OUT / "results.txt").write_text("PASS: alignment, no navigation marker, practice retry, unit selection, flashcards, concise exam prep, contextual help and Escape dismissal, refined Tutoring landing, coach privacy disclosure, optional coach fields, Tutoring persistence, mobile help bounds and mobile section selector.\n")
     browser.close()
