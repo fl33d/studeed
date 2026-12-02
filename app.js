@@ -106,7 +106,7 @@ function start(unit = "mixed") {
     index = 0;
     if ($("unitfilter"))
         $("unitfilter").value = unit;
-    if ($("sessionlabel")) $("sessionlabel").textContent = unit === "mixed" ? "higher tier · mixed practice" : unit + " · focused practice";
+    $("sessionlabel").textContent = unit === "mixed" ? "higher tier · mixed practice" : unit + " · focused practice";
     showView("practice");
     showQuestion();
 }
@@ -118,8 +118,8 @@ function showQuestion() {
     attemptsForQuestion = 0;
     selectedChoice = null;
     const item = bank[queue[index]];
-    if ($("qtopic")) $("qtopic").textContent = item.unit + " · " + item.topic;
-    if ($("qcode")) $("qcode").textContent = item.id;
+    $("qtopic").textContent = item.unit + " · " + item.topic;
+    $("qcode").textContent = item.id;
     setMathText($("prompt"), item.q);
     $("qnumber").textContent = "question " + (index + 1) + " of " + queue.length;
     $("sessionfill").style.width = (index / queue.length * 100) + "%";
@@ -213,7 +213,7 @@ else {
 } });
 function renderCard() {
     const c = cards[cardIndex];
-    if ($("cardtopic")) $("cardtopic").textContent = c.unit + " · " + c.topic;
+    $("cardtopic").textContent = c.unit + " · " + c.topic;
     $("cardposition").textContent = (cardIndex + 1) + " / " + cards.length;
     $("cardfill").style.width = ((cardIndex + 1) / cards.length * 100) + "%";
     $("cardlabel").textContent = revealed ? "answer · take a moment to understand" : "prompt · tap to reveal";
@@ -349,8 +349,8 @@ function renderLiveQuestion() {
     $("liveActive").hidden = false;
     $("liveSummary").hidden = true;
     $("livePosition").textContent = "Question " + (liveState.index + 1) + " of " + liveState.order.length;
-    if ($("liveTopicLabel")) $("liveTopicLabel").textContent = question.topic;
-    if ($("liveTag")) $("liveTag").textContent = question.tag;
+    $("liveTopicLabel").textContent = question.topic;
+    $("liveTag").textContent = question.tag;
     $("livePrompt").textContent = question.prompt;
     $("liveAnswer").value = record.answer;
     $("liveWorking").value = record.working;
