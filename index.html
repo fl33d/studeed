@@ -637,12 +637,17 @@ footer{padding:19px 0 25px}
 <script>
 (() => {
   const closeAll = (except) => {
-    document.querySelectorAll(".info-wrap.open").forEach((wrap) => {
+    document.querySelectorAll(".info-wrap").forEach((wrap) => {
       if (wrap === except) return;
       wrap.classList.remove("open");
+      wrap.classList.add("dismissed");
       wrap.querySelector(".info-trigger")?.setAttribute("aria-expanded", "false");
     });
   };
+  document.querySelectorAll(".info-wrap").forEach((wrap) => {
+    wrap.addEventListener("pointerenter", () => wrap.classList.remove("dismissed"));
+    wrap.addEventListener("focusin", () => wrap.classList.remove("dismissed"));
+  });
   document.addEventListener("click", (event) => {
     const target = event.target;
     const trigger = target instanceof Element ? target.closest(".info-trigger") : null;
@@ -652,6 +657,7 @@ footer{padding:19px 0 25px}
       const opening = !wrap.classList.contains("open");
       closeAll(wrap);
       wrap.classList.toggle("open", opening);
+      wrap.classList.toggle("dismissed", !opening);
       trigger.setAttribute("aria-expanded", String(opening));
       return;
     }
@@ -662,6 +668,7 @@ footer{padding:19px 0 25px}
     const opened = document.querySelector(".info-wrap.open");
     if (!opened) return;
     opened.classList.remove("open");
+    opened.classList.add("dismissed");
     const trigger = opened.querySelector(".info-trigger");
     trigger?.setAttribute("aria-expanded", "false");
     trigger?.focus();
