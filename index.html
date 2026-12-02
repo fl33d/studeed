@@ -529,13 +529,22 @@ footer{padding:19px 0 25px}
     <button class="back" data-goto="home">← back to overview</button>
     <div class="live-landing-grid">
       <div id="liveEmpty">
-        <div class="live-empty">
+        <div class="live-landing-heading">
           <div class="live-hero live-landing-hero">
-            <div><h1>Tutoring</h1></div>
+            <div>
+              <h1>Tutoring</h1>
+              <p>Guided Maths practice or help with a question in any subject.</p>
+            </div>
           </div>
+        </div>
 
-          <details class="live-topics-disclosure">
-            <summary>Explore topics <span>5 areas</span></summary>
+        <div class="live-landing-grid">
+          <section class="live-guided-panel" aria-labelledby="liveGuidedTitle">
+            <div class="live-guided-heading">
+              <h2 id="liveGuidedTitle">Guided practice</h2>
+              <span>10 questions</span>
+            </div>
+            <div class="live-guided-subject">Maths</div>
             <div class="live-topic-list" aria-label="Guided practice topics">
               <div class="live-topic"><span class="live-topic-index" aria-hidden="true">01</span><strong>Arithmetic &amp; place value</strong></div>
               <div class="live-topic"><span class="live-topic-index" aria-hidden="true">02</span><strong>Indices &amp; roots</strong></div>
@@ -543,19 +552,15 @@ footer{padding:19px 0 25px}
               <div class="live-topic"><span class="live-topic-index" aria-hidden="true">04</span><strong>Algebra</strong></div>
               <div class="live-topic"><span class="live-topic-index" aria-hidden="true">05</span><strong>Tables, charts &amp; graphs</strong></div>
             </div>
-          </details>
-
-          <div class="live-start-row">
-            <div class="live-actions">
-              <button class="primary" id="liveStart">Start session <span aria-hidden="true">↗</span></button>
-              <button class="secondary" id="liveResume" hidden>Resume session</button>
+            <div class="live-start-row">
+              <div class="live-actions">
+                <button class="primary" id="liveStart">Start session <span aria-hidden="true">↗</span></button>
+                <button class="secondary" id="liveResume" hidden>Resume session</button>
+              </div>
             </div>
-            
-          </div>
-        </div>
-      </div>
+          </section>
 
-      <section class="live-card live-coach-card" id="liveTutorPanel">
+          <section class="live-card live-coach-card" id="liveTutorPanel">
         <div class="live-coach-heading">
           <h2>AI coach</h2>
           <div class="live-coach-meta">
@@ -569,17 +574,33 @@ footer{padding:19px 0 25px}
 
         <div class="live-coach-grid">
           <div class="live-field live-coach-subject">
-            <label for="liveTutorSubject">Subject</label>
-            <select id="liveTutorSubject" class="live-select">
-              <option value="Maths">Maths</option>
-              <option value="Biology">Biology</option>
-              <option value="Chemistry">Chemistry</option>
-              <option value="Physics">Physics</option>
-              <option value="English Language">English Language</option>
-              <option value="English Literature">English Literature</option>
-              <option value="Christianity / RE">Christianity / RE</option>
-              <option value="Computer Science">Computer Science</option>
-            </select>
+            <span class="live-subject-label" id="liveTutorSubjectLabel">Subject</span>
+            <div class="live-subject-picker">
+              <select id="liveTutorSubject" class="live-select live-subject-native" tabindex="-1" aria-hidden="true">
+                <option value="Maths">Maths</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="English Language">English Language</option>
+                <option value="English Literature">English Literature</option>
+                <option value="Christianity / RE">Christianity / RE</option>
+                <option value="Computer Science">Computer Science</option>
+              </select>
+              <button type="button" class="live-subject-trigger" id="liveTutorSubjectTrigger" aria-labelledby="liveTutorSubjectLabel liveTutorSubjectValue" aria-haspopup="listbox" aria-expanded="false" aria-controls="liveTutorSubjectOptions">
+                <span id="liveTutorSubjectValue">Maths</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" /></svg>
+              </button>
+              <div class="live-subject-options" id="liveTutorSubjectOptions" role="listbox" aria-labelledby="liveTutorSubjectLabel" hidden>
+                <button type="button" role="option" aria-selected="true" data-subject-option="Maths">Maths<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="Biology">Biology<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="Chemistry">Chemistry<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="Physics">Physics<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="English Language">English Language<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="English Literature">English Literature<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="Christianity / RE">Christianity / RE<span aria-hidden="true">✓</span></button>
+                <button type="button" role="option" aria-selected="false" data-subject-option="Computer Science">Computer Science<span aria-hidden="true">✓</span></button>
+              </div>
+            </div>
           </div>
           <div class="live-field live-coach-question">
             <label for="liveTutorQuestion">Question</label>
@@ -606,8 +627,9 @@ footer{padding:19px 0 25px}
           <button type="button" class="primary" id="liveTutorAsk">Ask coach <span aria-hidden="true">↗</span></button>
         </div>
         <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
-      </section>
-    </div>
+          </section>
+        </div>
+      </div>
     <div id="liveActive" hidden>
       <div class="live-hero"><div><h1>Guided practice</h1></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
       <div class="live-topline"><span id="livePosition">Question 1 of 10</span></div>
@@ -666,7 +688,7 @@ footer{padding:19px 0 25px}
   <button data-view="practice"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><small>Practice</small></button>
   <button data-view="flashcards"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><small>Cards</small></button>
   <button data-view="exam-prep"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><small>Resources</small></button>
-  <button data-view="live"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><small>Live</small></button>
+  <button data-view="live"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><small>Tutoring</small></button>
 </nav>
 </div>
 <script src="/app.js"></script>
@@ -733,5 +755,99 @@ footer{padding:19px 0 25px}
   });
 })();
 </script>
+
+<script>
+(() => {
+  const select = document.getElementById("liveTutorSubject");
+  const trigger = document.getElementById("liveTutorSubjectTrigger");
+  const value = document.getElementById("liveTutorSubjectValue");
+  const menu = document.getElementById("liveTutorSubjectOptions");
+  if (!select || !trigger || !value || !menu) return;
+
+  const options = Array.from(menu.querySelectorAll('[role="option"]'));
+  const selectedIndex = () => Math.max(0, options.findIndex(option => option.dataset.subjectOption === select.value));
+
+  const syncSelection = () => {
+    const selected = select.options[select.selectedIndex];
+    value.textContent = selected ? selected.textContent : "Maths";
+    options.forEach(option => {
+      const active = option.dataset.subjectOption === select.value;
+      option.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  const closeMenu = (restoreFocus = false) => {
+    if (trigger.getAttribute("aria-expanded") !== "true") return;
+    trigger.setAttribute("aria-expanded", "false");
+    menu.classList.remove("is-open");
+    window.setTimeout(() => {
+      if (trigger.getAttribute("aria-expanded") !== "true") menu.hidden = true;
+    }, 180);
+    if (restoreFocus) trigger.focus();
+  };
+
+  const openMenu = (focusSelected = true) => {
+    if (trigger.getAttribute("aria-expanded") === "true") return;
+    menu.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    window.requestAnimationFrame(() => {
+      menu.classList.add("is-open");
+      if (focusSelected) options[selectedIndex()]?.focus();
+    });
+  };
+
+  const chooseOption = option => {
+    const nextValue = option.dataset.subjectOption;
+    if (!nextValue) return;
+    select.value = nextValue;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    syncSelection();
+    closeMenu(true);
+  };
+
+  const moveFocus = direction => {
+    const currentIndex = options.indexOf(document.activeElement);
+    const baseIndex = currentIndex < 0 ? selectedIndex() : currentIndex;
+    const nextIndex = (baseIndex + direction + options.length) % options.length;
+    options[nextIndex]?.focus();
+  };
+
+  trigger.addEventListener("click", () => {
+    if (trigger.getAttribute("aria-expanded") === "true") closeMenu();
+    else openMenu();
+  });
+
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      openMenu();
+    }
+  });
+
+  menu.addEventListener("click", event => {
+    const option = event.target instanceof Element ? event.target.closest('[role="option"]') : null;
+    if (option && menu.contains(option)) chooseOption(option);
+  });
+
+  menu.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown") { event.preventDefault(); moveFocus(1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); moveFocus(-1); }
+    else if (event.key === "Home") { event.preventDefault(); options[0]?.focus(); }
+    else if (event.key === "End") { event.preventDefault(); options[options.length - 1]?.focus(); }
+    else if (event.key === "Escape") { event.preventDefault(); closeMenu(true); }
+    else if (event.key === "Tab") closeMenu();
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (!(event.target instanceof Node) || (!trigger.contains(event.target) && !menu.contains(event.target))) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") closeMenu(true);
+  });
+  select.addEventListener("change", syncSelection);
+  syncSelection();
+})();
+</script>
+
 </body>
 </html>
