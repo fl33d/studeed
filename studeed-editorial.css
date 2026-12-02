@@ -2460,15 +2460,19 @@ select option { color: var(--quiet-ink); background: #151519; }
   min-width: 150px;
 }
 #liveTutorPanel.live-coach-card {
-  padding: clamp(19px, 2.4vw, 25px);
-  box-shadow: inset 0 1px rgba(247,247,248,.025);
-  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  align-self: stretch;
+  padding: clamp(8px, 1.2vw, 14px) 0 0 clamp(8px, 1.5vw, 17px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
 }
 #liveTutorPanel.live-coach-card:hover {
   transform: none;
-  border-color: var(--quiet-line-strong);
-  background: #141418;
-  box-shadow: inset 0 1px rgba(247,247,248,.035), 0 14px 32px rgba(0,0,0,.12);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .live-coach-heading {
   margin-bottom: 20px;
@@ -2626,9 +2630,12 @@ select option { color: var(--quiet-ink); background: #151519; }
     grid-template-columns: minmax(0,1fr);
     gap: 14px;
   }
-  #live .live-guided-panel,
-  #liveTutorPanel.live-coach-card {
+  #live .live-guided-panel {
     padding: 21px;
+  }
+  #liveTutorPanel.live-coach-card {
+    padding: 21px 0 0;
+    border-top: 1px solid var(--quiet-line);
   }
   #liveTutorPanel .live-coach-grid {
     grid-template-columns: minmax(0,1fr);
@@ -2641,10 +2648,15 @@ select option { color: var(--quiet-ink); background: #151519; }
   #live .live-landing-hero h1 {
     font-size: 37px;
   }
-  #live .live-guided-panel,
-  #liveTutorPanel.live-coach-card {
+  #live .live-guided-panel {
     padding: 17px;
     border-radius: 11px;
+  }
+  #liveTutorPanel.live-coach-card {
+    padding: 19px 0 0;
+    border: 0;
+    border-top: 1px solid var(--quiet-line);
+    border-radius: 0;
   }
   .live-guided-heading h2,
   .live-coach-heading h2 {
