@@ -1455,3 +1455,69 @@ select option { color: var(--quiet-ink); background: #151519; }
     transition: none !important;
   }
 }
+
+/* Multiple-choice answers: restrained exam-paper rows, not rounded option cards. */
+#practice .choices {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  margin: 0 0 20px;
+  border-top: 1px solid var(--quiet-line);
+}
+#practice .choice {
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--quiet-line);
+  border-radius: 0;
+  color: var(--quiet-copy);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  font: 400 14px/1.5 var(--quiet-sans);
+  transition: color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+#practice .choice:hover {
+  border-color: var(--quiet-line);
+  color: var(--quiet-ink);
+  background: rgba(247,247,248,.035);
+  transform: none;
+}
+#practice .choice .choice-letter {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--quiet-subtle);
+  background: transparent;
+  font: 500 11px/1.4 var(--quiet-mono);
+  text-align: left;
+  transition: color .16s ease;
+}
+#practice .choice.selected {
+  border-color: var(--quiet-line);
+  color: var(--quiet-ink);
+  background: rgba(247,247,248,.065);
+  box-shadow: inset 2px 0 0 rgba(247,247,248,.72);
+}
+#practice .choice.selected .choice-letter {
+  color: var(--quiet-ink);
+}
+#practice .choice:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid rgba(247,247,248,.62);
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  #practice .choices { margin-bottom: 17px; }
+  #practice .choice { min-height: 46px; padding-inline: 8px; }
+}
