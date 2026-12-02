@@ -155,6 +155,15 @@ with sync_playwright() as p:
     )
     assert "-apple-system" in exam_metrics["font"], f"Study resources should use the Apple system font stack: {exam_metrics['font']}"
     assert exam_metrics["pseudo"] in ("none", "normal"), f"Unwanted revision label is still present: {exam_metrics['pseudo']}"
+    removed_label_states = page.locator("#exam-prep").evaluate(
+        """el => ({
+            subjects: getComputedStyle(el.querySelector(".exam-focus-section > .section-title"), "::after").display,
+            tier: getComputedStyle(el.querySelector(".exam-maths-heading > span")).display,
+            units: getComputedStyle(el.querySelector(".exam-unit-count")).display,
+            question: getComputedStyle(el.querySelector(".exam-question"), "::before").display
+        })"""
+    )
+    assert all(value == "none" for value in removed_label_states.values()), f"Extra Study resources labels are still visible: {removed_label_states}"
     horizontal_edges = [edge for box in exam_metrics["boxes"] for edge in (box["left"], box["right"])]
     assert max(horizontal_edges[::2]) - min(horizontal_edges[::2]) <= 1, f"Study resources left edges do not align: {exam_metrics['boxes']}"
     assert max(horizontal_edges[1::2]) - min(horizontal_edges[1::2]) <= 1, f"Study resources right edges do not align: {exam_metrics['boxes']}"
@@ -171,9 +180,31 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
     expect(page.locator("#info-focus-maths")).to_be_hidden()
     page.screenshot(path=str(OUT / "exam-prep.png"), full_page=True)
-    page.locator('[data-reveal="u01-exam-answer"]').click()
-    expect(page.locator("#u01-exam-answer")).to_have_class("exam-answer show")
-    expect(page.locator('[data-reveal="u01-exam-answer"]')).to_have_attribute("aria-expanded", "true")
+    maths_reveal = page.locator('[data-reveal="u01-exam-answer"]')
+    maths_answer = page.locator("#u01-exam-answer")
+    expect(maths_reveal).to_have_text("Show worked answer")
+    maths_reveal.click()
+    expect(maths_answer).to_have_class("exam-answer show")
+    expect(maths_reveal).to_have_attribute("aria-expanded", "true")
+    expect(maths_reveal).to_have_attribute("aria-controls", "u01-exam-answer")
+    expect(maths_answer).to_have_attribute("aria-hidden", "false")
+    expect(maths_reveal).to_have_text("Hide worked answer")
+    page.wait_for_function("document.querySelector('#u01-exam-answer')?.style.maxHeight === 'none'")
+    answer_height = maths_answer.evaluate("el => ({content:el.scrollHeight, max:getComputedStyle(el).maxHeight})")
+    assert answer_height["max"] == "none" or float(answer_height["max"].replace("px", "")) >= answer_height["content"], f"Worked answer is clipped: {answer_height}"
+    maths_reveal.click()
+    expect(maths_reveal).to_have_attribute("aria-expanded", "false")
+    expect(maths_answer).to_have_attribute("aria-hidden", "true")
+    expect(maths_reveal).to_have_text("Show worked answer")
+
+    model_reveal = page.locator('[data-reveal="science-a"]')
+    model_reveal.click()
+    expect(model_reveal).to_have_text("Hide model answer")
+    expect(model_reveal).to_have_attribute("aria-expanded", "true")
+    model_reveal.click()
+    expect(model_reveal).to_have_text("Show model answer")
+    expect(model_reveal).to_have_attribute("aria-expanded", "false")
+
     page.locator('[data-exam-task="maths"]').check()
     assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
 

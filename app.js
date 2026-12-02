@@ -254,19 +254,53 @@ $("again").addEventListener("click", () => rateCard(false));
 const todayLabel = $("today");
 if (todayLabel)
     todayLabel.textContent = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
-// Year 10 exam-prep interactions; progress remains local like the rest of studeed.
-const examPrepKey = "studeed-exam-prep-v1";
-let examPrepState = read(examPrepKey, {});
-document.querySelectorAll("[data-reveal]").forEach(button => {
-    button.addEventListener("click", () => {
+// Study resources interactions: disclosures stay accessible and answer text is never clipped.
+const examPrepView = document.getElementById("exam-prep");
+if (examPrepView) {
+    Array.from(examPrepView.querySelectorAll("[data-reveal]")).forEach(element => {
+        const button = element;
         const panel = $(button.dataset.reveal);
         if (!panel)
             return;
-        panel.classList.toggle("show");
-        button.textContent = panel.classList.contains("show") ? "Hide worked answer" : "Show worked answer";
+        const showLabel = (button.textContent || "Show answer").trim();
+        const hideLabel = showLabel.replace(/^Show\b/i, "Hide");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const setExpanded = (expanded) => {
+            button.setAttribute("aria-controls", panel.id);
+            button.setAttribute("aria-expanded", String(expanded));
+            panel.setAttribute("aria-hidden", String(!expanded));
+            button.textContent = expanded ? hideLabel : showLabel;
+        };
+        const initiallyExpanded = panel.classList.contains("show");
+        setExpanded(initiallyExpanded);
+        panel.style.maxHeight = initiallyExpanded
+            ? (reducedMotion ? "none" : `${panel.scrollHeight}px`)
+            : "0px";
+        panel.addEventListener("transitionend", event => {
+            if (event.target === panel && event.propertyName === "max-height" && panel.classList.contains("show")) {
+                panel.style.maxHeight = "none";
+            }
+        });
+        button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") !== "true";
+            if (expanded) {
+                panel.classList.add("show");
+                setExpanded(true);
+                panel.style.maxHeight = reducedMotion ? "none" : `${panel.scrollHeight}px`;
+            }
+            else {
+                panel.style.maxHeight = `${panel.scrollHeight}px`;
+                panel.getBoundingClientRect();
+                panel.classList.remove("show");
+                setExpanded(false);
+                panel.style.maxHeight = "0px";
+            }
+        });
     });
-});
-document.querySelectorAll("[data-exam-task]").forEach(box => {
+}
+const examPrepKey = "studeed-exam-prep-v1";
+let examPrepState = read(examPrepKey, {});
+document.querySelectorAll("#exam-prep [data-exam-task]").forEach(box => {
     const key = box.dataset.examTask;
     box.checked = !!examPrepState[key];
     box.addEventListener("change", () => {

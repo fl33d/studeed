@@ -2240,3 +2240,26 @@ select option { color: var(--quiet-ink); background: #151519; }
     transition: none !important;
   }
 }
+
+
+/* Remove interface-only labels that compete with the actual study content. */
+#exam-prep .exam-focus-section > .section-title::after,
+#exam-prep .exam-maths-heading > span,
+#exam-prep .exam-unit-count,
+#exam-prep .exam-unit .exam-question::before {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* Selection feedback for the Focus checklist. */
+#exam-prep .exam-session {
+  transition: background-color .16s ease, border-color .16s ease;
+}
+#exam-prep .exam-session:has(input:checked) {
+  background: rgba(247,247,248,.045);
+  border-bottom-color: var(--quiet-line-strong);
+}
+#exam-prep .exam-session:focus-within {
+  background: rgba(247,247,248,.035);
+}
