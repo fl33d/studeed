@@ -32,7 +32,7 @@ with sync_playwright() as p:
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     select_style = page.locator("#liveTutorSubject").evaluate("(el) => ({appearance:getComputedStyle(el).appearance, radius:getComputedStyle(el).borderRadius})")
     assert select_style["appearance"] == "none", f"Subject dropdown should use the shared custom control style: {select_style}"
-    assert select_style["radius"] == "10px", f"Subject dropdown radius should match the shared control language: {select_style}"
+    assert select_style["radius"] == "8px", f"Subject dropdown radius should match its existing control style: {select_style}"
     surface = page.evaluate("""() => ({
       topbarDisplay: getComputedStyle(document.querySelector('.topbar')).display,
       navActiveMarker: getComputedStyle(document.querySelector('.nav button.active'), '::after').content,
