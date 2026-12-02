@@ -369,10 +369,10 @@ async function checkTutorStatus(): Promise<void> {
   if (!response.ok) throw new Error("not available");
   const data = await response.json() as {ok?:boolean;aiBindingConfigured?:boolean};
   if (!data.ok || data.aiBindingConfigured !== true) throw new Error("not ready");
-  $("liveAiStatus").textContent = "AI coach ready";
+  $("liveAiStatus").textContent = "Ready";
   $("liveAiStatus").className = "live-ai-status ready";
  } catch {
-  $("liveAiStatus").textContent = "AI setup pending";
+  $("liveAiStatus").textContent = "Unavailable";
   $("liveAiStatus").className = "live-ai-status offline";
  }
 }
@@ -436,8 +436,8 @@ async function requestTutor(payload: TutorRequest, replyBoxId: string, replyText
   out.textContent=error instanceof Error?error.message:"The study coach could not connect. Your saved work is safe.";
   box.querySelector("strong")!.textContent="Connection issue";
  } finally {
-  if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask study coach →";}
-  if(askButton && replyBoxId === "liveQuestionTutorReply"){askButton.disabled=false;askButton.textContent="Ask tutor for a hint about this question";}
+  if(button && replyBoxId === "liveTutorReply"){button.disabled=false;button.textContent="Ask coach ↗";}
+  if(askButton && replyBoxId === "liveQuestionTutorReply"){askButton.disabled=false;askButton.textContent="Ask coach for a hint";}
  }
 }
 $("liveTutorAsk").addEventListener("click",()=>{
