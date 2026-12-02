@@ -136,12 +136,6 @@ with sync_playwright() as p:
     # Study resources: answer reveal and checklist persistence.
     page.locator('button[data-view="exam-prep"]').first.click()
     expect(page.locator("#exam-prep")).to_have_class("view active")
-    mobile_exam_metrics = page.locator("#exam-prep").evaluate(
-        """el => ({scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, viewport:window.innerWidth,
-            unitActions:getComputedStyle(el.querySelector(".exam-unit-actions")).flexDirection})"""
-    )
-    assert mobile_exam_metrics["scrollWidth"] <= mobile_exam_metrics["clientWidth"] + 1, f"Study resources overflows on mobile: {mobile_exam_metrics}"
-    assert mobile_exam_metrics["unitActions"] == "row", f"Mobile unit actions are not aligned in a row: {mobile_exam_metrics}"
     expect(page.locator("#exam-prep h1")).to_have_text("Exam prep")
     expect(page.locator("#exam-prep .exam-intro")).to_have_count(0)
     expect(page.locator("#exam-prep .exam-hero-note")).to_have_count(0)
@@ -230,6 +224,12 @@ with sync_playwright() as p:
     expect(page.locator("#home")).to_have_class("view active")
     page.locator("#mobile-section-select").select_option("exam-prep")
     expect(page.locator("#exam-prep")).to_have_class("view active")
+    mobile_exam_metrics = page.locator("#exam-prep").evaluate(
+        """el => ({scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, viewport:window.innerWidth,
+            unitActions:getComputedStyle(el.querySelector(".exam-unit-actions")).flexDirection})"""
+    )
+    assert mobile_exam_metrics["scrollWidth"] <= mobile_exam_metrics["clientWidth"] + 1, f"Study resources overflows on mobile: {mobile_exam_metrics}"
+    assert mobile_exam_metrics["unitActions"] == "row", f"Mobile unit actions are not aligned in a row: {mobile_exam_metrics}"
     page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
     help_bounds = page.locator("#info-focus-maths").evaluate(
         """el => {
