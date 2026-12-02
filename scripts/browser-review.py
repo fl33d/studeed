@@ -32,6 +32,7 @@ with sync_playwright() as p:
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     surface = page.evaluate("""() => ({
       topbarDisplay: getComputedStyle(document.querySelector('.topbar')).display,
+      navActiveMarker: getComputedStyle(document.querySelector('.nav button.active'), '::after').content,
       confidenceSelected: (() => {
         const b=document.createElement('button');
         b.setAttribute('aria-pressed','true');
@@ -54,6 +55,7 @@ with sync_playwright() as p:
       })()
     })""")
     assert surface["topbarDisplay"] == "none", f"The duplicate breadcrumb bar should be removed: {surface}"
+    assert surface["navActiveMarker"] == "none", f"The broken active navigation marker should be removed: {surface}"
     assert surface["confidenceSelected"]["color"] == "rgb(247, 247, 248)", f"Selected confidence label lacks contrast: {surface}"
     assert surface["retryText"]["color"] != "rgb(0, 0, 0)", f"Retry explanation lacks contrast: {surface}"
     alignment = page.evaluate("""() => {
@@ -120,6 +122,9 @@ with sync_playwright() as p:
     expect(page.locator("#flashcards")).to_have_class("view active")
     page.locator("#flip").click()
     expect(page.locator("#cardlabel")).to_contain_text("answer")
+    expect(page.locator(".deck-info")).to_have_count(0)
+    expect(page.locator(".flashcard .cardtop")).to_have_count(0)
+    expect(page.locator(".flashcard .cardmark")).to_have_count(0)
     page.locator("#known").click()
     assert page.evaluate("localStorage.getItem('studeed-flashcards')"), "Flashcard state was not saved"
     page.screenshot(path=str(OUT / "flashcards.png"), full_page=True)
@@ -127,6 +132,15 @@ with sync_playwright() as p:
     # Study resources: answer reveal and checklist persistence.
     page.locator('button[data-view="exam-prep"]').first.click()
     expect(page.locator("#exam-prep")).to_have_class("view active")
+    expect(page.locator("#exam-prep h1")).to_have_text("Exam prep")
+    expect(page.locator("#exam-prep .exam-intro")).to_have_count(0)
+    expect(page.locator("#exam-prep .exam-unit .exam-tag")).to_have_count(0)
+    page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
+    expect(page.locator("#info-focus-maths")).to_be_visible()
+    expect(page.locator('.info-trigger[aria-controls="info-focus-maths"]')).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("Escape")
+    expect(page.locator("#info-focus-maths")).to_be_hidden()
+    page.screenshot(path=str(OUT / "exam-prep.png"), full_page=True)
     page.locator('[data-reveal="u01-exam-answer"]').click()
     expect(page.locator("#u01-exam-answer")).to_have_class("exam-answer show")
     page.locator('[data-exam-task="maths"]').check()
@@ -155,6 +169,15 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
     page.locator("#practice .back").click()
     expect(page.locator("#home")).to_have_class("view active")
+    page.locator("#mobile-section-select").select_option("exam-prep")
+    expect(page.locator("#exam-prep")).to_have_class("view active")
+    page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
+    const helpBounds = page.locator("#info-focus-maths").evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return {left:r.left,right:r.right,viewport:innerWidth};
+    })
+    assert helpBounds["left"] >= 0 and helpBounds["right"] <= helpBounds["viewport"], f"Help bubble overflows the phone viewport: {helpBounds}"
+    page.keyboard.press("Escape")
     page.locator("#mobile-section-select").select_option("live")
     expect(page.locator("#live")).to_have_class("view active")
     expect(page.locator(".mobile-section-select")).to_have_value("live")
