@@ -258,9 +258,8 @@ document.querySelectorAll("[data-reveal]").forEach(button => {
         const panel = $(button.dataset.reveal);
         if (!panel)
             return;
-        const expanded = panel.classList.toggle("show");
-        button.setAttribute("aria-expanded", String(expanded));
-        button.textContent = expanded ? "Hide worked answer" : "Show worked answer";
+        panel.classList.toggle("show");
+        button.textContent = panel.classList.contains("show") ? "Hide worked answer" : "Show worked answer";
     });
 });
 document.querySelectorAll("[data-exam-task]").forEach(box => {
