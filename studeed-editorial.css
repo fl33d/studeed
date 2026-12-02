@@ -2683,3 +2683,193 @@ select option { color: var(--quiet-ink); background: #151519; }
     animation: none !important;
   }
 }
+
+/* Site-wide interaction and motion pass. Keep movement short, useful and reversible. */
+:root {
+  --site-motion-fast: 140ms;
+  --site-motion: 220ms;
+  --site-motion-slow: 360ms;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+button, a, input, textarea, select, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+.nav button .ico,
+.mobile-nav button svg,
+.subject .arrow,
+.quick em,
+.activity-link-top span:last-child,
+.exam-unit-action span {
+  transition: transform var(--site-motion) var(--quiet-ease), color var(--site-motion) ease;
+}
+.nav button:hover .ico,
+.mobile-nav button:hover svg {
+  transform: translateY(-1px);
+}
+.nav button.active .ico,
+.mobile-nav button.active svg {
+  transform: scale(1.045);
+}
+.subject:hover .arrow,
+.quick:hover em,
+.activity-link:hover .activity-link-top span:last-child {
+  transform: translate(2px, -2px);
+}
+.stat,
+.sidecard,
+.practice-controls,
+.flash-side,
+.exam-session,
+.info-trigger,
+#numpad button,
+.choice {
+  transition:
+    color var(--site-motion) ease,
+    background-color var(--site-motion) ease,
+    border-color var(--site-motion) ease,
+    box-shadow var(--site-motion) ease,
+    transform var(--site-motion) var(--quiet-ease);
+}
+.stat strong,
+.mini-stat strong,
+#progressnote,
+#topiccount,
+#cardposition {
+  font-variant-numeric: tabular-nums;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  transition:
+    border-color var(--site-motion) ease,
+    background-color var(--site-motion) ease,
+    box-shadow var(--site-motion) ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: rgba(247,247,248,.42);
+  box-shadow: 0 0 0 3px rgba(247,247,248,.055);
+}
+.info-trigger:hover {
+  transform: translateY(-1px);
+  border-color: var(--quiet-line-strong);
+  color: var(--quiet-ink);
+}
+.choice:not(:disabled):not(.selected):hover {
+  border-color: var(--quiet-line-strong);
+  background: rgba(247,247,248,.045);
+  transform: translateY(-1px);
+}
+#numpad button:active:not(:disabled),
+.nav button:active,
+.mobile-nav button:active,
+.info-trigger:active {
+  transform: scale(.97);
+}
+.stat:hover,
+.sidecard:hover {
+  border-color: var(--quiet-line-strong);
+  box-shadow: 0 9px 26px rgba(0,0,0,.12);
+}
+#progressfill,
+#sessionfill,
+#cardfill,
+#liveProgressFill,
+.track .fill {
+  transition: width .52s var(--quiet-ease);
+}
+#crumb {
+  transition: color var(--site-motion) ease;
+}
+
+/* Native page transitions are used when supported; the existing view fade remains the fallback. */
+@supports (view-transition-name: none) {
+  .study-content {
+    view-transition-name: study-page;
+  }
+  #crumb {
+    view-transition-name: study-crumb;
+  }
+  ::view-transition-old(study-page) {
+    animation: study-page-out 150ms ease both;
+  }
+  ::view-transition-new(study-page) {
+    animation: study-page-in 340ms var(--quiet-spring) both;
+  }
+  ::view-transition-old(study-crumb) {
+    animation: study-label-out 110ms ease both;
+  }
+  ::view-transition-new(study-crumb) {
+    animation: study-label-in 220ms var(--quiet-ease) both;
+  }
+}
+@keyframes study-page-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes study-page-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes study-label-out {
+  to { opacity: 0; transform: translateY(-3px); }
+}
+@keyframes study-label-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.is-transitioning-view .view.active {
+  animation: none !important;
+}
+
+/* Content enters as it reaches the viewport; controls themselves remain fully interactive. */
+.motion-reveal {
+  transition:
+    opacity .42s var(--quiet-ease) var(--reveal-delay, 0ms),
+    transform .48s var(--quiet-spring) var(--reveal-delay, 0ms);
+}
+html.motion-ready .motion-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover,
+  .sidecard:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-reveal,
+  html.motion-ready .motion-reveal:not(.is-visible),
+  .motion-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .is-transitioning-view .view.active,
+  ::view-transition-old(study-page),
+  ::view-transition-new(study-page),
+  ::view-transition-old(study-crumb),
+  ::view-transition-new(study-crumb) {
+    animation: none !important;
+  }
+  .nav button .ico,
+  .mobile-nav button svg,
+  .subject .arrow,
+  .quick em,
+  .activity-link-top span:last-child,
+  .exam-unit-action span {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
