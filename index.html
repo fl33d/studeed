@@ -255,7 +255,7 @@ footer{padding:19px 0 25px}
     <div class="overview-title">
       <div class="eyebrow">MATHEMATICS · HIGHER TIER</div>
       <h1>Maths practice</h1>
-      <p>35 questions across number, algebra, surds and equations.</p>
+      
     </div>
   </header>
 
@@ -282,7 +282,6 @@ footer{padding:19px 0 25px}
         <div class="eyebrow">FOCUSED PRACTICE</div>
         <h2 id="unit-panel-title">Or choose a unit</h2>
       </div>
-      <span>4 units</span>
     </div>
     <div class="unit-path">
       <button class="unit-step" data-start-unit="U01H">
@@ -344,50 +343,135 @@ footer{padding:19px 0 25px}
   <article class="question-card"><div class="question-heading"><div class="q-topic" id="qtopic">index laws</div><span class="q-code" id="qcode">U01H-01</span></div><h2 id="prompt">Simplify: x⁴ × x³</h2><div class="choices" id="choices" aria-label="Multiple choice answers"></div><form id="answerform"><div class="answer-tools"><div><input class="answer" id="answer" autocomplete="off" placeholder="type your answer…" aria-label="Your answer"><div class="actions"><button type="button" class="secondary" id="hintbtn">show a hint</button><button class="primary" type="submit">check answer</button></div></div><div class="numpad" id="numpad" aria-label="Maths keypad"><button type="button" class="padkey" data-key="7">7</button><button type="button" class="padkey" data-key="8">8</button><button type="button" class="padkey" data-key="9">9</button><button type="button" class="padkey function" data-key="x">x</button><button type="button" class="padkey" data-key="4">4</button><button type="button" class="padkey" data-key="5">5</button><button type="button" class="padkey" data-key="6">6</button><button type="button" class="padkey function" data-key="^">xⁿ</button><button type="button" class="padkey" data-key="1">1</button><button type="button" class="padkey" data-key="2">2</button><button type="button" class="padkey" data-key="3">3</button><button type="button" class="padkey function" data-key="/">÷</button><button type="button" class="padkey" data-key="0">0</button><button type="button" class="padkey" data-key=".">.</button><button type="button" class="padkey" data-key="-">−</button><button type="button" class="padkey function" data-key="()"> ( ) </button><button type="button" class="padkey function" data-key="*">×</button><button type="button" class="padkey" data-key="+">+</button><button type="button" class="padkey function" data-key="backspace">⌫</button><button type="button" class="padkey function" data-key="clear">clear</button></div></div></form><div class="hint" id="hint"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="nextrow"><button class="secondary" id="next" style="display:none">next question →</button></div></article><p class="tiny" style="margin-top:13px">Submit an answer to see the explanation.</p></div>
 </section>
 <section class="view" id="flashcards">
-  <div class="flash-head"><div><div class="eyebrow">MATHS FOUNDATIONS</div><h1>Flashcards</h1><p>Maths Foundations flashcards for Higher Tier Units U01H–U04H.</p></div><div class="deck-info"><span>deck</span><b>maths foundations · higher tier</b><span>·</span><span id="deckcount">16 cards</span></div></div>
+  <div class="flash-head"><h1>Flashcards</h1><span id="deckcount" class="visually-hidden">16 cards</span></div>
   <div class="flash-layout"><div class="flash-main">
     <div class="flash-progress"><span id="cardtopic">index laws</span><span id="cardposition">1 / 12</span></div><div class="track"><div class="fill" id="cardfill"></div></div>
-    <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span class="cardtop"><span id="cardlabel">prompt · tap to reveal</span><span class="cardmark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M4 17V6a2 2 0 0 1 2-2M10 8h7M10 12h7"/></svg></span></span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint">think of the rule before flipping</span><span>↻ flip</span></span></button>
+    <button class="flashcard" id="flashcard" aria-label="Flip flashcard to reveal answer"><span id="cardlabel" class="visually-hidden">prompt</span><span class="cardtext" id="cardtext">What happens to indices when you multiply powers with the same base?</span><span class="cardfoot"><span id="cardhint" class="visually-hidden">think of the rule before flipping</span><span>↻ flip</span></span></button>
     <div class="flash-actions"><button class="secondary again" id="again">↺ review again</button><button class="secondary" id="flip">reveal answer</button><button class="secondary known" id="known">✓ got it</button></div>
-  </div><aside class="flash-side"><h3>your recall</h3><div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div><div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div><div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div><p>Mark a card as remembered when you can recall the answer without looking. Review the others again later.</p></aside></div>
+  </div><aside class="flash-side">
+    <div class="flash-side-head">
+      <h3>Recall</h3>
+      <span class="info-wrap">
+        <button type="button" class="info-trigger" aria-label="About recall progress" aria-expanded="false" aria-controls="info-recall">?</button>
+        <span class="info-popover" id="info-recall" role="tooltip">Mark a card as remembered when you can answer it without turning it over. Uncertain cards can be reviewed again.</span>
+      </span>
+    </div>
+    <div class="mini-stat"><span>Still learning</span><strong id="stilllearning">12</strong></div>
+    <div class="mini-stat"><span>Remembered</span><strong id="remembered">0</strong></div>
+    <div class="mini-stat"><span>Reviewed</span><strong id="reviewed">0</strong></div>
+  </aside></div>
 </section>
 
+
 <section class="view" id="exam-prep">
-  <div class="hero">
-    <div><div class="eyebrow">year 10 · assessment preparation</div><h1>exam preparation</h1><p>A focused workspace for your upcoming assessments. Work through a session, attempt the questions, then reveal the worked explanations.</p></div>
-    <div class="hero-date">Higher Tier · U01H–U04H<br><span class="tiny">Number · Algebra · Surds · Equations</span></div>
-  </div>
-  <div class="exam-intro">
-    <div class="eyebrow">your current exam focus</div>
-    <p><strong>Maths · English · Combined Science · Religious Education (Christianity)</strong></p>
-    <p>These resources are a starting point, not a complete course or a confirmed assessment plan. Use the topic list and guidance provided by your teacher when preparing for an assessment.</p>
+  <div class="hero exam-hero">
+    <div><h1>Exam prep</h1></div>
   </div>
 
-  <div class="section-title"><h2>Your study checklist</h2><span>Tick off as you finish</span></div>
-  <div class="exam-sessions">
-    <label class="exam-session"><input type="checkbox" data-exam-task="maths"><span><strong>Maths · 40 min</strong><small>Mixed practice. Focus on clear methods, careful working and correcting mistakes.</small></span></label>
-    <label class="exam-session"><input type="checkbox" data-exam-task="science"><span><strong>Combined Science · 30 min</strong><small>Biology, Chemistry and Physics. Recall first, then practise calculations and explanations.</small></span></label>
-    <label class="exam-session"><input type="checkbox" data-exam-task="english"><span><strong>English · 25 min</strong><small>Language analysis and An Inspector Calls literature preparation.</small></span></label>
-    <label class="exam-session"><input type="checkbox" data-exam-task="re"><span><strong>Christianity RE · 15 min</strong><small>Core Christian beliefs, key teachings and explaining different viewpoints.</small></span></label>
-  </div>
+  <section class="exam-section exam-focus-section">
+    <div class="section-title"><h2>Focus</h2></div>
+    <div class="exam-sessions">
+      <div class="exam-session">
+        <label class="exam-session-check"><input type="checkbox" data-exam-task="maths"><strong>Maths</strong></label>
+        <span class="info-wrap">
+          <button type="button" class="info-trigger" aria-label="More about Maths revision" aria-expanded="false" aria-controls="info-focus-maths">?</button>
+          <span class="info-popover" id="info-focus-maths" role="tooltip">Mixed practice. Show each step, check your method and correct mistakes.</span>
+        </span>
+      </div>
+      <div class="exam-session">
+        <label class="exam-session-check"><input type="checkbox" data-exam-task="science"><strong>Combined Science</strong></label>
+        <span class="info-wrap">
+          <button type="button" class="info-trigger" aria-label="More about Combined Science revision" aria-expanded="false" aria-controls="info-focus-science">?</button>
+          <span class="info-popover" id="info-focus-science" role="tooltip">Biology, Chemistry and Physics. Start with recall, then practise calculations and explanations.</span>
+        </span>
+      </div>
+      <div class="exam-session">
+        <label class="exam-session-check"><input type="checkbox" data-exam-task="english"><strong>English</strong></label>
+        <span class="info-wrap">
+          <button type="button" class="info-trigger" aria-label="More about English revision" aria-expanded="false" aria-controls="info-focus-english">?</button>
+          <span class="info-popover" id="info-focus-english" role="tooltip">Language analysis and literature preparation for An Inspector Calls.</span>
+        </span>
+      </div>
+      <div class="exam-session">
+        <label class="exam-session-check"><input type="checkbox" data-exam-task="re"><strong>Christianity RE</strong></label>
+        <span class="info-wrap">
+          <button type="button" class="info-trigger" aria-label="More about Christianity revision" aria-expanded="false" aria-controls="info-focus-re">?</button>
+          <span class="info-popover" id="info-focus-re" role="tooltip">Core Christian beliefs, key teachings and explaining different viewpoints.</span>
+        </span>
+      </div>
+    </div>
+  </section>
 
   <section class="exam-section">
-    <div class="section-title"><h2>Mathematics · Higher Tier</h2><span>U01H–U04H · 35 questions</span></div>
-    <p>This Higher Tier block follows the first four units of your U01H–U04H topic list. Attempt each task before revealing the worked method, then practise the full unit.</p>
-    <div class="exam-grid exam-unit-grid">
-      <article class="exam-card exam-unit"><div class="exam-tag">U01H · NUMBER</div><h3>Number, indices & standard form</h3><p>Rounding and error intervals; estimating; prime-factor trees and Venn diagrams for HCF/LCM; decimal and fraction calculations; recurring decimals; index laws including negative and fractional powers; standard-form calculations.</p><p class="exam-question">A length is 8.3 cm to the nearest 0.1 cm. State its error interval.</p><button class="secondary exam-reveal" data-reveal="u01-exam-answer">Show worked answer</button><div class="exam-answer" id="u01-exam-answer"><strong>8.25 ≤ x &lt; 8.35</strong><p>The half-step is 0.05. The lower bound rounds to 8.3, but 8.35 rounds to 8.4, so the upper bound is excluded.</p></div><button type="button" class="secondary exam-unit-action" data-start-unit="U01H">Practise U01H →</button></article>
-      <article class="exam-card exam-unit"><div class="exam-tag">U02H · ALGEBRA</div><h3>Expanding, factorising & fractions</h3><p>Triple brackets; factorising quadratics for a = 1 and a &gt; 1; difference of two squares; simplifying, multiplying, dividing, adding and subtracting algebraic fractions; rearranging formulae when the subject appears twice.</p><p class="exam-question">Factorise fully: 6x² + 11x + 3.</p><button class="secondary exam-reveal" data-reveal="u02-exam-answer">Show worked answer</button><div class="exam-answer" id="u02-exam-answer"><strong>(3x + 1)(2x + 3)</strong><p>The first terms multiply to 6x², the constants multiply to 3, and the cross-terms 9x + 2x give 11x.</p></div><button type="button" class="secondary exam-unit-action" data-start-unit="U02H">Practise U02H →</button></article>
-      <article class="exam-card exam-unit"><div class="exam-tag">U03H · SURDS</div><h3>Surd arithmetic & rationalising</h3><p>Simplifying surds; addition, subtraction, multiplication and division; expanding brackets containing surds; rationalising single-surd denominators and expressions using a conjugate.</p><p class="exam-question">Rationalise: 1/(3 + √2).</p><button class="secondary exam-reveal" data-reveal="u03-exam-answer">Show worked answer</button><div class="exam-answer" id="u03-exam-answer"><strong>(3 − √2)/7</strong><p>Multiply top and bottom by 3 − √2. The denominator becomes 9 − 2 = 7.</p></div><button type="button" class="secondary exam-unit-action" data-start-unit="U03H">Practise U03H →</button></article>
-      <article class="exam-card exam-unit"><div class="exam-tag">U04H · EQUATIONS</div><h3>Equations, inequalities & quadratics</h3><p>Unknowns on both sides; forming and solving worded equations; linear inequalities; solving quadratics by factorising and using the quadratic formula, with exact surd answers or answers to 2 d.p.</p><p class="exam-question">Solve 2x² + 3x − 4 = 0 using the quadratic formula, to 2 d.p.</p><button class="secondary exam-reveal" data-reveal="u04-exam-answer">Show worked answer</button><div class="exam-answer" id="u04-exam-answer"><strong>x = 0.85 or x = −2.35</strong><p>x = (−3 ± √41)/4, which gives approximately 0.8508 and −2.3508.</p></div><button type="button" class="secondary exam-unit-action" data-start-unit="U04H">Practise U04H →</button></article>
+    <div class="section-title">
+      <h2>Mathematics · Higher Tier</h2>
     </div>
-    <p class="exam-muted">Use the unit filter in Practice for focused sessions, or choose Mixed Higher Practice to shuffle all 35 questions.</p>
+    <div class="exam-grid exam-unit-grid">
+      <article class="exam-card exam-unit">
+        <div class="exam-card-head">
+          <h3>Number, indices &amp; standard form</h3>
+          <span class="info-wrap">
+            <button type="button" class="info-trigger" aria-label="More about number topics" aria-expanded="false" aria-controls="info-u01">?</button>
+            <span class="info-popover" id="info-u01" role="tooltip">Rounding and bounds, estimation, HCF and LCM, fractions and decimals, recurring decimals, index laws and standard form.</span>
+          </span>
+        </div>
+        <p class="exam-question">A length is 8.3 cm to the nearest 0.1 cm. State its error interval.</p>
+        <button class="secondary exam-reveal" data-reveal="u01-exam-answer">Show worked answer</button>
+        <div class="exam-answer" id="u01-exam-answer"><strong>8.25 ≤ x &lt; 8.35</strong><p>The half-step is 0.05. The lower bound rounds to 8.3, but 8.35 rounds to 8.4, so the upper bound is excluded.</p></div>
+        <button type="button" class="secondary exam-unit-action" data-start-unit="U01H">Practise U01H →</button>
+      </article>
+      <article class="exam-card exam-unit">
+        <div class="exam-card-head">
+          <h3>Expanding, factorising &amp; fractions</h3>
+          <span class="info-wrap">
+            <button type="button" class="info-trigger" aria-label="More about algebra topics" aria-expanded="false" aria-controls="info-u02">?</button>
+            <span class="info-popover" id="info-u02" role="tooltip">Triple brackets, factorising quadratics, difference of squares, algebraic fractions and rearranging formulae.</span>
+          </span>
+        </div>
+        <p class="exam-question">Factorise fully: 6x² + 11x + 3.</p>
+        <button class="secondary exam-reveal" data-reveal="u02-exam-answer">Show worked answer</button>
+        <div class="exam-answer" id="u02-exam-answer"><strong>(3x + 1)(2x + 3)</strong><p>The first terms multiply to 6x², the constants multiply to 3, and the cross-terms 9x + 2x give 11x.</p></div>
+        <button type="button" class="secondary exam-unit-action" data-start-unit="U02H">Practise U02H →</button>
+      </article>
+      <article class="exam-card exam-unit">
+        <div class="exam-card-head">
+          <h3>Surd arithmetic &amp; rationalising</h3>
+          <span class="info-wrap">
+            <button type="button" class="info-trigger" aria-label="More about surd topics" aria-expanded="false" aria-controls="info-u03">?</button>
+            <span class="info-popover" id="info-u03" role="tooltip">Simplifying surds, the four operations, expanding brackets and rationalising with surds or conjugates.</span>
+          </span>
+        </div>
+        <p class="exam-question">Rationalise: 1/(3 + √2).</p>
+        <button class="secondary exam-reveal" data-reveal="u03-exam-answer">Show worked answer</button>
+        <div class="exam-answer" id="u03-exam-answer"><strong>(3 − √2)/7</strong><p>Multiply top and bottom by 3 − √2. The denominator becomes 9 − 2 = 7.</p></div>
+        <button type="button" class="secondary exam-unit-action" data-start-unit="U03H">Practise U03H →</button>
+      </article>
+      <article class="exam-card exam-unit">
+        <div class="exam-card-head">
+          <h3>Equations, inequalities &amp; quadratics</h3>
+          <span class="info-wrap">
+            <button type="button" class="info-trigger" aria-label="More about equations topics" aria-expanded="false" aria-controls="info-u04">?</button>
+            <span class="info-popover" id="info-u04" role="tooltip">Unknowns on both sides, forming equations, inequalities, factorising quadratics and the quadratic formula.</span>
+          </span>
+        </div>
+        <p class="exam-question">Solve 2x² + 3x − 4 = 0 using the quadratic formula, to 2 d.p.</p>
+        <button class="secondary exam-reveal" data-reveal="u04-exam-answer">Show worked answer</button>
+        <div class="exam-answer" id="u04-exam-answer"><strong>x = 0.85 or x = −2.35</strong><p>x = (−3 ± √41)/4, which gives approximately 0.8508 and −2.3508.</p></div>
+        <button type="button" class="secondary exam-unit-action" data-start-unit="U04H">Practise U04H →</button>
+      </article>
+    </div>
   </section>
 
   <hr class="exam-divider">
 
   <section class="exam-section">
-    <div class="section-title"><h2>Combined Science</h2><span>Biology · Chemistry · Physics</span></div>
-    <p>Use precise scientific vocabulary. In calculations, write the equation, substitute values, calculate and include the unit.</p>
+    <div class="section-title">
+      <h2>Combined Science</h2>
+      <span class="info-wrap">
+        <button type="button" class="info-trigger" aria-label="More about Combined Science" aria-expanded="false" aria-controls="info-science">?</button>
+        <span class="info-popover" id="info-science" role="tooltip">Biology: cells, transport, enzymes and respiration. Chemistry: atomic structure, bonding and equations. Physics: energy, forces, motion, waves and electricity.</span>
+      </span>
+    </div>
     <div class="exam-grid">
       <article class="exam-card"><div class="exam-tag">Biology</div><h3>Enzymes</h3><p class="exam-question">Explain why an enzyme may stop working at very high temperatures.</p><button class="secondary exam-reveal" data-reveal="science-a">Show model answer</button><div class="exam-answer" id="science-a"><strong>Denaturation changes the active site.</strong><p>High temperatures can denature the enzyme. Its active site changes shape, so the substrate no longer fits and fewer enzyme-substrate complexes form.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Biology</div><h3>Osmosis</h3><p class="exam-question">What is osmosis?</p><button class="secondary exam-reveal" data-reveal="science-b">Show model answer</button><div class="exam-answer" id="science-b"><strong>Net movement of water through a partially permeable membrane.</strong><p>Water moves from a more dilute solution to a more concentrated solution, down its water concentration gradient.</p></div></article>
@@ -396,45 +480,41 @@ footer{padding:19px 0 25px}
       <article class="exam-card"><div class="exam-tag">Physics</div><h3>Speed</h3><p class="exam-question">A cyclist travels 150 m in 12 seconds. Calculate average speed.</p><button class="secondary exam-reveal" data-reveal="science-e">Show worked answer</button><div class="exam-answer" id="science-e"><strong>12.5 m/s</strong><p>Speed = distance ÷ time = 150 ÷ 12 = 12.5 m/s.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Physics</div><h3>Electricity</h3><p class="exam-question">A 6 V battery is connected to a 3 Ω resistor. Calculate current.</p><button class="secondary exam-reveal" data-reveal="science-f">Show worked answer</button><div class="exam-answer" id="science-f"><strong>2 A</strong><p>V = IR, so I = V ÷ R = 6 ÷ 3 = 2 A.</p></div></article>
     </div>
-    <ul class="exam-inline-list">
-      <li><strong>Biology recall:</strong> cell structures, diffusion, active transport, photosynthesis and respiration.</li>
-      <li><strong>Chemistry recall:</strong> atomic structure, periodic table, bonding, acids and conservation of mass.</li>
-      <li><strong>Physics recall:</strong> energy, forces, motion, waves, density, weight and required practicals.</li>
-    </ul>
-    <p class="exam-muted">These are broad GCSE starter topics. Check your teacher's topic list for the material you need.</p>
   </section>
 
   <hr class="exam-divider">
 
   <section class="exam-section">
-    <div class="section-title"><h2>English</h2><span>Language · Literature</span></div>
+    <div class="section-title">
+      <h2>English</h2>
+      <span class="info-wrap">
+        <button type="button" class="info-trigger" aria-label="More about English" aria-expanded="false" aria-controls="info-english">?</button>
+        <span class="info-popover" id="info-english" role="tooltip">Language: inference, analysis, structure and evaluation. Literature: characters, responsibility and themes in An Inspector Calls.</span>
+      </span>
+    </div>
     <div class="exam-grid">
       <article class="exam-card"><div class="exam-tag">Language</div><h3>PEZCE and analysis</h3><p class="exam-question">How does a writer create tension in this sentence: “The door creaked open, but nobody stood on the other side”?</p><button class="secondary exam-reveal" data-reveal="english-a">Show model response</button><div class="exam-answer" id="english-a"><strong>Focus on the contrast and the verb “creaked”.</strong><p>The verb “creaked” suggests a slow, unsettling movement, making the opening of the door seem threatening. The contrast between the door opening and the absence of anyone creates uncertainty. Use the exact PEZCE structure your teacher taught you; do not force a generic paragraph formula if your class uses a specific one.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Literature</div><h3>An Inspector Calls</h3><p class="exam-question">How does Priestley present responsibility in the play?</p><button class="secondary exam-reveal" data-reveal="english-b">Show essay plan</button><div class="exam-answer" id="english-b"><strong>Possible argument:</strong><p>Priestley contrasts characters who accept responsibility with those who reject it. Build paragraphs around Mr Birling's self-interest, Sheila's willingness to reflect, and the Inspector's message about collective responsibility. Discuss how the audience is encouraged to judge the Birlings' attitudes. Use accurate quotations from your own copy of the play.</p></div></article>
     </div>
-    <ul class="exam-inline-list">
-      <li><strong>Language:</strong> practise inference, language analysis, structure, evaluation and descriptive or narrative writing.</li>
-      <li><strong>Literature:</strong> revise characters, responsibility, class, gender, generational conflict and the Inspector's role in <em>An Inspector Calls</em>.</li>
-    </ul>
   </section>
 
   <hr class="exam-divider">
 
   <section class="exam-section">
-    <div class="section-title"><h2>Religious Education</h2><span>Christianity</span></div>
-    <p>Revise the central Christian beliefs below. Different schools and exam boards select different details, so use your class notes for the exact assessed scope.</p>
+    <div class="section-title">
+      <h2>Religious Education</h2>
+      <span class="info-wrap">
+        <button type="button" class="info-trigger" aria-label="More about Religious Education" aria-expanded="false" aria-controls="info-re">?</button>
+        <span class="info-popover" id="info-re" role="tooltip">Christianity: Trinity, Incarnation, Resurrection, salvation, creation, stewardship, forgiveness and life after death. Compare viewpoints and explain why beliefs matter.</span>
+      </span>
+    </div>
     <div class="exam-grid">
       <article class="exam-card"><div class="exam-tag">Beliefs</div><h3>The Trinity</h3><p class="exam-question">What do Christians mean by the Trinity?</p><button class="secondary exam-reveal" data-reveal="re-a">Show model answer</button><div class="exam-answer" id="re-a"><strong>One God in three persons.</strong><p>Father, Son and Holy Spirit. Christians understand these as distinct persons who are one God, not three separate gods.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Beliefs</div><h3>Incarnation</h3><p class="exam-question">What is the Incarnation?</p><button class="secondary exam-reveal" data-reveal="re-b">Show model answer</button><div class="exam-answer" id="re-b"><strong>God becoming human in Jesus Christ.</strong><p>Christians believe Jesus is both fully human and fully divine.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Jesus</div><h3>Resurrection</h3><p class="exam-question">Why is the Resurrection important to Christians?</p><button class="secondary exam-reveal" data-reveal="re-c">Show model answer</button><div class="exam-answer" id="re-c"><strong>It supports belief in Jesus' victory over death.</strong><p>It is central to Christian faith and gives many Christians hope in life after death.</p></div></article>
       <article class="exam-card"><div class="exam-tag">Salvation</div><h3>Salvation</h3><p class="exam-question">What is meant by salvation?</p><button class="secondary exam-reveal" data-reveal="re-d">Show model answer</button><div class="exam-answer" id="re-d"><strong>Deliverance from sin and its consequences.</strong><p>Christians connect salvation with Jesus' life, death and resurrection. Traditions differ in how they explain grace, faith and good works.</p></div></article>
     </div>
-    <ul class="exam-inline-list">
-      <li><strong>Also recall:</strong> creation, stewardship, crucifixion, forgiveness, worship, prayer and Christian views about life after death.</li>
-      <li><strong>Exam technique:</strong> explain the belief, give a relevant teaching or example from your class notes, then show why it matters to Christians. For evaluation questions, explain more than one viewpoint and reach a reasoned conclusion.</li>
-    </ul>
   </section>
-  <p class="exam-muted">Your checklist and open/closed answers are stored in this browser only. They do not sync between devices.</p>
 </section>
 
 <section class="view" id="live">
@@ -551,6 +631,41 @@ footer{padding:19px 0 25px}
     observer.observe(view, { attributes: true, attributeFilter: ["class"] });
   });
   sync();
+})();
+</script>
+
+<script>
+(() => {
+  const closeAll = (except) => {
+    document.querySelectorAll(".info-wrap.open").forEach((wrap) => {
+      if (wrap === except) return;
+      wrap.classList.remove("open");
+      wrap.querySelector(".info-trigger")?.setAttribute("aria-expanded", "false");
+    });
+  };
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const trigger = target instanceof Element ? target.closest(".info-trigger") : null;
+    if (trigger) {
+      const wrap = trigger.closest(".info-wrap");
+      if (!wrap) return;
+      const opening = !wrap.classList.contains("open");
+      closeAll(wrap);
+      wrap.classList.toggle("open", opening);
+      trigger.setAttribute("aria-expanded", String(opening));
+      return;
+    }
+    if (!(target instanceof Element) || !target.closest(".info-wrap")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const opened = document.querySelector(".info-wrap.open");
+    if (!opened) return;
+    opened.classList.remove("open");
+    const trigger = opened.querySelector(".info-trigger");
+    trigger?.setAttribute("aria-expanded", "false");
+    trigger?.focus();
+  });
 })();
 </script>
 </body>

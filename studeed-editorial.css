@@ -647,3 +647,192 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Minimal revision surfaces and contextual information messages. */
+.nav button::before,
+.nav button::after { content: none !important; display: none !important; }
+
+#home .overview-title > p { display: none !important; }
+.unit-panel .section-title > span { display: none !important; }
+.practice-page-title > span { display: none !important; }
+
+.flash-head {
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+.flash-head h1 { margin: 0; }
+.deck-info { display: none !important; }
+.flashcard .cardtop { display: none !important; }
+.flashcard { justify-content: center; min-height: 310px; }
+.flashcard .cardtext { margin: 20px 0 42px; }
+.flashcard .cardfoot { justify-content: flex-end; }
+#cardhint { display: none !important; }
+.flash-side-head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flash-side-head h3 { margin: 0; }
+.flash-side > p { display: none !important; }
+
+#exam-prep > .hero {
+  align-items: center;
+  margin: 0 0 32px;
+}
+#exam-prep > .hero h1 {
+  margin: 0;
+  color: var(--quiet-ink);
+  font: 600 clamp(36px,4.4vw,48px)/1.08 var(--quiet-sans);
+  letter-spacing: -.06em;
+}
+#exam-prep > .hero .eyebrow,
+#exam-prep > .hero p,
+#exam-prep > .hero .hero-date,
+#exam-prep > .exam-intro { display: none !important; }
+
+#exam-prep .exam-section { margin: 30px 0; }
+#exam-prep .exam-section > .section-title {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 15px;
+}
+#exam-prep .exam-section > .section-title h2 {
+  margin: 0;
+  font: 550 22px/1.3 var(--quiet-sans);
+  letter-spacing: -.045em;
+}
+#exam-prep .exam-focus-section { margin-top: 0; }
+#exam-prep .exam-sessions {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+  margin: 0;
+}
+#exam-prep .exam-session {
+  min-width: 0;
+  min-height: 65px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+}
+#exam-prep .exam-session-check {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+#exam-prep .exam-session-check strong {
+  display: block;
+  font: 550 12px/1.35 var(--quiet-sans);
+}
+#exam-prep .exam-session-check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+#exam-prep .exam-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+#exam-prep .exam-card-head h3 { margin: 0; }
+#exam-prep .exam-unit .exam-question {
+  margin: 8px 0 13px;
+  color: var(--quiet-copy);
+  font-size: 13px;
+}
+#exam-prep .exam-unit .exam-reveal,
+#exam-prep .exam-unit .exam-unit-action {
+  width: 100%;
+}
+#exam-prep .exam-unit .exam-unit-action { margin-top: 8px; }
+#exam-prep .exam-inline-list,
+#exam-prep .exam-muted { display: none !important; }
+#exam-prep .exam-divider { margin: 27px 0; }
+
+.info-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+.info-trigger {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--quiet-line-strong);
+  border-radius: 50%;
+  color: var(--quiet-muted);
+  background: transparent;
+  font: 550 12px/1 var(--quiet-sans);
+  transition: color .16s ease, border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.info-trigger:hover,
+.info-wrap.open .info-trigger {
+  color: var(--quiet-ink);
+  border-color: rgba(247,247,248,.45);
+  background: rgba(247,247,248,.08);
+  transform: translateY(-1px);
+}
+.info-popover {
+  position: absolute;
+  z-index: 150;
+  top: calc(100% + 9px);
+  right: 0;
+  display: block;
+  width: min(290px,calc(100vw - 40px));
+  padding: 13px 15px;
+  border: 1px solid rgba(247,247,248,.17);
+  border-radius: 10px;
+  color: var(--quiet-copy);
+  background: #19191f;
+  box-shadow: 0 16px 44px rgba(0,0,0,.34);
+  font: 400 12px/1.6 var(--quiet-sans);
+  letter-spacing: -.005em;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.info-wrap:hover .info-popover,
+.info-wrap:focus-within .info-popover,
+.info-wrap.open .info-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  #exam-prep .exam-sessions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #exam-prep .exam-session { min-height: 58px; padding: 10px; }
+  .flashcard { min-height: 275px; }
+}
+@media (max-width: 440px) {
+  #exam-prep .exam-sessions { grid-template-columns: minmax(0,1fr); }
+  #exam-prep .exam-session { min-height: 54px; }
+  #exam-prep .exam-section > .section-title h2 { font-size: 20px; }
+  .flashcard { min-height: 250px; }
+}
+
+
+/* Keep section-level help bubbles anchored to the content edge at every width. */
+#exam-prep .exam-section > .section-title { position: relative; }
+#exam-prep .exam-section > .section-title > .info-wrap { position: static; }
+#exam-prep .exam-section > .section-title > .info-wrap .info-popover {
+  right: auto;
+  left: 0;
+}
