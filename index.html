@@ -527,33 +527,35 @@ footer{padding:19px 0 25px}
             <div><h1>Tutoring</h1></div>
           </div>
 
-          <div class="live-topic-heading"><h2>Topics</h2></div>
-          <div class="live-topic-list" aria-label="Guided practice topics">
-            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">01</span><strong>Arithmetic &amp; place value</strong></div>
-            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">02</span><strong>Indices &amp; roots</strong></div>
-            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">03</span><strong>Factors &amp; primes</strong></div>
-            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">04</span><strong>Algebra</strong></div>
-            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">05</span><strong>Tables, charts &amp; graphs</strong></div>
-          </div>
+          <details class="live-topics-disclosure">
+            <summary>Explore topics <span>5 areas</span></summary>
+            <div class="live-topic-list" aria-label="Guided practice topics">
+              <div class="live-topic"><span class="live-topic-index" aria-hidden="true">01</span><strong>Arithmetic &amp; place value</strong></div>
+              <div class="live-topic"><span class="live-topic-index" aria-hidden="true">02</span><strong>Indices &amp; roots</strong></div>
+              <div class="live-topic"><span class="live-topic-index" aria-hidden="true">03</span><strong>Factors &amp; primes</strong></div>
+              <div class="live-topic"><span class="live-topic-index" aria-hidden="true">04</span><strong>Algebra</strong></div>
+              <div class="live-topic"><span class="live-topic-index" aria-hidden="true">05</span><strong>Tables, charts &amp; graphs</strong></div>
+            </div>
+          </details>
 
           <div class="live-start-row">
             <div class="live-actions">
               <button class="primary" id="liveStart">Start session <span aria-hidden="true">↗</span></button>
               <button class="secondary" id="liveResume" hidden>Resume session</button>
             </div>
-            <span class="live-local-note">Progress saves in this browser</span>
+            
           </div>
         </div>
       </div>
 
       <section class="live-card live-coach-card" id="liveTutorPanel">
         <div class="live-coach-heading">
-          <h2>Study coach</h2>
+          <h2>AI coach</h2>
           <div class="live-coach-meta">
             <span class="live-ai-status" id="liveAiStatus" role="status" aria-live="polite">Checking…</span>
             <span class="info-wrap live-coach-info">
               <button type="button" class="info-trigger" aria-label="How the study coach uses your information" aria-expanded="false" aria-controls="info-coach-privacy">?</button>
-              <span class="info-popover" id="info-coach-privacy" role="tooltip">Nothing is sent until you press Ask coach. A request includes the selected subject, any topic you add, your question and any working you include. Requests are not saved by studeed's server. Your guided-practice progress is saved in this browser. Use the coach for revision, not for work where your teacher has prohibited AI.</span>
+              <span class="info-popover" id="info-coach-privacy" role="tooltip">Only the question and working you choose to submit are sent when you press Ask coach. Requests are not stored by studeed; session progress stays in this browser. Use the coach for revision and follow your teacher’s AI rules.</span>
             </span>
           </div>
         </div>
@@ -600,7 +602,7 @@ footer{padding:19px 0 25px}
       </section>
     </div>
     <div id="liveActive" hidden>
-      <div class="live-hero"><div><div class="eyebrow">tutoring session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
+      <div class="live-hero"><div><h1>Guided practice</h1></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
       <div class="live-topline"><span id="livePosition">Question 1 of 10</span><span id="liveTopicLabel">Arithmetic & place value</span></div>
       <div class="live-progress"><span id="liveProgressFill"></span></div>
       <div class="live-metrics" aria-label="Session progress">

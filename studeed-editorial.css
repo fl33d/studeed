@@ -1267,3 +1267,193 @@ footer {
   padding: 11px 13px;
   font-size: 11px;
 }
+
+
+/* System-wide control language: the unit selector becomes the shared menu pattern. */
+:root {
+  --quiet-control-bg: #111115;
+  --quiet-control-hover: #19191f;
+  --quiet-control-line: rgba(247,247,248,.2);
+  --quiet-control-radius: 10px;
+}
+select,
+.unit-filter select,
+.live-select,
+.mobile-section-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 43px;
+  padding: 0 38px 0 13px;
+  border: 1px solid var(--quiet-control-line);
+  border-radius: var(--quiet-control-radius);
+  color: var(--quiet-ink);
+  background-color: var(--quiet-control-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a6a6af' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  font: 500 12px/1.2 var(--quiet-sans);
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s var(--quiet-ease);
+}
+select:hover,
+.unit-filter select:hover,
+.live-select:hover,
+.mobile-section-select:hover {
+  border-color: rgba(247,247,248,.38);
+  background-color: var(--quiet-control-hover);
+}
+select:focus-visible,
+.unit-filter select:focus-visible,
+.live-select:focus-visible,
+.mobile-section-select:focus-visible {
+  outline: none;
+  border-color: rgba(247,247,248,.58);
+  box-shadow: 0 0 0 3px rgba(247,247,248,.07);
+}
+select option { color: var(--quiet-ink); background: #151519; }
+.unit-filter select { width: 100%; min-height: 46px; padding-inline: 14px 40px; }
+#liveTutorPanel .live-select { padding: 0 38px 0 13px; background-color: rgba(7,7,9,.72); }
+.mobile-section-select { min-height: 39px; border-radius: 999px; padding-left: 14px; }
+
+/* A quieter, more deliberate dock: one clear active surface, no status dot. */
+.rail {
+  height: 72px;
+  min-height: 72px;
+  padding-inline: max(24px, calc((100vw - 1160px) / 2));
+  background: rgba(9,9,11,.84);
+  border-bottom-color: rgba(247,247,248,.11);
+  box-shadow: 0 10px 34px rgba(0,0,0,.09);
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -.075em;
+  transition: opacity .18s ease, transform .22s var(--quiet-ease);
+}
+.brand:hover { opacity: .82; transform: translateY(-1px); }
+.rail-navigation .nav {
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgba(247,247,248,.11);
+  border-radius: 999px;
+  background: rgba(247,247,248,.025);
+}
+.nav button {
+  min-height: 35px;
+  padding-inline: 15px;
+  border-radius: 999px;
+  color: rgba(247,247,248,.64);
+  transition: color .18s ease, background .2s ease, transform .2s var(--quiet-ease);
+}
+.nav button:hover {
+  color: var(--quiet-ink);
+  background: rgba(247,247,248,.07);
+  transform: translateY(-1px);
+}
+.nav button.active {
+  color: var(--quiet-bg);
+  background: var(--quiet-ink);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+.nav button.active:hover { color: var(--quiet-bg); background: #e4e4e8; }
+.nav button::before, .nav button::after { content: none !important; display: none !important; }
+
+/* Make the tutoring landing feel like a workspace, not a page of instructions. */
+.live-topics-disclosure {
+  margin: 0;
+  border-top: 1px solid var(--quiet-line);
+  border-bottom: 1px solid var(--quiet-line);
+}
+.live-topics-disclosure > summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+  color: var(--quiet-copy);
+  cursor: pointer;
+  list-style: none;
+  font: 500 13px/1.3 var(--quiet-sans);
+  transition: color .18s ease, padding .2s var(--quiet-ease);
+}
+.live-topics-disclosure > summary::-webkit-details-marker { display: none; }
+.live-topics-disclosure > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--quiet-subtle);
+  font: 400 17px/1 var(--quiet-sans);
+  transition: transform .2s var(--quiet-ease), color .18s ease;
+}
+.live-topics-disclosure[open] > summary::after { content: "−"; color: var(--quiet-ink); }
+.live-topics-disclosure > summary:hover { color: var(--quiet-ink); padding-inline: 8px; }
+.live-topics-disclosure > summary > span {
+  margin-left: auto;
+  color: var(--quiet-subtle);
+  font: 400 10px/1 var(--quiet-sans);
+}
+.live-topics-disclosure[open] > summary > span { margin-left: 0; }
+.live-topics-disclosure .live-topic-list { border-top: 1px solid var(--quiet-line); }
+.live-topics-disclosure .live-topic { min-height: 45px; padding-inline: 8px; }
+.live-topics-disclosure .live-topic:last-child { border-bottom: 0; }
+#live .live-start-row { margin-top: 17px; }
+#live .live-start-row .live-actions { display: flex; }
+#live .live-local-note { display: none !important; }
+#liveTutorPanel .live-coach-heading { margin-bottom: 16px; }
+#liveTutorPanel .live-coach-heading h2 { font-size: 19px; }
+#liveTutorPanel .live-coach-info .info-trigger { opacity: .48; }
+#liveTutorPanel .live-coach-info .info-trigger:hover,
+#liveTutorPanel .live-coach-info .info-trigger:focus-visible { opacity: .95; }
+#liveActive .live-hero { align-items: center; }
+#liveActive .live-hero h1 {
+  margin: 0;
+  color: var(--quiet-ink);
+  font: 600 clamp(34px,4.2vw,44px)/1.08 var(--quiet-sans);
+  letter-spacing: -.065em;
+}
+#liveActive .live-hero p,
+#liveActive .live-hero .eyebrow,
+#liveActive #liveSaveInline { display: none !important; }
+#liveActive .live-save {
+  padding: 5px 9px;
+  border: 1px solid var(--quiet-line);
+  border-radius: 999px;
+  color: var(--quiet-subtle);
+  background: rgba(247,247,248,.025);
+  font: 450 10px/1.2 var(--quiet-sans);
+}
+#liveActive .live-topline { margin-top: 17px; }
+#liveActive .live-card { border-radius: 13px; }
+#liveActive .live-field textarea,
+#liveTutorPanel .live-field textarea,
+#liveTutorPanel .live-field input {
+  border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+#liveActive .live-field textarea:hover,
+#liveTutorPanel .live-field textarea:hover,
+#liveTutorPanel .live-field input:hover { border-color: rgba(247,247,248,.3); }
+#live .live-ai-status { border-radius: 999px; padding: 5px 9px; }
+#live .live-coach-actions .primary { min-width: 126px; }
+.live-optional-field summary { min-height: 42px; }
+.live-optional-field[open] summary { color: var(--quiet-ink); }
+.live-optional-field .live-field { animation: quiet-view-arrive .2s var(--quiet-ease) both; }
+
+/* Small screens keep the same dock and menu language without crowding. */
+@media (max-width: 760px) {
+  .rail { height: 64px; min-height: 64px; padding-inline: 18px; }
+  .rail-navigation .mobile-section-select { min-height: 39px; }
+  #live .live-landing-grid { gap: 22px; }
+  .live-topics-disclosure > summary { min-height: 45px; }
+}
+@media (max-width: 440px) {
+  .rail { padding-inline: 14px; }
+  .brand { font-size: 18px; }
+  .mobile-section-select { min-width: 142px; width: 46vw; max-width: 170px; }
+  #live .live-start-row .live-actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  #liveStart, #liveResume { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail, .brand, .nav button, select, .live-topics-disclosure > summary {
+    transition: none !important;
+  }
+}
