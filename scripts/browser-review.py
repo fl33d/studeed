@@ -80,7 +80,7 @@ with sync_playwright() as p:
     expect(page.locator(".unit-step")).to_have_count(4)
     expect(page.locator(".activity-link")).to_have_count(3)
     expect(page.locator(".overview-total")).to_have_count(0)
-    page.locator('button[data-goto="flashcards"]').click()
+    page.locator('.nav button[data-view="flashcards"]').click()
     expect(page.locator("#flashcards")).to_have_class("view active")
     page.locator('button[data-view="home"]').first.click()
     expect(page.locator("#home")).to_have_class("view active")
