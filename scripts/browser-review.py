@@ -73,7 +73,15 @@ with sync_playwright() as p:
           body: document.body.scrollWidth,
           doc: document.documentElement.scrollWidth
         })""")
-        assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
+        offenders = page.evaluate("""() => Array.from(document.querySelectorAll("body *")).map(el => {
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return {tag: el.tagName, id: el.id, className: String(el.className || "").slice(0,100),
+            left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+            minWidth: style.minWidth, widthStyle: style.width, display: style.display};
+        }).filter(x => x.right > innerWidth + 1 || x.left < -1)
+          .sort((a,b) => b.right - a.right).slice(0, 18)""")
+        assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}; offenders={offenders}"
 
     # Overview is a concise route into mixed practice, four focused units and secondary study modes.
     expect(page.locator(".mixed-card")).to_be_visible()
