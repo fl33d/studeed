@@ -162,9 +162,10 @@ $("known").addEventListener("click",()=>rateCard(true));$("again").addEventListe
 const todayLabel=$("today");if(todayLabel)todayLabel.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 
 // Study resources interactions: disclosures stay accessible and answer text is never clipped.
-const examPrepView = $("#exam-prep");
+const examPrepView = document.getElementById("exam-prep");
 if(examPrepView){
-  examPrepView.querySelectorAll<HTMLButtonElement>("[data-reveal]").forEach(button=>{
+  Array.from(examPrepView.querySelectorAll("[data-reveal]")).forEach(element=>{
+    const button = element as HTMLButtonElement;
     const panel=$(button.dataset.reveal);
     if(!panel)return;
     const showLabel=(button.textContent||"Show answer").trim();
