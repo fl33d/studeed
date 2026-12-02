@@ -93,14 +93,14 @@ function start(unit: UnitId | "mixed" = "mixed"): void {
  activeUnit=unit;
  queue=bank.map((q,i)=>({q,i})).filter(({q})=>unit==="mixed"||q.unit===unit).map(({i})=>i).sort(()=>Math.random()-.5);
  index=0;if($("unitfilter"))$("unitfilter").value=unit;
- $("sessionlabel").textContent=unit==="mixed"?"higher tier · mixed practice":unit+" · focused practice";
+ if ($("sessionlabel")) $("sessionlabel").textContent=unit==="mixed"?"higher tier · mixed practice":unit+" · focused practice";
  showView("practice");showQuestion();
 }
 $("startfiltered").addEventListener("click",()=>start($("unitfilter").value as UnitId | "mixed"));
 document.querySelectorAll<HTMLElement>("[data-start-unit]").forEach(button=>button.addEventListener("click",()=>{const unit=button.dataset.startUnit;if(unit==="U01H"||unit==="U02H"||unit==="U03H"||unit==="U04H")start(unit)}));
 function showQuestion(): void {
  locked=false;attemptsForQuestion=0;selectedChoice=null;const item=bank[queue[index]];
- $("qtopic").textContent=item.unit+" · "+item.topic;$("qcode").textContent=item.id;setMathText($("prompt"),item.q);
+ if ($("qtopic")) $("qtopic").textContent=item.unit+" · "+item.topic;if ($("qcode")) $("qcode").textContent=item.id;setMathText($("prompt"),item.q);
  $("qnumber").textContent="question "+(index+1)+" of "+queue.length;
  $("sessionfill").style.width=(index/queue.length*100)+"%";
  $("answer").value="";$("answer").disabled=false;$("hint").classList.remove("show");setMathText($("hint"),item.hint);
@@ -141,7 +141,7 @@ $("answerform").addEventListener("submit",e=>{
 $("hintbtn").addEventListener("click",()=>$("hint").classList.toggle("show"));
 $("next").addEventListener("click",()=>{if(index<queue.length-1){index++;showQuestion()}else{showView("home");$("progressnote").textContent="Session complete.";renderStats()}});
 function renderCard(): void {
- const c=cards[cardIndex];$("cardtopic").textContent=c.unit+" · "+c.topic;
+ const c=cards[cardIndex];if ($("cardtopic")) $("cardtopic").textContent=c.unit+" · "+c.topic;
  $("cardposition").textContent=(cardIndex+1)+" / "+cards.length;$("cardfill").style.width=((cardIndex+1)/cards.length*100)+"%";
  $("cardlabel").textContent=revealed?"answer · take a moment to understand":"prompt · tap to reveal";
  setMathText($("cardtext"),revealed?c.back:c.front);
@@ -249,8 +249,8 @@ function renderLiveQuestion(): void {
  const record = liveRecord(question);
  $("liveEmpty").hidden = true; $("liveActive").hidden = false; $("liveSummary").hidden = true;
  $("livePosition").textContent = "Question " + (liveState.index + 1) + " of " + liveState.order.length;
- $("liveTopicLabel").textContent = question.topic;
- $("liveTag").textContent = question.tag;
+ if ($("liveTopicLabel")) $("liveTopicLabel").textContent = question.topic;
+ if ($("liveTag")) $("liveTag").textContent = question.tag;
  $("livePrompt").textContent = question.prompt;
  $("liveAnswer").value = record.answer;
  $("liveWorking").value = record.working;
