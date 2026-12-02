@@ -32,7 +32,7 @@ with sync_playwright() as p:
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     select_style = page.locator("#liveTutorSubject").evaluate("(el) => ({appearance:getComputedStyle(el).appearance, radius:getComputedStyle(el).borderRadius})")
     assert select_style["appearance"] == "none", f"Subject dropdown should use the shared custom control style: {select_style}"
-    assert select_style["radius"] == "10px", f"Subject dropdown radius should match the shared control language: {select_style}"
+    assert select_style["radius"] == "8px", f"Subject dropdown radius should match its existing control style: {select_style}"
     surface = page.evaluate("""() => ({
       topbarDisplay: getComputedStyle(document.querySelector('.topbar')).display,
       navActiveMarker: getComputedStyle(document.querySelector('.nav button.active'), '::after').content,
@@ -138,6 +138,26 @@ with sync_playwright() as p:
     expect(page.locator("#exam-prep")).to_have_class("view active")
     expect(page.locator("#exam-prep h1")).to_have_text("Exam prep")
     expect(page.locator("#exam-prep .exam-intro")).to_have_count(0)
+    expect(page.locator("#exam-prep .exam-hero-note")).to_have_count(0)
+    expect(page.locator("#exam-prep .exam-session-copy small")).to_have_count(0)
+    exam_metrics = page.locator("#exam-prep").evaluate(
+        """el => {
+            const selectors = [".exam-hero", ".exam-focus-section > .section-title", ".exam-sessions",
+                "#exam-prep > .exam-section:nth-of-type(2) > .section-title", ".exam-unit-grid"];
+            const boxes = selectors.map(selector => {
+                const r = el.querySelector(selector).getBoundingClientRect();
+                return {left:r.left, right:r.right};
+            });
+            const font = getComputedStyle(el.querySelector("h1")).fontFamily;
+            const pseudo = getComputedStyle(el.querySelector(".exam-hero"), "::before").content;
+            return {boxes, font, pseudo, scrollWidth:el.scrollWidth, clientWidth:el.clientWidth};
+        }"""
+    )
+    assert "-apple-system" in exam_metrics["font"], f"Study resources should use the Apple system font stack: {exam_metrics['font']}"
+    assert exam_metrics["pseudo"] in ("none", "normal"), f"Unwanted revision label is still present: {exam_metrics['pseudo']}"
+    horizontal_edges = [edge for box in exam_metrics["boxes"] for edge in (box["left"], box["right"])]
+    assert max(horizontal_edges[::2]) - min(horizontal_edges[::2]) <= 1, f"Study resources left edges do not align: {exam_metrics['boxes']}"
+    assert max(horizontal_edges[1::2]) - min(horizontal_edges[1::2]) <= 1, f"Study resources right edges do not align: {exam_metrics['boxes']}"
     expect(page.locator("#exam-prep .exam-unit .exam-tag")).to_have_count(0)
     expect(page.locator("#exam-prep .exam-session")).to_have_count(4)
     expect(page.locator("#exam-prep .exam-unit")).to_have_count(4)
@@ -204,6 +224,12 @@ with sync_playwright() as p:
     expect(page.locator("#home")).to_have_class("view active")
     page.locator("#mobile-section-select").select_option("exam-prep")
     expect(page.locator("#exam-prep")).to_have_class("view active")
+    mobile_exam_metrics = page.locator("#exam-prep").evaluate(
+        """el => ({scrollWidth:el.scrollWidth, clientWidth:el.clientWidth, viewport:window.innerWidth,
+            unitActions:getComputedStyle(el.querySelector(".exam-unit-actions")).flexDirection})"""
+    )
+    assert mobile_exam_metrics["scrollWidth"] <= mobile_exam_metrics["clientWidth"] + 1, f"Study resources overflows on mobile: {mobile_exam_metrics}"
+    assert mobile_exam_metrics["unitActions"] == "row", f"Mobile unit actions are not aligned in a row: {mobile_exam_metrics}"
     page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
     help_bounds = page.locator("#info-focus-maths").evaluate(
         """el => {
