@@ -155,6 +155,15 @@ with sync_playwright() as p:
     )
     assert "-apple-system" in exam_metrics["font"], f"Study resources should use the Apple system font stack: {exam_metrics['font']}"
     assert exam_metrics["pseudo"] in ("none", "normal"), f"Unwanted revision label is still present: {exam_metrics['pseudo']}"
+    removed_label_states = page.locator("#exam-prep").evaluate(
+        """el => ({
+            subjects: getComputedStyle(el.querySelector(".exam-focus-section > .section-title"), "::after").display,
+            tier: getComputedStyle(el.querySelector(".exam-maths-heading > span")).display,
+            units: getComputedStyle(el.querySelector(".exam-unit-count")).display,
+            question: getComputedStyle(el.querySelector(".exam-question"), "::before").display
+        })"""
+    )
+    assert all(value == "none" for value in removed_label_states.values()), f"Extra Study resources labels are still visible: {removed_label_states}"
     horizontal_edges = [edge for box in exam_metrics["boxes"] for edge in (box["left"], box["right"])]
     assert max(horizontal_edges[::2]) - min(horizontal_edges[::2]) <= 1, f"Study resources left edges do not align: {exam_metrics['boxes']}"
     assert max(horizontal_edges[1::2]) - min(horizontal_edges[1::2]) <= 1, f"Study resources right edges do not align: {exam_metrics['boxes']}"
