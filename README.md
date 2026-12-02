@@ -30,7 +30,7 @@ The Year 10 exam-preparation page is a starter resource, not a complete or exam-
 - **DOM and Form APIs** — interactive keypad, answer submission, flashcard reveal and worked-answer interactions.
 - **Cloudflare static hosting** — continues to serve the single-page application directly.
 
-Live Study is an offline-first guided session. Answers, working and confidence flags are saved in the current browser. Fixed-answer Maths checks run locally. The optional Study Coach sends a question and any work the student chooses to submit to the same-origin `/api/tutor` endpoint; the Cloudflare Worker calls Workers AI server-side. Studeed does not send answers while the student types or store tutor requests on its own server. The coach is intended for revision, not assignments where a teacher has prohibited AI use.
+Tutoring is an offline-first guided session. Answers, working and confidence flags are saved in the current browser. Fixed-answer Maths checks run locally. The optional Study Coach sends a question and any work the student chooses to submit to the same-origin `/api/tutor` endpoint; the Cloudflare Worker calls Workers AI server-side. studeed does not send answers while the student types or store tutor requests on its own server. The coach is intended for revision, not assignments where a teacher has prohibited AI use.
 
 The browser logic lives in `src/main.ts` and compiles to the committed root-level `main.js`. The Cloudflare Worker entrypoint lives in `src/worker.ts`; Wrangler serves the root-level static app and routes `/api/*` to the Worker. `.assetsignore` prevents source files and configuration from being uploaded as public assets. Cloudflare Workers AI is called only from the Worker, never directly from browser code.
 

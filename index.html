@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Studeed</title>
+<title>studeed</title>
 <meta name="description" content="Higher-tier GCSE maths practice, worked solutions, foundations flashcards and Year 10 exam preparation.">
 <style>
 :root{color-scheme:dark;--bg:#11120f;--surface:#191b17;--surface2:#20231d;--surface3:#292d25;--line:#34382f;--ink:#f1f0e8;--muted:#a0a294;--soft:#74796b;--accent:#c7e6a6;--accent-ink:#182012;--serif:Georgia,serif;--sans:Inter,system-ui,sans-serif}
@@ -136,7 +136,7 @@ footer{padding:19px 0 25px}
 .exam-unit .exam-answer{width:100%}
 @media(max-width:650px){.practice-controls{align-items:stretch}.unit-filter{min-width:100%}.exam-unit-grid{grid-template-columns:1fr}.exam-unit-action,#startfiltered{width:100%}}
 
-/* Live Study */
+/* Tutoring */
 .live-wrap{max-width:900px;margin:0 auto}
 .live-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:14px 0 25px}
 .live-hero h1{font:400 clamp(38px,5vw,58px)/1.04 var(--serif);letter-spacing:-2px;margin:10px 0}
@@ -221,25 +221,32 @@ footer{padding:19px 0 25px}
   <link rel="stylesheet" href="/signature.css">
   <link rel="stylesheet" href="/studeed-2026.css">
   <link rel="stylesheet" href="/studeed-refined.css">
+  <link rel="stylesheet" href="/studeed-editorial.css">
 </head>
 <body>
 <div class="app">
 <aside class="rail">
-  <a class="brand" href="#home" data-goto="home" aria-label="Studeed home"><span class="brand-word">studeed</span><span class="brand-star" aria-hidden="true"></span></a>
+  <a class="brand" href="#home" data-goto="home" aria-label="studeed home"><span class="brand-word">studeed</span><span class="brand-star" aria-hidden="true"></span></a>
   <div class="rail-navigation">
     <p class="rail-label">WORKSPACE</p>
     <nav class="nav" aria-label="Main navigation">
-      <button class="active" data-view="home" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><span>Overview</span></button>
-      <button data-view="practice"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l7 8-7 8h11"/></svg></span><span>Practice</span></button>
+      <button class="active" data-view="home" aria-current="page"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><span>Maths practice</span></button>
       <button data-view="flashcards"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="14" height="16" rx="2"/><path d="M4 17V3h12"/></svg></span><span>Flashcards</span></button>
       <button data-view="exam-prep"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"/><path d="M3 18h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5"/></svg></span><span>Study resources</span></button>
-      <button data-view="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Live Study</span></button>
+      <button data-view="live"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Tutoring</span></button>
     </nav>
+    <label class="visually-hidden" for="mobile-section-select">Choose a section</label>
+    <select class="mobile-section-select" id="mobile-section-select" aria-label="Choose a section">
+      <option value="home">Maths practice</option>
+      <option value="flashcards">Flashcards</option>
+      <option value="exam-prep">Study resources</option>
+      <option value="live">Tutoring</option>
+    </select>
   </div>
 </aside>
 <div class="main">
 <header class="topbar">
-  <div class="topbar-left"><span class="topbar-context">STUDEED</span><span class="crumb-slash">/</span><b id="crumb">Overview</b></div>
+  <div class="topbar-left"><span class="topbar-context">studeed</span><span class="crumb-slash">/</span><b id="crumb">Overview</b></div>
   
 </header>
 <main class="study-content">
@@ -325,7 +332,7 @@ footer{padding:19px 0 25px}
       </button>
       <button class="activity-link" data-goto="live">
         <span class="activity-link-top"><span>03</span><span aria-hidden="true">↗</span></span>
-        <strong>Live Study</strong>
+        <strong>Tutoring</strong>
         <span>Guided 10-question session</span>
       </button>
     </div>
@@ -436,7 +443,7 @@ footer{padding:19px 0 25px}
     <div id="liveEmpty">
       <div class="live-empty">
         <div class="eyebrow">guided practice · year 10</div>
-        <div class="live-hero"><div><h1>Live Study</h1><p>A focused Maths session across arithmetic, indices, algebra and graphs. Write your answer and working, then mark how confident you feel.</p></div></div>
+        <div class="live-hero"><div><h1>Tutoring</h1><p>A focused Maths session across arithmetic, indices, algebra and graphs. Write your answer and working, then mark how confident you feel.</p></div></div>
         <div class="live-topic-list">
           <div class="live-topic"><strong>Arithmetic & place value</strong><span>Accuracy, rounding and significant figures</span></div>
           <div class="live-topic"><strong>Indices & roots</strong><span>Index laws and square roots</span></div>
@@ -459,12 +466,12 @@ footer{padding:19px 0 25px}
         </div>
         <div class="live-field"><label for="liveTutorQuestion">What are you trying to understand?</label><textarea id="liveTutorQuestion" rows="3" maxlength="1200" placeholder="Write the question or describe what is confusing you…"></textarea></div>
         <div class="live-field"><label for="liveTutorAttempt">What have you tried? (optional)</label><textarea id="liveTutorAttempt" rows="3" maxlength="2500" placeholder="Your answer, working or ideas so far…"></textarea></div>
-        <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask study coach →</button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by Studeed's server.</span></div>
+        <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask study coach →</button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by studeed's server.</span></div>
         <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
         <p class="live-muted" style="font-size:11px">Use this for revision and learning, not for completing work where your teacher has prohibited AI use.</p>
       </section>
     <div id="liveActive" hidden>
-      <div class="live-hero"><div><div class="eyebrow">live session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
+      <div class="live-hero"><div><div class="eyebrow">tutoring session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
       <div class="live-topline"><span id="livePosition">Question 1 of 10</span><span id="liveTopicLabel">Arithmetic & place value</span></div>
       <div class="live-progress"><span id="liveProgressFill"></span></div>
       <div class="live-metrics" aria-label="Session progress">
@@ -514,7 +521,7 @@ footer{padding:19px 0 25px}
 </section>
 
 </main>
-<footer><span>Studeed</span><span>Maths practice and study resources.</span></footer>
+<footer><span>studeed</span><span>Maths practice and study resources.</span></footer>
 </div>
 <nav class="mobile-nav" aria-label="Main navigation">
   <button class="active" data-view="home" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span><small>Home</small></button>
@@ -525,5 +532,26 @@ footer{padding:19px 0 25px}
 </nav>
 </div>
 <script src="/app.js"></script>
+<script>
+(() => {
+  const select = document.getElementById("mobile-section-select");
+  if (!select) return;
+  const sync = () => {
+    const activeView = document.querySelector(".view.active");
+    const current = activeView && activeView.id === "practice" ? "home" : (activeView && activeView.id) || "home";
+    select.value = ["home", "flashcards", "exam-prep", "live"].includes(current) ? current : "home";
+  };
+  select.addEventListener("change", () => {
+    const button = Array.from(document.querySelectorAll(".nav button[data-view]"))
+      .find(item => item.dataset.view === select.value);
+    if (button) button.click();
+  });
+  const observer = new MutationObserver(sync);
+  document.querySelectorAll(".view").forEach(view => {
+    observer.observe(view, { attributes: true, attributeFilter: ["class"] });
+  });
+  sync();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+name: Deploy studeed to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studeed-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::notice::Deployment skipped because CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must both be configured."
+            exit 0
+          fi
+          npm run deploy
+          live_page="$(mktemp)"
+          trap 'rm -f "$live_page"' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 \
+            "https://study.fleed.app/" --output "$live_page"
+          grep -q '<title>studeed</title>' "$live_page"
+          grep -q 'studeed-editorial.css' "$live_page"
+          echo "Production site returned the lowercase studeed shell and editorial stylesheet."

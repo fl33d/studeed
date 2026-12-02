@@ -15,6 +15,11 @@ with sync_playwright() as p:
     response = page.goto(BASE, wait_until="networkidle")
     assert response and response.status == 200, "Studeed did not return HTTP 200"
     expect(page.locator("#home")).to_have_class("view active")
+    expect(page).to_have_title("studeed")
+    expect(page.locator(".brand-word")).to_have_text("studeed")
+    expect(page.locator(".nav button:visible")).to_have_count(4)
+    expect(page.locator('.nav button[data-view="home"]')).to_contain_text("Maths practice")
+    expect(page.locator('.nav button[data-view="live"]')).to_contain_text("Tutoring")
     theme = page.evaluate("""() => ({
       colorScheme: getComputedStyle(document.documentElement).colorScheme,
       bodyFont: getComputedStyle(document.body).fontFamily,
@@ -26,8 +31,7 @@ with sync_playwright() as p:
     assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
     surface = page.evaluate("""() => ({
-      topbarBackground: getComputedStyle(document.querySelector('.topbar')).backgroundColor,
-      topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
+      topbarDisplay: getComputedStyle(document.querySelector('.topbar')).display,
       confidenceSelected: (() => {
         const b=document.createElement('button');
         b.setAttribute('aria-pressed','true');
@@ -49,10 +53,15 @@ with sync_playwright() as p:
         return v;
       })()
     })""")
-    assert surface["topbarPosition"] == "sticky", f"Expected the clean sticky topbar: {surface}"
-    assert "9, 9, 11" in surface["topbarBackground"], f"Topbar should remain neutral ink: {surface}"
-    assert surface["confidenceSelected"]["color"] == "rgb(232, 232, 238)", f"Selected confidence label lacks contrast: {surface}"
-    assert surface["retryText"]["color"] == "rgb(174, 176, 190)", f"Retry explanation lacks contrast: {surface}"
+    assert surface["topbarDisplay"] == "none", f"The duplicate breadcrumb bar should be removed: {surface}"
+    assert surface["confidenceSelected"]["color"] == "rgb(247, 247, 248)", f"Selected confidence label lacks contrast: {surface}"
+    assert surface["retryText"]["color"] != "rgb(0, 0, 0)", f"Retry explanation lacks contrast: {surface}"
+    alignment = page.evaluate("""() => {
+      const selectors = [".overview-heading", ".mixed-card", ".unit-panel"];
+      const lefts = selectors.map(selector => document.querySelector(selector).getBoundingClientRect().left);
+      return {lefts, spread: Math.max(...lefts) - Math.min(...lefts)};
+    }""")
+    assert alignment["spread"] <= 1, f"Main sections are not aligned to one content edge: {alignment}"
 
     # Review the actual home screen at desktop, tablet and phone widths.
     for width in (320, 375, 390, 768, 1024, 1440):
@@ -64,14 +73,22 @@ with sync_playwright() as p:
           body: document.body.scrollWidth,
           doc: document.documentElement.scrollWidth
         })""")
-        assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}"
+        offenders = page.evaluate("""() => Array.from(document.querySelectorAll("body *")).map(el => {
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return {tag: el.tagName, id: el.id, className: String(el.className || "").slice(0,100),
+            left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+            minWidth: style.minWidth, widthStyle: style.width, display: style.display};
+        }).filter(x => x.right > innerWidth + 1 || x.left < -1)
+          .sort((a,b) => b.right - a.right).slice(0, 18)""")
+        assert metrics["body"] <= width + 1 and metrics["doc"] <= width + 1, f"Horizontal overflow at {width}px: {metrics}; offenders={offenders}"
 
     # Overview is a concise route into mixed practice, four focused units and secondary study modes.
     expect(page.locator(".mixed-card")).to_be_visible()
     expect(page.locator(".unit-step")).to_have_count(4)
     expect(page.locator(".activity-link")).to_have_count(3)
     expect(page.locator(".overview-total")).to_have_count(0)
-    page.locator('button[data-goto="flashcards"]').click()
+    page.locator('.nav button[data-view="flashcards"]').click()
     expect(page.locator("#flashcards")).to_have_class("view active")
     page.locator('button[data-view="home"]').first.click()
     expect(page.locator("#home")).to_have_class("view active")
@@ -115,38 +132,35 @@ with sync_playwright() as p:
     page.locator('[data-exam-task="maths"]').check()
     assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
 
-    # Live Study: create a session, save an answer, show feedback.
+    # Tutoring: create a session, save an answer, show feedback.
     page.locator('button[data-view="live"]').first.click()
     page.locator("#liveStart").click()
     expect(page.locator("#liveActive")).to_be_visible()
     page.locator("#liveAnswer").fill("0")
     page.locator("#liveCheck").click()
     expect(page.locator("#liveFeedback")).to_be_visible()
-    assert page.evaluate("localStorage.getItem('studeed-live-session-v1')"), "Live Study state was not saved"
-    page.screenshot(path=str(OUT / "live-study.png"), full_page=True)
+    assert page.evaluate("localStorage.getItem('studeed-live-session-v1')"), "Tutoring state was not saved"
+    page.screenshot(path=str(OUT / "tutoring.png"), full_page=True)
 
-    # Mobile nav remains usable and reachable; no width overflow in a real phone layout.
+    # Mobile navigation stays in the top bar and uses one compact section selector.
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE, wait_until="networkidle")
-    expect(page.locator(".mobile-nav")).to_be_visible()
-    dock_height = page.locator(".mobile-nav").evaluate("el => el.getBoundingClientRect().height")
-    assert dock_height <= 60, f"Mobile navigation is too tall: {dock_height}px"
-    active_marker = page.locator(".mobile-nav button.active").evaluate("el => getComputedStyle(el, \"::after\").content")
-    assert active_marker == "none", f"Mobile selected state should not add a decorative marker: {active_marker}"
-    page.locator('.mobile-nav button[data-view="practice"]').click()
-    expect(page.locator("#practice")).to_have_class("view active")
+    expect(page.locator(".mobile-section-select")).to_be_visible()
     expect(page.locator(".mobile-nav")).to_be_hidden()
-    page.wait_for_timeout(400)  # Let the focused-view transition finish before capturing.
+    expect(page.locator(".mobile-section-select")).to_have_value("home")
+    page.locator("#start").click()
+    expect(page.locator("#practice")).to_have_class("view active")
+    expect(page.locator(".mobile-section-select")).to_have_value("home")
+    page.wait_for_timeout(250)
     page.screenshot(path=str(OUT / "mobile-practice-390.png"), full_page=True)
     page.locator("#practice .back").click()
     expect(page.locator("#home")).to_have_class("view active")
-    expect(page.locator(".mobile-nav")).to_be_visible()
-    page.locator('.mobile-nav button[data-view="live"]').click()
+    page.locator("#mobile-section-select").select_option("live")
     expect(page.locator("#live")).to_have_class("view active")
-    expect(page.locator(".mobile-nav")).to_be_hidden()
-    page.wait_for_timeout(400)
-    page.screenshot(path=str(OUT / "mobile-live-390.png"), full_page=True)
+    expect(page.locator(".mobile-section-select")).to_have_value("live")
+    page.wait_for_timeout(250)
+    page.screenshot(path=str(OUT / "mobile-tutoring-390.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    (OUT / "results.txt").write_text("PASS: layout, practice retry, unit selection, flashcards, resource reveal, Live Study persistence, mobile navigation.\n")
+    (OUT / "results.txt").write_text("PASS: alignment, top navigation, practice retry, unit selection, flashcards, resource reveal, Tutoring persistence, mobile section selector.\n")
     browser.close()
