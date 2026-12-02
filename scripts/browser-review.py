@@ -199,9 +199,20 @@ with sync_playwright() as p:
     page.locator("#mobile-section-select").select_option("live")
     expect(page.locator("#live")).to_have_class("view active")
     expect(page.locator(".mobile-section-select")).to_have_value("live")
+    page.locator('.info-trigger[aria-controls="info-coach-privacy"]').click()
+    expect(page.locator("#info-coach-privacy")).to_be_visible()
+    coach_help_bounds = page.locator("#info-coach-privacy").evaluate(
+        """el => {
+            const r = el.getBoundingClientRect();
+            return {left:r.left,right:r.right,viewport:window.innerWidth};
+        }"""
+    )
+    assert coach_help_bounds["left"] >= 0 and coach_help_bounds["right"] <= coach_help_bounds["viewport"], f"Coach help overflows the phone viewport: {coach_help_bounds}"
+    page.keyboard.press("Escape")
+    expect(page.locator("#info-coach-privacy")).to_be_hidden()
     page.wait_for_timeout(250)
     page.screenshot(path=str(OUT / "mobile-tutoring-390.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    (OUT / "results.txt").write_text("PASS: alignment, no navigation marker, practice retry, unit selection, flashcards, concise exam prep, contextual help and Escape dismissal, refined Tutoring landing, coach privacy disclosure, optional coach fields, Tutoring persistence, mobile help bounds and mobile section selector.\n")
+    (OUT / "results.txt").write_text("PASS: alignment, no navigation marker, practice retry, unit selection, flashcards, concise exam prep, contextual help and Escape dismissal, refined Tutoring landing, coach privacy disclosure, optional coach fields, Tutoring persistence, mobile study-resource and coach help bounds, mobile section selector.\n")
     browser.close()
