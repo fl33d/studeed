@@ -1763,3 +1763,83 @@ select option { color: var(--quiet-ink); background: #151519; }
     transition: none !important;
   }
 }
+
+/* Exam prep — editorial revision workspace. Inspired by Awwwards' typographic
+   composition and pacing; controls remain conventional and accessible. */
+#exam-prep{width:min(100% - 48px,1120px);max-width:1120px;margin-inline:auto;padding:0 0 72px}
+#exam-prep>.hero.exam-hero{display:block;margin:0 0 42px;padding:52px 0 30px;border-bottom:1px solid var(--quiet-line)}
+#exam-prep>.hero.exam-hero:before{content:"REVISION  /  YEAR 10";display:block;margin-bottom:15px;color:var(--quiet-subtle);font:500 9px/1.4 var(--quiet-mono);letter-spacing:.12em}
+#exam-prep>.hero h1{margin:0;color:var(--quiet-ink);font:400 clamp(52px,7vw,76px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.045em}
+#exam-prep .exam-hero-note{max-width:440px;margin:15px 0 0;color:var(--quiet-muted);font:400 13px/1.65 var(--quiet-sans)}
+#exam-prep .exam-section{margin:0 0 58px}
+#exam-prep .exam-section>.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:0 0 19px}
+#exam-prep .exam-section>.section-title h2{margin:0;color:var(--quiet-ink);font:400 32px/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}
+#exam-prep .exam-focus-section>.section-title:after{content:"YOUR SUBJECTS";color:var(--quiet-subtle);font:500 9px/1.4 var(--quiet-mono);letter-spacing:.1em}
+#exam-prep .exam-sessions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin:0;border-top:1px solid var(--quiet-line)}
+#exam-prep .exam-session{display:flex;min-width:0;min-height:82px;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border:0;border-bottom:1px solid var(--quiet-line);border-radius:0;background:transparent;box-shadow:none;transition:background-color .2s ease,padding .2s ease}
+#exam-prep .exam-session:nth-child(odd){padding-right:18px}
+#exam-prep .exam-session:nth-child(even){padding-left:18px}
+#exam-prep .exam-session:hover{background:rgba(247,247,248,.025);transform:none}
+#exam-prep .exam-session-check{display:flex;min-width:0;align-items:center;gap:13px;cursor:pointer}
+#exam-prep .exam-session-check input{width:16px;height:16px;flex:0 0 16px;margin:0;border:1px solid rgba(247,247,248,.32);border-radius:2px;background:transparent}
+#exam-prep .exam-session-check input:checked{border-color:#c7d9aa;background:#c7d9aa}
+#exam-prep .exam-session-check input:checked:after{border-color:#10120e}
+#exam-prep .exam-session-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
+#exam-prep .exam-session-copy strong{color:var(--quiet-ink);font:550 15px/1.25 var(--quiet-sans);letter-spacing:-.025em}
+#exam-prep .exam-session-copy small{color:var(--quiet-subtle);font:400 11px/1.4 var(--quiet-sans)}
+#exam-prep .exam-session .info-trigger{width:20px;height:20px;flex:0 0 20px;border-color:transparent;border-radius:50%;color:var(--quiet-subtle);font:500 11px/1 var(--quiet-sans);opacity:.7}
+#exam-prep .exam-session .info-trigger:hover,#exam-prep .exam-session .info-trigger:focus-visible,#exam-prep .exam-session .info-wrap.open .info-trigger{border-color:var(--quiet-line-strong);color:var(--quiet-ink);background:rgba(247,247,248,.045);opacity:1}
+#exam-prep>.exam-section:nth-of-type(2){margin-top:0}
+#exam-prep>.exam-section:nth-of-type(2)>.section-title{align-items:flex-end;margin-bottom:21px}
+#exam-prep>.exam-section:nth-of-type(2)>.section-title h2{font:400 clamp(36px,4.4vw,48px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.035em}
+#exam-prep .exam-unit-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--quiet-line)}
+#exam-prep .exam-unit{display:grid;grid-template-columns:minmax(220px,.88fr) minmax(240px,1.35fr) 176px;grid-template-rows:auto auto;grid-template-areas:"head question actions" ". answer answer";align-items:center;gap:0 30px;min-width:0;min-height:124px;padding:22px 0;border:0;border-bottom:1px solid var(--quiet-line);border-radius:0;background:transparent;box-shadow:none;transition:background-color .2s ease,padding .2s ease}
+#exam-prep .exam-unit:hover{padding-inline:10px;border-color:var(--quiet-line);background:rgba(247,247,248,.025);transform:none}
+#exam-prep .exam-unit .exam-card-head{grid-area:head;display:flex;min-width:0;align-items:flex-start;gap:10px;margin:0}
+#exam-prep .exam-unit-title{display:flex;min-width:0;align-items:flex-start;gap:13px}
+#exam-prep .exam-unit-index{flex:0 0 auto;padding-top:4px;color:#c7d9aa;font:500 10px/1.3 var(--quiet-mono);letter-spacing:.03em}
+#exam-prep .exam-unit .exam-card-head h3{margin:0;color:var(--quiet-ink);font:400 23px/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.018em}
+#exam-prep .exam-unit .exam-card-head>.info-wrap{margin-top:2px}
+#exam-prep .exam-unit .exam-card-head .info-trigger{width:18px;height:18px;flex-basis:18px;border-color:transparent;color:var(--quiet-subtle);opacity:.65}
+#exam-prep .exam-unit .exam-card-head .info-trigger:hover,#exam-prep .exam-unit .exam-card-head .info-trigger:focus-visible,#exam-prep .exam-unit .exam-card-head .info-wrap.open .info-trigger{border-color:var(--quiet-line-strong);color:var(--quiet-ink);opacity:1}
+#exam-prep .exam-unit .exam-question{grid-area:question;align-self:center;min-width:0;min-height:0;margin:0;color:var(--quiet-copy);font:400 13px/1.65 var(--quiet-sans)}
+#exam-prep .exam-unit .exam-question:before{content:"EXAM QUESTION";display:block;margin-bottom:8px;color:var(--quiet-subtle);font:500 8px/1.3 var(--quiet-mono);letter-spacing:.11em}
+#exam-prep .exam-unit-actions{grid-area:actions;display:flex;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:0;margin:0;padding:0;border:0}
+#exam-prep .exam-unit .exam-reveal,#exam-prep .exam-unit .exam-unit-action{display:inline-flex;width:auto;min-height:31px;align-items:center;justify-content:flex-start;gap:7px;margin:0;padding:2px 0;border:0;border-radius:0;background:transparent;box-shadow:none;font:500 11px/1.4 var(--quiet-sans);text-align:left;cursor:pointer;transition:color .18s ease,opacity .18s ease}
+#exam-prep .exam-unit .exam-reveal{color:var(--quiet-muted)}
+#exam-prep .exam-unit .exam-unit-action{color:#c7d9aa}
+#exam-prep .exam-unit .exam-reveal:hover,#exam-prep .exam-unit .exam-unit-action:hover{color:var(--quiet-ink);background:transparent;transform:none}
+#exam-prep .exam-unit .exam-unit-action span{font-size:13px;transition:transform .18s ease}
+#exam-prep .exam-unit .exam-unit-action:hover span{transform:translate(2px,-2px)}
+#exam-prep .exam-unit .exam-answer{grid-area:answer;min-width:0;margin:0;padding:0 0 0 13px;border-left:1px solid transparent;background:transparent;opacity:0;visibility:hidden;transform:translateY(-3px);transition:max-height .28s cubic-bezier(.2,.75,.25,1),margin .22s ease,padding .22s ease,opacity .18s ease,transform .22s ease,visibility .18s ease}
+#exam-prep .exam-unit .exam-answer.show{max-height:220px;margin:15px 0 0;padding:12px 0 2px 13px;border-left-color:rgba(199,217,170,.65);opacity:1;visibility:visible;transform:translateY(0)}
+#exam-prep .exam-unit .exam-answer strong{color:var(--quiet-ink);font:550 13px/1.5 var(--quiet-sans)}
+#exam-prep .exam-unit .exam-answer p{margin:5px 0 0;color:var(--quiet-muted);font:400 12px/1.65 var(--quiet-sans)}
+#exam-prep .exam-divider{margin:42px 0}
+@media(max-width:900px){#exam-prep{width:min(100% - 40px,720px)}#exam-prep .exam-unit{grid-template-columns:minmax(190px,.85fr) minmax(210px,1.15fr) 154px;gap:0 18px}}
+@media(max-width:700px){
+#exam-prep{width:min(100% - 34px,560px);padding-bottom:48px}
+#exam-prep>.hero.exam-hero{padding:36px 0 24px;margin-bottom:34px}
+#exam-prep>.hero h1{font-size:clamp(48px,14vw,64px)}
+#exam-prep .exam-section{margin-bottom:44px}
+#exam-prep .exam-section>.section-title h2{font-size:29px}
+#exam-prep .exam-sessions{grid-template-columns:minmax(0,1fr)}
+#exam-prep .exam-session,#exam-prep .exam-session:nth-child(odd),#exam-prep .exam-session:nth-child(even){min-height:72px;padding:12px 0}
+#exam-prep .exam-unit-grid{display:flex}
+#exam-prep .exam-unit{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"head" "question" "answer" "actions";gap:14px;min-height:0;padding:20px 0}
+#exam-prep .exam-unit:hover{padding-inline:0}
+#exam-prep .exam-unit .exam-card-head h3{font-size:23px}
+#exam-prep .exam-unit .exam-question:before{margin-bottom:6px}
+#exam-prep .exam-unit-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;padding-top:7px}
+#exam-prep .exam-unit .exam-answer.show{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){#exam-prep .exam-session,#exam-prep .exam-unit,#exam-prep .exam-unit .exam-reveal,#exam-prep .exam-unit .exam-unit-action,#exam-prep .exam-unit .exam-answer,#exam-prep .exam-unit .exam-unit-action span{transition:none!important}}
+
+/* Final hierarchy corrections: expose the lede and separate tier from subject. */
+#exam-prep{max-width:1120px}
+#exam-prep>.hero .exam-hero-note{display:block!important}
+#exam-prep>.exam-section:nth-of-type(2)>.section-title{align-items:flex-end}
+#exam-prep .exam-maths-heading{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#exam-prep .exam-maths-heading>span,#exam-prep .exam-unit-count{color:var(--quiet-subtle);font:500 9px/1.4 var(--quiet-mono);letter-spacing:.1em}
+#exam-prep .exam-maths-heading h2{font:400 clamp(36px,4.4vw,48px)/1 "Instrument Serif",Georgia,serif!important;letter-spacing:-.035em}
+#exam-prep .exam-unit-count{padding-bottom:5px}
