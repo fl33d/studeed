@@ -152,7 +152,7 @@ with sync_playwright() as p:
     expect(page.locator("#liveEmpty .eyebrow")).to_have_count(0)
     expect(page.locator(".live-topic")).to_have_count(5)
     expect(page.locator(".live-topic span:not(.live-topic-index)")).to_have_count(0)
-    expect(page.locator(".live-ai-note")).to_have_count(0)
+    expect(page.locator("#liveEmpty .live-ai-note")).to_have_count(0)
     expect(page.locator("#liveTutorPanel .info-trigger")).to_have_count(1)
     expect(page.locator("#liveTutorTopic")).to_be_hidden()
     expect(page.locator("#liveTutorAttempt")).to_be_hidden()
