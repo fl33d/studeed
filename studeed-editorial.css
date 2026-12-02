@@ -2365,3 +2365,309 @@ select option { color: var(--quiet-ink); background: #151519; }
     padding-left: 13px;
   }
 }
+
+
+/* Tutoring — a clearer choice between guided practice and the subject coach. */
+#live .live-wrap {
+  width: min(100%, 1080px);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+#liveEmpty {
+  width: 100%;
+}
+#live .live-landing-heading {
+  margin: 0 0 28px;
+}
+#live .live-landing-hero {
+  margin: 0;
+}
+#live .live-landing-hero h1 {
+  font-size: clamp(36px, 4.2vw, 48px);
+  letter-spacing: -.07em;
+}
+#live .live-landing-hero p {
+  margin: 9px 0 0;
+  color: var(--quiet-muted);
+  font: 400 13px/1.55 var(--quiet-sans);
+  letter-spacing: -.015em;
+}
+#live .live-landing-grid {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: stretch;
+  gap: 18px;
+}
+#live .live-guided-panel,
+#liveTutorPanel.live-coach-card {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--quiet-line);
+  border-radius: 13px;
+  background: var(--quiet-panel);
+}
+#live .live-guided-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(19px, 2.4vw, 25px);
+  box-shadow: inset 0 1px rgba(247,247,248,.025);
+}
+.live-guided-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.live-guided-heading h2 {
+  margin: 0;
+  color: var(--quiet-ink);
+  font: 560 20px/1.25 var(--quiet-sans);
+  letter-spacing: -.05em;
+}
+.live-guided-heading > span {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid var(--quiet-line);
+  border-radius: 999px;
+  color: var(--quiet-muted);
+  font: 450 10px/1.2 var(--quiet-sans);
+}
+.live-guided-subject {
+  margin: 7px 0 17px;
+  color: var(--quiet-subtle);
+  font: 500 11px/1.35 var(--quiet-sans);
+}
+#live .live-guided-panel .live-topic-list {
+  flex: 1 1 auto;
+  margin: 0;
+  border-top: 1px solid var(--quiet-line);
+}
+#live .live-guided-panel .live-topic {
+  min-height: 46px;
+  padding: 9px 3px;
+  animation-duration: .34s;
+}
+#live .live-guided-panel .live-topic:hover {
+  padding-inline: 8px;
+  transform: translateX(1px);
+}
+#live .live-start-row {
+  margin-top: 20px;
+}
+#live .live-start-row .live-actions {
+  align-items: center;
+}
+#liveStart {
+  min-width: 150px;
+}
+#liveTutorPanel.live-coach-card {
+  padding: clamp(19px, 2.4vw, 25px);
+  box-shadow: inset 0 1px rgba(247,247,248,.025);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#liveTutorPanel.live-coach-card:hover {
+  transform: none;
+  border-color: var(--quiet-line-strong);
+  background: #141418;
+  box-shadow: inset 0 1px rgba(247,247,248,.035), 0 14px 32px rgba(0,0,0,.12);
+}
+.live-coach-heading {
+  margin-bottom: 20px;
+}
+.live-coach-heading h2 {
+  font-size: 20px;
+}
+.live-coach-grid {
+  grid-template-columns: minmax(124px, .55fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: 13px;
+}
+#liveTutorPanel .live-field label,
+#liveTutorPanel .live-subject-label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--quiet-muted);
+  font: 500 11px/1.3 var(--quiet-sans);
+}
+.live-subject-picker {
+  position: relative;
+  min-width: 0;
+}
+#liveTutorPanel .live-subject-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  appearance: none;
+  border-radius: 8px;
+}
+.live-subject-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--quiet-line);
+  border-radius: 8px;
+  color: var(--quiet-ink);
+  background: rgba(7,7,9,.6);
+  text-align: left;
+  font: 400 12px/1.5 var(--quiet-sans);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.live-subject-trigger:hover,
+.live-subject-trigger[aria-expanded="true"] {
+  border-color: rgba(247,247,248,.3);
+  background: rgba(7,7,9,.85);
+}
+.live-subject-trigger[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px rgba(247,247,248,.035);
+}
+.live-subject-trigger svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: var(--quiet-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s var(--quiet-ease), stroke .18s ease;
+}
+.live-subject-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  stroke: var(--quiet-ink);
+}
+.live-subject-options {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 7px);
+  left: 0;
+  width: max(100%, 230px);
+  max-width: min(300px, calc(100vw - 36px));
+  max-height: min(280px, 48vh);
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid rgba(247,247,248,.17);
+  border-radius: 10px;
+  background: #19191e;
+  box-shadow: 0 18px 46px rgba(0,0,0,.38), inset 0 1px rgba(247,247,248,.035);
+  opacity: 0;
+  transform: translateY(7px) scale(.985);
+  transform-origin: top left;
+  transition: opacity .16s ease, transform .2s var(--quiet-ease);
+  overscroll-behavior: contain;
+}
+.live-subject-options.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.live-subject-options button {
+  display: flex;
+  width: 100%;
+  min-height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--quiet-copy);
+  background: transparent;
+  text-align: left;
+  font: 450 12px/1.3 var(--quiet-sans);
+  transition: color .14s ease, background .14s ease;
+}
+.live-subject-options button:hover,
+.live-subject-options button:focus-visible {
+  outline: none;
+  color: var(--quiet-ink);
+  background: rgba(247,247,248,.075);
+}
+.live-subject-options button[aria-selected="true"] {
+  color: var(--quiet-ink);
+  background: rgba(247,247,248,.085);
+}
+.live-subject-options button > span {
+  color: var(--quiet-ink);
+  font-size: 12px;
+  opacity: 0;
+}
+.live-subject-options button[aria-selected="true"] > span {
+  opacity: .9;
+}
+#liveTutorPanel .live-coach-question textarea {
+  min-height: 88px;
+}
+#liveTutorPanel .live-coach-grid .live-field textarea {
+  resize: vertical;
+}
+#liveTutorPanel .live-optional-field {
+  margin-top: 12px;
+}
+#liveTutorPanel .live-coach-actions {
+  margin-top: 17px;
+}
+#liveTutorAsk {
+  min-width: 130px;
+}
+#live .live-topics-disclosure {
+  display: none;
+}
+@media (max-width: 860px) {
+  #live .live-landing-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+  #live .live-guided-panel,
+  #liveTutorPanel.live-coach-card {
+    padding: 21px;
+  }
+  #liveTutorPanel .live-coach-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 480px) {
+  #live .live-landing-heading {
+    margin-bottom: 20px;
+  }
+  #live .live-landing-hero h1 {
+    font-size: 37px;
+  }
+  #live .live-guided-panel,
+  #liveTutorPanel.live-coach-card {
+    padding: 17px;
+    border-radius: 11px;
+  }
+  .live-guided-heading h2,
+  .live-coach-heading h2 {
+    font-size: 18px;
+  }
+  .live-subject-options {
+    width: 100%;
+    max-width: calc(100vw - 40px);
+  }
+  #liveStart,
+  #liveResume,
+  #liveTutorAsk {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-subject-trigger,
+  .live-subject-trigger svg,
+  .live-subject-options,
+  .live-subject-options button,
+  #live .live-guided-panel,
+  #live .live-guided-panel .live-topic {
+    transition: none !important;
+    animation: none !important;
+  }
+}
