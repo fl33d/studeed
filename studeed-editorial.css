@@ -827,3 +827,12 @@ footer {
   #exam-prep .exam-section > .section-title h2 { font-size: 20px; }
   .flashcard { min-height: 250px; }
 }
+
+
+/* Keep section-level help bubbles anchored to the content edge at every width. */
+#exam-prep .exam-section > .section-title { position: relative; }
+#exam-prep .exam-section > .section-title > .info-wrap { position: static; }
+#exam-prep .exam-section > .section-title > .info-wrap .info-popover {
+  right: auto;
+  left: 0;
+}
