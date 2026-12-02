@@ -2263,3 +2263,105 @@ select option { color: var(--quiet-ink); background: #151519; }
 #exam-prep .exam-session:focus-within {
   background: rgba(247,247,248,.035);
 }
+
+
+/* Maths unit questions: keep the prompt visually attached to its unit. */
+#exam-prep .exam-unit {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas: "head" "question" "actions" "answer";
+  align-items: start;
+  gap: 0;
+  min-height: 0;
+  padding: 24px 0 22px;
+}
+#exam-prep .exam-unit:hover {
+  padding-inline: 0;
+}
+#exam-prep .exam-unit .exam-card-head {
+  grid-area: head;
+  align-items: flex-start;
+}
+#exam-prep .exam-unit .exam-question {
+  grid-area: question;
+  width: 100%;
+  max-width: 820px;
+  box-sizing: border-box;
+  align-self: start;
+  margin: 14px 0 0;
+  padding: 3px 0 3px 15px;
+  border: 0;
+  border-left: 2px solid var(--quiet-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--quiet-copy);
+  font: 400 14px/1.65 var(--exam-system-font) !important;
+}
+#exam-prep .exam-unit-actions {
+  grid-area: actions;
+  display: flex;
+  min-width: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+}
+#exam-prep .exam-unit .exam-reveal,
+#exam-prep .exam-unit .exam-unit-action {
+  width: auto;
+  min-height: 32px;
+  justify-content: flex-start;
+  padding: 2px 0;
+  text-align: left;
+}
+#exam-prep .exam-unit .exam-answer {
+  grid-area: answer;
+  max-width: 820px;
+  margin: 0;
+  padding: 0 0 0 15px;
+  border-left: 1px solid transparent;
+}
+#exam-prep .exam-unit .exam-answer.show {
+  margin: 12px 0 0;
+  padding: 10px 0 2px 15px;
+  border-left-color: var(--quiet-line-strong);
+}
+#exam-prep .exam-unit .exam-answer p {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 760px) {
+  #exam-prep .exam-unit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "question" "actions" "answer";
+    gap: 0;
+    padding: 20px 0;
+  }
+  #exam-prep .exam-unit .exam-card-head h3 {
+    font-size: 19px !important;
+  }
+  #exam-prep .exam-unit .exam-question {
+    max-width: 100%;
+    margin-top: 12px;
+    padding-left: 13px;
+    font-size: 14px !important;
+  }
+  #exam-prep .exam-unit-actions {
+    justify-content: flex-start;
+    gap: 14px;
+    padding-top: 9px;
+  }
+  #exam-prep .exam-unit .exam-answer {
+    max-width: 100%;
+    padding-left: 13px;
+  }
+  #exam-prep .exam-unit .exam-answer.show {
+    margin-top: 10px;
+    padding-left: 13px;
+  }
+}

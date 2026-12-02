@@ -174,6 +174,36 @@ with sync_playwright() as p:
     expect(page.locator("#exam-prep .exam-unit-action")).to_have_text([
         "Practise unit ↗", "Practise unit ↗", "Practise unit ↗", "Practise unit ↗"
     ])
+    question_flow = page.locator("#exam-prep .exam-unit").evaluate_all(
+        """units => units.map(unit => {
+            const box = selector => {
+                const rect = unit.querySelector(selector).getBoundingClientRect();
+                return {left:rect.left, right:rect.right, top:rect.top, bottom:rect.bottom, width:rect.width};
+            };
+            const unitRect = unit.getBoundingClientRect();
+            return {
+                unitWidth:unitRect.width,
+                heading:box(".exam-card-head"),
+                question:box(".exam-question"),
+                actions:box(".exam-unit-actions")
+            };
+        })"""
+    )
+    assert len(question_flow) == 4, f"Expected four Maths question layouts: {question_flow}"
+    for unit_index, metrics in enumerate(question_flow, start=1):
+        expected_question_width = min(metrics["unitWidth"], 820)
+        assert abs(metrics["question"]["width"] - expected_question_width) <= 2, (
+            f"Maths unit {unit_index} question does not use the intended reading width: {metrics}"
+        )
+        assert metrics["question"]["top"] > metrics["heading"]["bottom"], (
+            f"Maths unit {unit_index} question is not below its heading: {metrics}"
+        )
+        assert metrics["actions"]["top"] >= metrics["question"]["bottom"], (
+            f"Maths unit {unit_index} actions are not below its question: {metrics}"
+        )
+        assert metrics["question"]["left"] >= metrics["heading"]["left"] - 1, (
+            f"Maths unit {unit_index} question is misaligned with its heading: {metrics}"
+        )
     page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
     expect(page.locator("#info-focus-maths")).to_be_visible()
     expect(page.locator('.info-trigger[aria-controls="info-focus-maths"]')).to_have_attribute("aria-expanded", "true")
