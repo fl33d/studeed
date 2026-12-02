@@ -1766,7 +1766,7 @@ select option { color: var(--quiet-ink); background: #151519; }
 
 /* Exam prep — editorial revision workspace. Inspired by Awwwards' typographic
    composition and pacing; controls remain conventional and accessible. */
-#exam-prep{width:min(100% - 48px,1120px);margin-inline:auto;padding:0 0 72px}
+#exam-prep{width:min(100% - 48px,1120px);max-width:1120px;margin-inline:auto;padding:0 0 72px}
 #exam-prep>.hero.exam-hero{display:block;margin:0 0 42px;padding:52px 0 30px;border-bottom:1px solid var(--quiet-line)}
 #exam-prep>.hero.exam-hero:before{content:"REVISION  /  YEAR 10";display:block;margin-bottom:15px;color:var(--quiet-subtle);font:500 9px/1.4 var(--quiet-mono);letter-spacing:.12em}
 #exam-prep>.hero h1{margin:0;color:var(--quiet-ink);font:400 clamp(52px,7vw,76px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.045em}
