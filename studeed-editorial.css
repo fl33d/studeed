@@ -573,7 +573,8 @@ footer {
     gap: 12px;
   }
   .brand { font-size: 19px; }
-  .rail-navigation { display: flex; flex: 0 0 auto; margin-left: auto; }
+  .rail>div.rail-navigation { display: flex; width: auto !important; min-width: 0; flex: 0 0 auto; margin-left: auto; }
+  .rail-navigation .nav { display: none !important; width: 0 !important; }
   .nav { display: none !important; }
   .mobile-section-select {
     display: block;
