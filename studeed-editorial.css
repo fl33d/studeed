@@ -1020,9 +1020,7 @@ footer {
   border: 1px solid rgba(247,247,248,.14);
   border-radius: 12px;
   color: var(--quiet-copy);
-  background:
-    radial-gradient(90% 70% at 100% 0%, rgba(247,247,248,.035), transparent 65%),
-    linear-gradient(145deg, #141418, #101013 76%);
+  background: var(--quiet-panel);
   box-shadow: 0 15px 40px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.025);
   transition: border-color .2s ease, box-shadow .22s ease, transform .22s var(--quiet-ease);
 }
