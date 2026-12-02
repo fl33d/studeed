@@ -30,6 +30,9 @@ with sync_playwright() as p:
     assert "Instrument Sans" in theme["bodyFont"], f"Expected the Studeed interface type: {theme}"
     assert "blur" in theme["railBlur"], f"Expected a frosted navigation rail: {theme}"
     assert theme["railPosition"] == "sticky", f"Expected a sticky navigation rail: {theme}"
+    select_style = page.locator("#liveTutorSubject").evaluate("(el) => ({appearance:getComputedStyle(el).appearance, radius:getComputedStyle(el).borderRadius})")
+    assert select_style["appearance"] == "none", f"Subject dropdown should use the shared custom control style: {select_style}"
+    assert select_style["radius"] == "10px", f"Subject dropdown radius should match the shared control language: {select_style}"
     surface = page.evaluate("""() => ({
       topbarDisplay: getComputedStyle(document.querySelector('.topbar')).display,
       navActiveMarker: getComputedStyle(document.querySelector('.nav button.active'), '::after').content,
@@ -151,6 +154,12 @@ with sync_playwright() as p:
     expect(page.locator("#live")).to_have_class("view active")
     expect(page.locator("#liveEmpty .eyebrow")).to_have_count(0)
     expect(page.locator(".live-topic")).to_have_count(5)
+    expect(page.locator(".live-topics-disclosure")).not_to_have_attribute("open", "")
+    expect(page.locator(".live-topic-list")).to_be_hidden()
+    page.locator(".live-topics-disclosure > summary").click()
+    expect(page.locator(".live-topic-list")).to_be_visible()
+    page.locator(".live-topics-disclosure > summary").click()
+    expect(page.locator(".live-topic-list")).to_be_hidden()
     expect(page.locator(".live-topic span:not(.live-topic-index)")).to_have_count(0)
     expect(page.locator("#liveEmpty .live-ai-note")).to_have_count(0)
     expect(page.locator("#liveTutorPanel .info-trigger")).to_have_count(1)
@@ -158,7 +167,7 @@ with sync_playwright() as p:
     expect(page.locator("#liveTutorAttempt")).to_be_hidden()
     page.locator('.info-trigger[aria-controls="info-coach-privacy"]').click()
     expect(page.locator("#info-coach-privacy")).to_be_visible()
-    expect(page.locator("#info-coach-privacy")).to_contain_text("Nothing is sent until you press Ask coach")
+    expect(page.locator("#info-coach-privacy")).to_contain_text("Only the question and working you choose to submit are sent when you press Ask coach")
     page.keyboard.press("Escape")
     expect(page.locator("#info-coach-privacy")).to_be_hidden()
     page.screenshot(path=str(OUT / "tutoring-landing.png"), full_page=True)
