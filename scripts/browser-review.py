@@ -114,11 +114,12 @@ with sync_playwright() as p:
     expect(page.locator(".worked-solution")).not_to_be_empty()
     page.locator("#next").click()
 
-    # Unit pathway must launch the selected unit and update from local question IDs.
+    # Unit pathway launches only that unit; its visible question count is the user-facing progress.
     page.goto(BASE, wait_until="networkidle")
     page.locator('.unit-step[data-start-unit="U01H"]').click()
-    expect(page.locator("#sessionlabel")).to_contain_text("U01H")
-    expect(page.locator("#qcode")).to_contain_text("U01H")
+    expect(page.locator("#qnumber")).to_have_text("question 1 of 10")
+    expect(page.locator("#qcode")).to_have_count(0)
+    expect(page.locator("#sessionlabel")).to_have_count(0)
 
     # Flashcards: reveal, rate recall and persist the existing key.
     page.locator('button[data-view="flashcards"]').first.click()
@@ -138,6 +139,12 @@ with sync_playwright() as p:
     expect(page.locator("#exam-prep h1")).to_have_text("Exam prep")
     expect(page.locator("#exam-prep .exam-intro")).to_have_count(0)
     expect(page.locator("#exam-prep .exam-unit .exam-tag")).to_have_count(0)
+    expect(page.locator("#exam-prep .exam-session")).to_have_count(4)
+    expect(page.locator("#exam-prep .exam-unit")).to_have_count(4)
+    expect(page.locator("#exam-prep .exam-unit-actions")).to_have_count(4)
+    expect(page.locator("#exam-prep .exam-unit-action")).to_have_text([
+        "Practise unit ↗", "Practise unit ↗", "Practise unit ↗", "Practise unit ↗"
+    ])
     page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
     expect(page.locator("#info-focus-maths")).to_be_visible()
     expect(page.locator('.info-trigger[aria-controls="info-focus-maths"]')).to_have_attribute("aria-expanded", "true")
@@ -146,6 +153,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "exam-prep.png"), full_page=True)
     page.locator('[data-reveal="u01-exam-answer"]').click()
     expect(page.locator("#u01-exam-answer")).to_have_class("exam-answer show")
+    expect(page.locator('[data-reveal="u01-exam-answer"]')).to_have_attribute("aria-expanded", "true")
     page.locator('[data-exam-task="maths"]').check()
     assert page.evaluate("localStorage.getItem('studeed-exam-prep-v1')"), "Exam checklist was not saved"
 
