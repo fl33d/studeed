@@ -1244,3 +1244,26 @@ footer {
     transition: none !important;
   }
 }
+
+
+/* Make every help affordance quiet until it is deliberately used. */
+.info-trigger {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  border-color: rgba(247,247,248,.15);
+  color: var(--quiet-subtle);
+  font-size: 10px;
+  opacity: .58;
+}
+.info-trigger:hover,
+.info-trigger:focus-visible,
+.info-wrap.open .info-trigger {
+  opacity: 1;
+  transform: none;
+}
+.info-popover {
+  width: min(280px,calc(100vw - 38px));
+  padding: 11px 13px;
+  font-size: 11px;
+}
