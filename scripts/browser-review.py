@@ -187,5 +187,5 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "mobile-tutoring-390.png"), full_page=True)
 
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    (OUT / "results.txt").write_text("PASS: alignment, top navigation, practice retry, unit selection, flashcards, resource reveal, Tutoring persistence, mobile section selector.\n")
+    (OUT / "results.txt").write_text("PASS: alignment, no navigation marker, practice retry, unit selection, flashcards, concise exam prep, contextual help and Escape dismissal, Tutoring persistence, mobile help bounds, mobile section selector.\n")
     browser.close()
