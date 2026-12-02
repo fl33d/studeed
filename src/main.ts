@@ -168,7 +168,7 @@ if(examPrepView){
     const panel=$(button.dataset.reveal);
     if(!panel)return;
     const showLabel=(button.textContent||"Show answer").trim();
-    const hideLabel=showLabel.replace(/^Show\\b/i,"Hide");
+    const hideLabel=showLabel.replace(/^Show\b/i,"Hide");
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const setExpanded=(expanded:boolean)=>{
       button.setAttribute("aria-controls",panel.id);
