@@ -520,36 +520,85 @@ footer{padding:19px 0 25px}
 <section class="view" id="live">
   <div class="live-wrap">
     <button class="back" data-goto="home">← back to overview</button>
-    <div id="liveEmpty">
-      <div class="live-empty">
-        <div class="eyebrow">guided practice · year 10</div>
-        <div class="live-hero"><div><h1>Tutoring</h1><p>A focused Maths session across arithmetic, indices, algebra and graphs. Write your answer and working, then mark how confident you feel.</p></div></div>
-        <div class="live-topic-list">
-          <div class="live-topic"><strong>Arithmetic & place value</strong><span>Accuracy, rounding and significant figures</span></div>
-          <div class="live-topic"><strong>Indices & roots</strong><span>Index laws and square roots</span></div>
-          <div class="live-topic"><strong>Factors & primes</strong><span>Prime factors and HCF</span></div>
-          <div class="live-topic"><strong>Algebra</strong><span>Simplifying expressions and substitution</span></div>
-          <div class="live-topic"><strong>Tables, charts & graphs</strong><span>Interpreting scatter graphs and relationships</span></div>
+    <div class="live-landing-grid">
+      <div id="liveEmpty">
+        <div class="live-empty">
+          <div class="live-hero live-landing-hero">
+            <div><h1>Tutoring</h1></div>
+          </div>
+
+          <div class="live-topic-heading"><h2>Topics</h2></div>
+          <div class="live-topic-list" aria-label="Guided practice topics">
+            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">01</span><strong>Arithmetic &amp; place value</strong></div>
+            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">02</span><strong>Indices &amp; roots</strong></div>
+            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">03</span><strong>Factors &amp; primes</strong></div>
+            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">04</span><strong>Algebra</strong></div>
+            <div class="live-topic"><span class="live-topic-index" aria-hidden="true">05</span><strong>Tables, charts &amp; graphs</strong></div>
+          </div>
+
+          <div class="live-start-row">
+            <div class="live-actions">
+              <button class="primary" id="liveStart">Start session <span aria-hidden="true">↗</span></button>
+              <button class="secondary" id="liveResume" hidden>Resume session</button>
+            </div>
+            <span class="live-local-note">Progress saves in this browser</span>
+          </div>
         </div>
-        <div class="live-actions"><button class="primary" id="liveStart">Start 10-question session →</button><button class="secondary" id="liveResume" hidden>Resume saved session</button></div>
-        <div class="live-ai-note"><strong>Offline progress.</strong> Your session answers and working are autosaved in this browser. The AI coach sends only the question and work you choose to submit.</div>
-
-
       </div>
-    </div>
-      <section class="live-card" id="liveTutorPanel">
-        <div class="live-topline"><div><div class="eyebrow">on-demand AI help</div><h2 style="font:400 26px var(--serif);margin:7px 0">Ask your study coach</h2></div><span class="live-ai-status" id="liveAiStatus">Checking AI connection…</span></div>
-        <p class="live-muted">Ask about a topic, get a hint or check your reasoning. Nothing is sent until you press the button.</p>
-        <div class="live-coach-grid">
-          <div class="live-field"><label for="liveTutorSubject">Subject</label><select id="liveTutorSubject" class="live-select"><option value="Maths">Maths</option><option value="Biology">Biology</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option><option value="English Language">English Language</option><option value="English Literature">English Literature</option><option value="Christianity / RE">Christianity / RE</option><option value="Computer Science">Computer Science</option></select></div>
-          <div class="live-field"><label for="liveTutorTopic">Topic (optional)</label><input id="liveTutorTopic" class="live-text-input" maxlength="120" placeholder="e.g. indices, osmosis, Priestley…"></div>
+
+      <section class="live-card live-coach-card" id="liveTutorPanel">
+        <div class="live-coach-heading">
+          <h2>Study coach</h2>
+          <div class="live-coach-meta">
+            <span class="live-ai-status" id="liveAiStatus" role="status" aria-live="polite">Checking…</span>
+            <span class="info-wrap live-coach-info">
+              <button type="button" class="info-trigger" aria-label="How the study coach uses your information" aria-expanded="false" aria-controls="info-coach-privacy">?</button>
+              <span class="info-popover" id="info-coach-privacy" role="tooltip">Nothing is sent until you press Ask coach. A request includes the selected subject, any topic you add, your question and any working you include. Requests are not saved by studeed's server. Your guided-practice progress is saved in this browser. Use the coach for revision, not for work where your teacher has prohibited AI.</span>
+            </span>
+          </div>
         </div>
-        <div class="live-field"><label for="liveTutorQuestion">What are you trying to understand?</label><textarea id="liveTutorQuestion" rows="3" maxlength="1200" placeholder="Write the question or describe what is confusing you…"></textarea></div>
-        <div class="live-field"><label for="liveTutorAttempt">What have you tried? (optional)</label><textarea id="liveTutorAttempt" rows="3" maxlength="2500" placeholder="Your answer, working or ideas so far…"></textarea></div>
-        <div class="live-actions"><button type="button" class="primary" id="liveTutorAsk">Ask study coach →</button><span class="live-save" id="liveTutorPrivacy">Only sent when you ask. Not saved by studeed's server.</span></div>
+
+        <div class="live-coach-grid">
+          <div class="live-field live-coach-subject">
+            <label for="liveTutorSubject">Subject</label>
+            <select id="liveTutorSubject" class="live-select">
+              <option value="Maths">Maths</option>
+              <option value="Biology">Biology</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Physics">Physics</option>
+              <option value="English Language">English Language</option>
+              <option value="English Literature">English Literature</option>
+              <option value="Christianity / RE">Christianity / RE</option>
+              <option value="Computer Science">Computer Science</option>
+            </select>
+          </div>
+          <div class="live-field live-coach-question">
+            <label for="liveTutorQuestion">Question</label>
+            <textarea id="liveTutorQuestion" rows="2" maxlength="1200" placeholder="What are you working on?"></textarea>
+          </div>
+        </div>
+
+        <details class="live-optional-field">
+          <summary>Add a topic <span>optional</span></summary>
+          <div class="live-field">
+            <label class="visually-hidden" for="liveTutorTopic">Topic</label>
+            <input id="liveTutorTopic" class="live-text-input" maxlength="120" placeholder="e.g. indices or osmosis">
+          </div>
+        </details>
+        <details class="live-optional-field">
+          <summary>Include your working <span>optional</span></summary>
+          <div class="live-field">
+            <label class="visually-hidden" for="liveTutorAttempt">Your working</label>
+            <textarea id="liveTutorAttempt" rows="3" maxlength="2500" placeholder="Add your answer, steps or ideas…"></textarea>
+          </div>
+        </details>
+
+        <div class="live-actions live-coach-actions">
+          <button type="button" class="primary" id="liveTutorAsk">Ask coach <span aria-hidden="true">↗</span></button>
+        </div>
         <div class="live-feedback" id="liveTutorReply" hidden aria-live="polite"><strong id="liveTutorReplyTitle">Study coach</strong><div class="tutor-markdown" id="liveTutorReplyText"></div></div>
-        <p class="live-muted" style="font-size:11px">Use this for revision and learning, not for completing work where your teacher has prohibited AI use.</p>
       </section>
+    </div>
     <div id="liveActive" hidden>
       <div class="live-hero"><div><div class="eyebrow">tutoring session · maths</div><h1>Stay in the flow</h1><p>Answer at your own pace. Your working saves as you type.</p></div><span class="live-save" id="liveSaveStatus" aria-live="polite">Saved on this device</span></div>
       <div class="live-topline"><span id="livePosition">Question 1 of 10</span><span id="liveTopicLabel">Arithmetic & place value</span></div>
@@ -572,7 +621,7 @@ footer{padding:19px 0 25px}
           <button type="button" data-live-confidence="help">I need help</button>
         </div>
         <div class="live-actions"><button type="button" class="secondary" id="liveHintToggle">Show a hint</button><button type="button" class="primary" id="liveCheck">Check answer</button><span class="live-save" id="liveSaveInline">Autosaves as you type</span></div>
-        <div class="live-actions"><button type="button" class="secondary" id="liveAskAboutQuestion">Ask tutor for a hint about this question</button></div>
+        <div class="live-actions"><button type="button" class="secondary" id="liveAskAboutQuestion">Ask coach for a hint</button></div>
         <div class="live-feedback" id="liveQuestionTutorReply" hidden aria-live="polite"><strong>Study coach</strong><div class="tutor-markdown" id="liveQuestionTutorText"></div></div>
 
         <div class="live-hint" id="liveHint" hidden></div>
