@@ -261,7 +261,7 @@ with sync_playwright() as p:
     expect(page.locator("#liveTutorSubjectOptions")).to_be_visible()
     page.keyboard.press("ArrowDown")
     page.keyboard.press("Enter")
-    expect(page.locator("#liveTutorSubject")).to_have_value("Biology")
+    expect(page.locator("#liveTutorSubject")).to_have_value("Christianity / RE")
     page.locator("#liveTutorSubjectTrigger").click()
     page.locator('[data-subject-option="Maths"]').click()
     expect(page.locator("#liveTutorSubject")).to_have_value("Maths")
