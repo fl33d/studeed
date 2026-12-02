@@ -836,3 +836,12 @@ footer {
   right: auto;
   left: 0;
 }
+
+
+/* Explicitly honour dismissed help bubbles even while the trigger keeps focus or hover. */
+.info-wrap.dismissed .info-popover {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(5px) !important;
+}
