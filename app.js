@@ -507,11 +507,11 @@ async function checkTutorStatus() {
         const data = await response.json();
         if (!data.ok || data.aiBindingConfigured !== true)
             throw new Error("not ready");
-        $("liveAiStatus").textContent = "AI coach ready";
+        $("liveAiStatus").textContent = "Ready";
         $("liveAiStatus").className = "live-ai-status ready";
     }
     catch {
-        $("liveAiStatus").textContent = "AI setup pending";
+        $("liveAiStatus").textContent = "Unavailable";
         $("liveAiStatus").className = "live-ai-status offline";
     }
 }
@@ -641,11 +641,11 @@ async function requestTutor(payload, replyBoxId, replyTextId, title) {
     finally {
         if (button && replyBoxId === "liveTutorReply") {
             button.disabled = false;
-            button.textContent = "Ask study coach →";
+            button.textContent = "Ask coach ↗";
         }
         if (askButton && replyBoxId === "liveQuestionTutorReply") {
             askButton.disabled = false;
-            askButton.textContent = "Ask tutor for a hint about this question";
+            askButton.textContent = "Ask coach for a hint";
         }
     }
 }
