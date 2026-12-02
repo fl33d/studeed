@@ -172,11 +172,13 @@ with sync_playwright() as p:
     page.locator("#mobile-section-select").select_option("exam-prep")
     expect(page.locator("#exam-prep")).to_have_class("view active")
     page.locator('.info-trigger[aria-controls="info-focus-maths"]').click()
-    const helpBounds = page.locator("#info-focus-maths").evaluate(el => {
-        const r = el.getBoundingClientRect();
-        return {left:r.left,right:r.right,viewport:innerWidth};
-    })
-    assert helpBounds["left"] >= 0 and helpBounds["right"] <= helpBounds["viewport"], f"Help bubble overflows the phone viewport: {helpBounds}"
+    help_bounds = page.locator("#info-focus-maths").evaluate(
+        """el => {
+            const r = el.getBoundingClientRect();
+            return {left:r.left,right:r.right,viewport:window.innerWidth};
+        }"""
+    )
+    assert help_bounds["left"] >= 0 and help_bounds["right"] <= help_bounds["viewport"], f"Help bubble overflows the phone viewport: {help_bounds}"
     page.keyboard.press("Escape")
     page.locator("#mobile-section-select").select_option("live")
     expect(page.locator("#live")).to_have_class("view active")
