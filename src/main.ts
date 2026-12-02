@@ -65,7 +65,7 @@ function renderStats(): void {
   if(label)label.innerHTML=done===totals[unit]?"Completed <span aria-hidden='true'>✓</span>":done?"Continue unit <span aria-hidden='true'>↗</span>":"Begin unit <span aria-hidden='true'>↗</span>";
  });
 }
-function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"Overview":name==="practice"?"Practice":name==="exam-prep"?"Study resources":name==="live"?"Live Study":"Flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding();window.scrollTo({top:0,behavior:"smooth"})}
+function showView(name: string): void {document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("crumb").textContent=name==="home"?"Maths practice":name==="practice"?"Practice":name==="exam-prep"?"Study resources":name==="live"?"Tutoring":"Flashcards";if(name==="flashcards")renderCard();if(name==="live")renderLiveLanding();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll<HTMLElement>("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll<HTMLElement>("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll<HTMLButtonElement>(".subject").forEach(b=>b.addEventListener("click",()=>{
@@ -161,7 +161,7 @@ function rateCard(known: boolean): void {
 $("known").addEventListener("click",()=>rateCard(true));$("again").addEventListener("click",()=>rateCard(false));
 const todayLabel=$("today");if(todayLabel)todayLabel.textContent=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
 
-// Year 10 exam-prep interactions; progress remains local like the rest of Studeed.
+// Year 10 exam-prep interactions; progress remains local like the rest of studeed.
 const examPrepKey = "studeed-exam-prep-v1";
 let examPrepState: Record<string, boolean> = read<Record<string, boolean>>(examPrepKey,{});
 document.querySelectorAll<HTMLButtonElement>("[data-reveal]").forEach(button=>{
