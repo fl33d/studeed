@@ -1,4 +1,6 @@
-# Studeed — 2026 Hamood signature redesign
+# studeed — design history
+> **Current direction — 22 December 2026:** `fleed.app` is the approved visual reference for the fleed ecosystem. Leave it unchanged. For studeed, carry across its restraint, hierarchy, spacing, neutral surfaces, quiet borders and direct controls. Keep the learning structure and sage progress feedback specific to studeed. Do not copy the portal layout, use the Hamood portfolio cursor, or add grid/ambient effects, glass surfaces or motion by default. This note supersedes the earlier Hamood-as-global-reference direction below; the remaining material is retained as design history, not current instruction.
+
 
 ## Brief and non-negotiables
 

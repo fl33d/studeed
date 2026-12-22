@@ -1,12 +1,12 @@
 # studeed
 
-**A lightweight, browser-based learning platform for students.** Practise topics at your own pace, get hints and worked explanations, and keep track of progress locally.
+**A browser-based GCSE study app.** Practise topics, reveal worked solutions, use flashcards and track progress in this browser.
 
-studeed is currently a static, single-page application. It is designed to run directly in a browser without a build step, account or external AI service.
+studeed is a static single-page app. Study progress is saved in the browser. The optional Study Coach uses a same-origin Worker endpoint when the learner chooses to submit a request.
 
 ## Features
 
-- Responsive dashboard with Maths practice, Maths Foundations flashcards and Year 10 exam preparation
+- Home view with Maths practice, Maths Foundations flashcards and Year 10 exam preparation
 - **35 original Higher Tier Maths questions** covering Units U01H–U04H:
   - U01H — rounding and error intervals, estimation, prime-factor HCF/LCM, decimal and fraction calculations, recurring decimals, negative/fractional indices and standard form
   - U02H — triple brackets, quadratic factorisation for a = 1 and a > 1, difference of two squares, algebraic fractions and rearranging formulae where the subject appears twice
@@ -60,14 +60,14 @@ The site remains a static single-page application on Cloudflare. TypeScript is c
 - [ ] Add more subjects
 - [ ] Add topic-level progress and spaced review
 - [ ] Explore secure accounts and cross-device progress
-- [ ] Consider an optional AI tutor through a server-side integration
+- [ ] Review Study Coach availability, feedback and limits against the current Worker implementation
 
 ## Privacy
 
-The current version does not call an AI service and does not need an API key. Progress is stored locally in the browser. Any future server-side or AI features should be opt-in, clearly explained and designed to keep secret keys out of browser code.
+Maths checking and study progress run in the browser. The optional Study Coach is separate: when the learner presses Ask coach, the selected question and any working they choose to submit are sent to the same-origin `/api/tutor` endpoint, and the Worker calls Workers AI server-side. The request is not sent while the learner types. Do not put credentials or provider keys in browser code.
 
 studeed is an independent learning project and is not affiliated with an exam board.
 
 ## Interface design
 
-The **Study atelier** direction and its alternatives are recorded in [docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md](docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md). The refinement keeps the existing study flows, local progress keys, and optional server-side Study Coach boundary.
+The current ecosystem design reference is `fleed.app`; apply its restraint and visual hierarchy without copying its page structure. Keep the study-specific sage progress cues and existing learning flows. Earlier design exploration remains in [docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md](docs/HAMOOD-SIGNATURE-REVIEW-2026-11-29.md).
